@@ -1,15 +1,16 @@
-"""Telegram phone alerts – runs after each scan.
+"""Phone alerts (ntfy or Telegram) – runs after each scan.
 
 Compares the new results with the previous run (taken from the live site), and sends only what changed:
   * a stock that just turned BUY (with entry, stop loss and targets)
   * a stock you hold (notify.holdings in config.yaml) that turned SELL or broke below SMA50
 
-Environment variables (from GitHub Secrets): TELEGRAM_TOKEN, TELEGRAM_CHAT_ID, PAGES_URL
+Environment variables (from GitHub Secrets): NTFY_TOPIC  (or TELEGRAM_TOKEN + TELEGRAM_CHAT_ID), PAGES_URL
 Local test:  python notify.py --test
 """
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.parse
 import urllib.request
@@ -21,10 +22,42 @@ BASE = Path(__file__).parent
 LBL = {"BUY": "קנייה", "WATCH": "מעקב", "SELL": "מכירה", "NONE": "—"}
 
 
+def send_ntfy(text, topic, url=""):
+    """ntfy.sh – app notification, no bot and no sign-up."""
+    plain = re.sub(r"<a [^>]*>.*?</a>", "", text)
+    plain = re.sub(r"<[^>]+>", "", plain).strip()
+    title, _, body = plain.partition("\n")
+    payload = {"topic": topic, "title": title, "message": body or title, "tags": ["chart_with_upwards_trend"]}
+    if url:
+        payload["click"] = url
+    req = urllib.request.Request("https://ntfy.sh/", data=json.dumps(payload).encode("utf-8"),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    urllib.request.urlopen(req, timeout=20).read()
+
+
 def send(text, token, chat):
+    if token == "ntfy":
+        return send_ntfy(text, chat, os.getenv("PAGES_URL", ""))
     data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
                                    "disable_web_page_preview": "true"}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20).read()
+
+
+def discover_chat_id(token):
+    """Finds the chat id automatically from the last message sent to the bot."""
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20) as r:
+            ups = json.load(r).get("result", [])
+        for u in reversed(ups):
+            msg = u.get("message") or u.get("edited_message") or u.get("my_chat_member") or {}
+            chat = msg.get("chat", {}).get("id")
+            if chat:
+                print("chat id found:", chat)
+                return str(chat)
+    except Exception as e:
+        print("getUpdates failed:", e, file=sys.stderr)
+    print("chat id not found – send any message to your bot in Telegram and run again", file=sys.stderr)
+    return None
 
 
 def previous(pages_url):
@@ -54,9 +87,13 @@ def buy_msg(r, url):
 def main(test=False):
     cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("notify", {})
     token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+    if os.getenv("NTFY_TOPIC"):                      # ntfy takes precedence – simpler
+        token, chat = "ntfy", os.getenv("NTFY_TOPIC")
     url = os.getenv("PAGES_URL", "")
+    if token and token != "ntfy" and not chat:
+        chat = discover_chat_id(token)
     if not token or not chat:
-        print("TELEGRAM_TOKEN / TELEGRAM_CHAT_ID not set – skipping alerts")
+        print("NTFY_TOPIC / TELEGRAM_* not set – skipping alerts")
         return
     if test:
         send("✅ ההתראות של סורק NASDAQ מחוברות.", token, chat)
@@ -67,6 +104,12 @@ def main(test=False):
     if not path.exists():
         path = BASE / "results.json"
     cur = json.load(open(path, encoding="utf-8"))
+    if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        cnt = {k: sum(1 for r in cur["results"] if r["signal"] == k) for k in ("BUY", "WATCH", "SELL")}
+        buys = ", ".join(r["ticker"] for r in cur["results"] if r["signal"] == "BUY") or "אין"
+        send(f"✅ <b>סורק NASDAQ: סריקה ידנית הושלמה</b>\n"
+             f"קנייה: {cnt['BUY']} · מעקב: {cnt['WATCH']} · מכירה: {cnt['SELL']}\n"
+             f"מניות בקנייה: {buys}\n" + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat)
     prev = previous(url)
     if prev is None:
         print("first run – not sending alerts, to avoid a flood")
