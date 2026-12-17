@@ -135,11 +135,16 @@ def main(test=False):
         elif r["price"] < r["sma50"] and o.get("price", 0) >= o.get("sma50", 0):
             msgs.append(f"⚠️ <b>{r['ticker']}</b> (מוחזקת) נשברה מתחת ל-SMA50 ({r['sma50']}) · מחיר {r['price']}")
 
-    for m in msgs[:15]:  # cap, in case of a sudden market move
+    buys = [m for m in msgs if m.startswith("🟢")]
+    others = [m for m in msgs if not m.startswith("🟢")]
+    if len(buys) > 5:  # many changes at once (weight change / market move) → one summary message
+        names = [m.split("<b>")[1].split("</b>")[0] for m in buys]
+        buys = [f"🟢 <b>{len(names)} מניות עברו לקנייה</b>\n{', '.join(names)}\n"
+                f"הרבה מעברים בבת אחת, כנראה בגלל שינוי בהגדרות או תזוזה חדה בשוק.\n"
+                + (f'<a href="{url}">לפרטים בדשבורד</a>' if url else "")]
+    for m in others + buys:
         send(m, token, chat)
-    if len(msgs) > 15:
-        send(f"…ועוד {len(msgs) - 15} איתותים. הכל בדשבורד: {url}", token, chat)
-    print(f"sent {min(len(msgs), 16)} alerts")
+    print(f"sent {len(others) + len(buys)} alerts")
 
 
 if __name__ == "__main__":
