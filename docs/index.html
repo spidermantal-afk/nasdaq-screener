@@ -57,7 +57,7 @@
 <body>
 <header>
   <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
-  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button></div>
+  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button></div>
   <span class="meta" id="meta">—</span>
   
 </header>
@@ -98,6 +98,16 @@
     <p class="note">R = יחידת סיכון. 1R הוא המרחק בין הכניסה לסטופ, כך ש־+2R פירושו רווח של פי 2 מהסיכון ו־‎−1R הוא נגיעה בסטופ.
     R ממוצע חיובי אומר שלאורך זמן השיטה מרוויחה. Profit Factor הוא סך הרווחים חלקי סך ההפסדים, ומעל 1.5 זה טוב.
     הבקטסט לא כולל עמלות והחלקה, ותוצאות עבר אינן מבטיחות תוצאות עתידיות.</p>
+  </div>
+</div>
+<div id="liveView" style="display:none">
+  <div class="kpis" id="lvKpis" style="margin-top:14px"></div>
+  <div class="bt-sec">
+    <h3>עסקאות פתוחות וממתינות</h3>
+    <table><thead><tr><th>מניה</th><th>סטטוס</th><th>איתות</th><th>ציון</th><th>כניסה</th><th>סטופ</th><th>יעד 2R</th><th>מחיר נוכחי</th><th>רווח/הפסד</th><th>R</th></tr></thead><tbody id="lvOpen"></tbody></table>
+    <h3>עסקאות שנסגרו</h3>
+    <table><thead><tr><th>מניה</th><th>תוצאה</th><th>איתות</th><th>ציון</th><th>כניסה</th><th>יציאה</th><th>תאריך יציאה</th><th>תשואה</th><th>R</th><th>סיבה</th></tr></thead><tbody id="lvClosed"></tbody></table>
+    <p class="note">מעקב חי = כל איתות קנייה מאז הפעלת המעקב, במעקב אוטומטי לפי אותם כללים של הבקטסט (סטופ, יעד 2R, SMA50 אחרי 1R+, מקסימום 60 ימים). אין כאן כסף אמיתי, זו סימולציה על נתוני אמת שהמערכת לא ראתה מראש, ולכן זה המבחן האמין ביותר. אחרי כ-30 עסקאות סגורות אפשר להתחיל להסיק מסקנות.</p>
   </div>
 </div>
 <p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל מסחר לילי). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
@@ -162,7 +172,9 @@ function setView(v){view=v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
   document.getElementById("scanView").style.display=v==="scan"?"":"none";
   document.getElementById("btView").style.display=v==="bt"?"":"none";
+  document.getElementById("liveView").style.display=v==="live"?"":"none";
   if(v==="bt"&&!bt) loadBt();
+  if(v==="live"&&!lv) loadLive();
 }
 const sg=(v,u="")=>v>0?`<bdi dir="ltr" class="pos">+${v}${u}</bdi>`:v<0?`<bdi dir="ltr" class="neg">${v}${u}</bdi>`:`<bdi dir="ltr">${v}${u}</bdi>`;
 async function loadBt(){
@@ -205,6 +217,33 @@ async function loadBt(){
   document.getElementById("btTrades").innerHTML=bt.trades.slice(0,100).map(x=>`<tr><td><b>${esc(x.ticker)}</b></td>
     <td>${x.entry_date}</td><td>${x.exit_date}</td><td>${x.score}</td><td>${x.type==="NOW"?"שוק":"לימיט"}</td><td>${x.entry}</td>
     <td>${x.stop}</td><td>${x.exit}</td><td>${sg(x.pct,"%")}</td><td>${sg(x.r)}</td><td>${x.days}</td><td>${esc(x.reason)}</td></tr>`).join("");
+}
+
+let lv=null;
+const ST={PENDING:["ממתין ללימיט","WATCH"],OPEN:["פתוחה","BUY"],WIN:["יעד ✓","BUY"],LOSS:["סטופ","SELL"],EXIT:["יציאה","NONE"],EXPIRED:["בוטל","NONE"]};
+async function loadLive(){
+  try{const r=await fetch("tracking.json?"+Date.now()); if(!r.ok) throw 0; lv=await r.json();}
+  catch(e){document.getElementById("lvKpis").innerHTML='<div class="kpi"><span>המעקב החי יתחיל בסריקה הבאה, ברגע שתהיה מניה באיתות קנייה.</span></div>';return;}
+  const s=lv.summary||{};
+  document.getElementById("lvKpis").innerHTML=
+   `<div class="kpi"><b>${s.signals??0}</b><span>איתותים מאז ${esc((lv.started||"").slice(0,10))}</span></div>
+    <div class="kpi"><b>${s.open??0} / ${s.pending??0}</b><span>פתוחות / ממתינות ללימיט</span></div>
+    <div class="kpi"><b>${s.closed??0}</b><span>נסגרו</span></div>
+    <div class="kpi"><b>${s.win_rate!=null?s.win_rate+"%":"—"}</b><span>אחוז הצלחה</span></div>
+    <div class="kpi"><b>${s.avg_r!=null?sg(s.avg_r):"—"}</b><span>R ממוצע (סגורות)</span></div>
+    <div class="kpi"><b>${sg(s.total_r??0)}</b><span>סה"כ R (סגורות)</span></div>
+    <div class="kpi"><b>${sg(s.open_r??0)}</b><span>R פתוח (לא ממומש)</span></div>
+    <div class="kpi"><b>${s.profit_factor??"—"}</b><span>Profit Factor</span></div>`;
+  const P=lv.positions||[], tag=x=>`<span class="sig ${ST[x.status]?.[1]||"NONE"}">${ST[x.status]?.[0]||x.status}</span>`;
+  const op=P.filter(x=>x.status==="OPEN"||x.status==="PENDING").sort((a,b)=>b.signal_time.localeCompare(a.signal_time));
+  document.getElementById("lvOpen").innerHTML=op.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${tag(x)}</td>
+    <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}${x.status==="PENDING"?" <small style='color:var(--watch)'>(לימיט)</small>":""}</td>
+    <td style="color:var(--sell)">${x.stop}</td><td>${x.targets[0]}</td><td>${x.last_price??"—"}</td>
+    <td>${x.open_pct!=null?sg(x.open_pct,"%"):"—"}</td><td>${x.open_r!=null?sg(x.open_r):"—"}</td></tr>`).join("")||`<tr><td colspan="10" style="color:var(--mut)">אין עסקאות פתוחות</td></tr>`;
+  const cl=P.filter(x=>!["OPEN","PENDING"].includes(x.status)).sort((a,b)=>(b.exit_date||"").localeCompare(a.exit_date||""));
+  document.getElementById("lvClosed").innerHTML=cl.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${tag(x)}</td>
+    <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}</td><td>${x.exit??"—"}</td><td>${x.exit_date??"—"}</td>
+    <td>${x.pct!=null?sg(x.pct,"%"):"—"}</td><td>${x.r!=null?sg(x.r):"—"}</td><td>${esc(x.reason||"")}</td></tr>`).join("")||`<tr><td colspan="10" style="color:var(--mut)">עדיין אין עסקאות סגורות</td></tr>`;
 }
 load();
 </script>

@@ -1,0 +1,204 @@
+"""Live tracking (forward test) – records every BUY signal from now on and follows what actually happened.
+
+Each run (after the scan):
+  1. A stock that turned BUY with no active position → new record (NOW = filled at the price at signal time,
+     LIMIT = waiting to be filled, up to 10 trading days).
+  2. Every active record is checked against daily bars after the entry date, with the same rules as the backtest:
+     stop loss / 2R target / close below SMA50 after +1R / 60 trading days at most.
+  3. The file is saved to docs/tracking.json (committed to the repo, so history is kept).
+No money is involved – this is a paper simulation only.
+"""
+import json
+import os
+import sys
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+BASE = Path(__file__).parent
+TRACK = BASE / "docs" / "tracking.json"
+RESULTS = BASE / "docs" / "results.json"
+LIMIT_DAYS, MAX_HOLD = 10, 60
+ACTIVE = ("PENDING", "OPEN")
+TZ = ZoneInfo("Asia/Jerusalem")
+
+
+def now():
+    return datetime.now(TZ).strftime("%Y-%m-%d %H:%M")
+
+
+def load():
+    if TRACK.exists():
+        return json.load(open(TRACK, encoding="utf-8"))
+    return {"started": now(), "positions": []}
+
+
+def fetch(tickers):
+    """Daily bars for 6 months, with today's partial bar from hourly data."""
+    import yfinance as yf
+    if not tickers:
+        return {}
+    raw = yf.download(tickers, period="6mo", interval="1d", group_by="ticker",
+                      auto_adjust=True, threads=True, progress=False)
+    out = {}
+    for t in tickers:
+        try:
+            df = raw[t] if len(tickers) > 1 else raw
+            if isinstance(df.columns, pd.MultiIndex):
+                df.columns = df.columns.get_level_values(-1)
+            df = df.dropna(subset=["Close"])
+            df.index = pd.DatetimeIndex(df.index).tz_localize(None)
+            out[t] = df
+        except Exception:
+            pass
+    return out
+
+
+def evaluate(p, df):
+    """Updates a single record against the bars. Returns an event (str) if the status changed, else None."""
+    sma50 = df["Close"].rolling(50).mean()
+    sig_day = pd.Timestamp(p["signal_date"])
+    after = df[df.index > sig_day]
+    p["last_price"] = round(float(df["Close"].iloc[-1]), 2)
+    p["updated"] = now()
+
+    # ---- limit fill ----
+    if p["status"] == "PENDING":
+        window = after.iloc[:LIMIT_DAYS]
+        hit = window[window["Low"] <= p["entry"]]
+        if len(hit):
+            d = hit.index[0]
+            p.update(status="OPEN", fill_date=str(d.date()),
+                     fill=round(float(min(hit["Open"].iloc[0], p["entry"])), 2))
+            event = "filled"
+        elif len(after) >= LIMIT_DAYS:
+            p.update(status="EXPIRED", exit_date=str(after.index[LIMIT_DAYS - 1].date()), r=0.0)
+            return "expired"
+        else:
+            return None
+    else:
+        event = None
+
+    # ---- position management ----
+    fill, stop = p["fill"], p["stop"]
+    risk = fill - stop
+    if risk <= 0:
+        p.update(status="INVALID")
+        return "invalid"
+    target = fill + 2 * risk
+    bars = df[df.index > pd.Timestamp(p["fill_date"])]
+    armed = p.get("armed", False)
+    for n, (d, b) in enumerate(bars.iterrows()):
+        if b["Low"] <= stop:
+            px = min(b["Open"], stop)
+            p.update(status="LOSS", exit_date=str(d.date()), exit=round(float(px), 2), reason="סטופ")
+            break
+        if b["High"] >= target:
+            px = max(b["Open"], target)
+            p.update(status="WIN", exit_date=str(d.date()), exit=round(float(px), 2), reason="יעד 2R")
+            break
+        if b["High"] >= fill + risk:
+            armed = True
+        if armed and b["Close"] < sma50.loc[d]:
+            p.update(status="EXIT", exit_date=str(d.date()), exit=round(float(b["Close"]), 2), reason="מתחת SMA50")
+            break
+        if n + 1 >= MAX_HOLD:
+            p.update(status="EXIT", exit_date=str(d.date()), exit=round(float(b["Close"]), 2), reason="60 ימים")
+            break
+    p["armed"] = armed
+    if p["status"] in ("WIN", "LOSS", "EXIT"):
+        p["r"] = round((p["exit"] - fill) / risk, 2)
+        p["pct"] = round((p["exit"] / fill - 1) * 100, 2)
+        return p["status"].lower()
+    p["open_r"] = round((p["last_price"] - fill) / risk, 2)
+    p["open_pct"] = round((p["last_price"] / fill - 1) * 100, 2)
+    return event
+
+
+def summary(pos):
+    closed = [p for p in pos if p["status"] in ("WIN", "LOSS", "EXIT")]
+    r = [p["r"] for p in closed]
+    gains, losses = sum(x for x in r if x > 0), -sum(x for x in r if x < 0)
+    return dict(signals=len(pos),
+                pending=sum(p["status"] == "PENDING" for p in pos),
+                open=sum(p["status"] == "OPEN" for p in pos),
+                closed=len(closed), expired=sum(p["status"] == "EXPIRED" for p in pos),
+                win_rate=round(sum(x > 0 for x in r) / len(r) * 100, 1) if r else None,
+                avg_r=round(sum(r) / len(r), 2) if r else None, total_r=round(sum(r), 2),
+                profit_factor=round(gains / losses, 2) if losses else None,
+                open_r=round(sum(p.get("open_r", 0) for p in pos if p["status"] == "OPEN"), 2))
+
+
+def main():
+    data = load()
+    pos = data["positions"]
+    res = json.load(open(RESULTS, encoding="utf-8"))
+    active = {p["ticker"] for p in pos if p["status"] in ACTIVE}
+    last_day = {}  # no re-entry into the same stock on a day that already had a signal/exit (same as the backtest)
+    for p in pos:
+        d = max(p["signal_date"], p.get("exit_date") or "")
+        last_day[p["ticker"]] = max(last_day.get(p["ticker"], ""), d)
+
+    # 1. new signals
+    new = []
+    for r in res["results"]:
+        if r["signal"] != "BUY" or r["ticker"] in active or not r.get("plan") \
+                or last_day.get(r["ticker"], "") >= r["date"]:
+            continue
+        pl = r["plan"]
+        rec = dict(id=f'{r["ticker"]}-{r["date"]}-{len(pos)}', ticker=r["ticker"], signal_time=now(),
+                   signal_date=r["date"], score=r["buy_score"], entry_type=pl["entry_type"],
+                   entry=pl["entry"], stop=pl["stop"], targets=pl["targets"], status="PENDING")
+        if pl["entry_type"] == "NOW":
+            rec.update(status="OPEN", fill=pl["entry"], fill_date=r["date"])
+        pos.append(rec)
+        new.append(rec["ticker"])
+
+    # 2. update active positions
+    events = []
+    tick = sorted({p["ticker"] for p in pos if p["status"] in ACTIVE})
+    bars = fetch(tick)
+    for p in pos:
+        if p["status"] in ACTIVE and p["ticker"] in bars:
+            ev = evaluate(p, bars[p["ticker"]])
+            if ev in ("win", "loss", "exit", "filled", "expired"):
+                events.append((ev, p))
+
+    data.update(updated=now(), summary=summary(pos), positions=pos)
+    TRACK.parent.mkdir(parents=True, exist_ok=True)
+    json.dump(data, open(TRACK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"new: {new} · events: {[(e, p['ticker']) for e, p in events]} · {data['summary']}")
+    alert(events)
+
+
+def alert(events):
+    """Telegram message when a tracked trade closes or a limit gets filled."""
+    if not events:
+        return
+    try:
+        import notify
+        token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+        if token and not chat:
+            chat = notify.discover_chat_id(token)
+        if not token or not chat:
+            return
+        icon = {"win": "🎯", "loss": "🛑", "exit": "↩️", "filled": "📥", "expired": "⌛"}
+        text = {"win": "הגיעה ליעד", "loss": "נעצרה בסטופ", "exit": "יצאה", "filled": "פקודת הלימיט בוצעה",
+                "expired": "הלימיט לא בוצע תוך 10 ימים, האיתות בוטל"}
+        for ev, p in events[:10]:
+            line = f'{icon[ev]} <b>{p["ticker"]}</b> (מעקב חי) · {text[ev]}'
+            if ev in ("win", "loss", "exit"):
+                line += f'\nכניסה {p["fill"]} → יציאה {p["exit"]} · {p["r"]:+}R ({p["pct"]:+}%)'
+                if p.get("reason"):
+                    line += f' · {p["reason"]}'
+            elif ev == "filled":
+                line += f'\nכניסה {p["fill"]} · סטופ {p["stop"]} · יעד {p["targets"][0]}'
+            notify.send(line, token, chat)
+    except Exception as e:
+        print("alert failed:", e, file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
