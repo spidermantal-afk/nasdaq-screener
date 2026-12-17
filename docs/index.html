@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1420">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="סורק מניות">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>סורק מניות NASDAQ – ממוצעים 50/200</title>
 <style>
   :root{--bg:#0f1420;--card:#171e2e;--line:#26304a;--txt:#e6eaf2;--mut:#8b96ad;
@@ -73,6 +78,11 @@
 <div id="btView" style="display:none">
   <div class="kpis" id="btKpis" style="margin-top:14px"></div>
   <div class="bt-sec">
+    <h3>השוואה ל-QQQ (קנייה והחזקה) באותה תקופה</h3>
+    <div class="kpis" id="btBench" style="padding:0"></div>
+    <h3>ניתוח לפי חוק: אילו חוקים באמת מנבאים? (כל העסקאות מציון 55)</h3>
+    <table><thead><tr><th>חוק</th><th>נקודות</th><th>כשהתקיים: עסקאות</th><th>R ממוצע</th><th>הצלחה</th><th>כשלא התקיים: עסקאות</th><th>R ממוצע</th><th>הפרש (lift)</th><th>מסקנה</th></tr></thead><tbody id="btRules"></tbody></table>
+    <p class="note">הפרש חיובי בחוק שנותן נקודות פירושו שהחוק עוזר. בחוק קנס (נקודות שליליות) הפרש שלילי פירושו שהקנס מוצדק. חוק שמסומן "פוגע" או "ללא ערך" הוא מועמד להורדת משקל או להסרה.</p>
     <h3>לפי רף קנייה: איזה רף עובד הכי טוב?</h3>
     <table><thead><tr><th>רף</th><th>עסקאות</th><th>אחוז הצלחה</th><th>R ממוצע</th><th>סה"כ R</th><th>Profit Factor</th><th>ירידה מקסימלית (R)</th><th>ימי החזקה</th></tr></thead><tbody id="btThr"></tbody></table>
     <h3>לפי טווח ציון (כל העסקאות מ-55 ומעלה)</h3>
@@ -151,7 +161,7 @@ function setView(v){view=v;
   document.getElementById("btView").style.display=v==="bt"?"":"none";
   if(v==="bt"&&!bt) loadBt();
 }
-const sg=v=>v>0?`<bdi dir="ltr" class="pos">+${v}</bdi>`:v<0?`<bdi dir="ltr" class="neg">${v}</bdi>`:v;
+const sg=(v,u="")=>v>0?`<bdi dir="ltr" class="pos">+${v}${u}</bdi>`:v<0?`<bdi dir="ltr" class="neg">${v}${u}</bdi>`:`<bdi dir="ltr">${v}${u}</bdi>`;
 async function loadBt(){
   try{const r=await fetch("backtest.json?"+Date.now()); if(!r.ok) throw 0; bt=await r.json();}
   catch(e){document.getElementById("btKpis").innerHTML='<div class="kpi"><span>עדיין אין תוצאות בקטסט. הרץ את "NASDAQ backtest (weekly)" בלשונית Actions ב-GitHub.</span></div>';return;}
@@ -159,12 +169,26 @@ async function loadBt(){
   document.getElementById("btKpis").innerHTML=
    `<div class="kpi"><b>${s.trades}</b><span>עסקאות (רף ${bt.current_threshold}, ${bt.period})</span></div>
     <div class="kpi"><b>${s.win_rate}%</b><span>אחוז הצלחה</span></div>
-    <div class="kpi"><b>${sg(s.avg_r)}</b><span>R ממוצע לעסקה</span></div>
+    <div class="kpi"><b>${sg(s.avg_r)}</b><span>R ממוצע לעסקה (נטו, אחרי עמלות)</span></div>
     <div class="kpi"><b>${sg(s.total_r)}</b><span>סה"כ R</span></div>
     <div class="kpi"><b>${s.profit_factor??"—"}</b><span>Profit Factor</span></div>
     <div class="kpi"><b>${s.avg_pct}%</b><span>תשואה ממוצעת לעסקה</span></div>
     <div class="kpi"><b>${s.max_dd_r}R</b><span>ירידה מקסימלית</span></div>
     <div class="kpi"><b style="font-size:15px">${bt.generated}</b><span>עודכן · ${bt.tickers} מניות</span></div>`;
+
+  const V={"מנבא היטב":"pos","מנבא חלש":"","ללא ערך":"neg","פוגע":"neg","מעט נתונים":""};
+  document.getElementById("btRules").innerHTML=(bt.rules||[]).map(x=>`<tr><td title="${esc(x.rule)}">${esc(x.desc)}</td>
+    <td>${sg(x.points)}</td><td>${x.n_hit}</td><td>${x.r_hit==null?"—":sg(x.r_hit)}</td><td>${x.win_hit==null?"—":x.win_hit+"%"}</td>
+    <td>${x.n_miss}</td><td>${x.r_miss==null?"—":sg(x.r_miss)}</td><td><b>${x.lift==null?"—":sg(x.lift)}</b></td>
+    <td class="${V[x.verdict]||""}">${esc(x.verdict)}</td></tr>`).join("");
+  const b=bt.benchmark||{}, q=b.qqq||{};
+  document.getElementById("btBench").innerHTML=
+   `<div class="kpi"><b>${q.return_pct!=null?sg(q.return_pct,"%"):"—"}</b><span>QQQ קנייה והחזקה (${q.start||""} → ${q.end||""})</span></div>
+    <div class="kpi"><b>${q.max_dd_pct??"—"}%</b><span>QQQ ירידה מקסימלית</span></div>
+    <div class="kpi"><b>${b.strategy_1pct?sg(b.strategy_1pct.return_pct,"%"):"—"}</b><span>השיטה, סיכון 1% לעסקה</span></div>
+    <div class="kpi"><b>${b.strategy_1pct?b.strategy_1pct.max_dd_pct+"%":"—"}</b><span>השיטה (1%) ירידה מקסימלית</span></div>
+    <div class="kpi"><b>${b.strategy_2pct?sg(b.strategy_2pct.return_pct,"%"):"—"}</b><span>השיטה, סיכון 2% לעסקה</span></div>
+    <div class="kpi"><b>${b.strategy_2pct?b.strategy_2pct.max_dd_pct+"%":"—"}</b><span>השיטה (2%) ירידה מקסימלית</span></div>`;
   document.getElementById("btThr").innerHTML=bt.by_threshold.map(x=>`<tr class="${x.threshold===bt.current_threshold?"hl":""}">
     <td><b>${x.threshold}</b>${x.threshold===bt.current_threshold?" (נוכחי)":""}</td><td>${x.trades}</td><td>${x.win_rate}%</td>
     <td>${sg(x.avg_r)}</td><td>${sg(x.total_r)}</td><td>${x.profit_factor??"—"}</td><td>${x.max_dd_r}</td><td>${x.avg_days}</td></tr>`).join("");
@@ -175,7 +199,7 @@ async function loadBt(){
   document.getElementById("btTick").innerHTML=tk.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${x.trades}</td><td>${sg(x.total_r)}</td></tr>`).join("");
   document.getElementById("btTrades").innerHTML=bt.trades.slice(0,100).map(x=>`<tr><td><b>${esc(x.ticker)}</b></td>
     <td>${x.entry_date}</td><td>${x.exit_date}</td><td>${x.score}</td><td>${x.type==="NOW"?"שוק":"לימיט"}</td><td>${x.entry}</td>
-    <td>${x.stop}</td><td>${x.exit}</td><td>${sg(x.pct)}%</td><td>${sg(x.r)}</td><td>${x.days}</td><td>${esc(x.reason)}</td></tr>`).join("");
+    <td>${x.stop}</td><td>${x.exit}</td><td>${sg(x.pct,"%")}</td><td>${sg(x.r)}</td><td>${x.days}</td><td>${esc(x.reason)}</td></tr>`).join("");
 }
 load();
 </script>

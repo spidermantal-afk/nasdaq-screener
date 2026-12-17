@@ -65,3 +65,17 @@ stop_loss:
   max_loss_pct: 8       # O'Neil cap – no more than 8% below entry
   targets_r: [2, 3]     # targets at 2R and 3R
   pullback_entry_pct: 2 # if overextended – limit entry at SMA50 + 2%
+
+# ---------------------------------------------------------------------
+#  Backtest
+# ---------------------------------------------------------------------
+backtest:
+  cost_pct: 0.1   # commission + slippage per round trip (%)
+
+# ---------------------------------------------------------------------
+#  Phone alerts (Telegram) – the token and chat id are kept in GitHub Secrets
+# ---------------------------------------------------------------------
+notify:
+  new_buy: true        # alert on a stock that just turned BUY
+  new_watch: false     # alert on a stock that just turned WATCH
+  holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
