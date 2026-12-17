@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סורק מניות NASDAQ – ממוצעים 50/200</title>
+<style>
+  :root{--bg:#0f1420;--card:#171e2e;--line:#26304a;--txt:#e6eaf2;--mut:#8b96ad;
+        --buy:#1fbf75;--watch:#e6b422;--sell:#ef5050;--acc:#4c8dff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
+  h1{font-size:20px;margin:0;flex:1}
+  .meta{color:var(--mut);font-size:13px}
+  button{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:9px 16px;font-size:14px;cursor:pointer}
+  button:disabled{opacity:.5}
+  .bar{display:flex;gap:8px;padding:14px 24px;flex-wrap:wrap}
+  .chip{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:20px;padding:6px 14px;cursor:pointer;font-size:13px}
+  .chip.on{border-color:var(--acc);background:#1d2a47}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:0 24px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
+  .kpi b{display:block;font-size:24px}
+  .kpi span{color:var(--mut);font-size:12px}
+  table{width:calc(100% - 48px);margin:14px 24px 40px;border-collapse:collapse;font-size:14px}
+  th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+  th{color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--bg)}
+  tr.row{cursor:pointer} tr.row:hover{background:#151c2b}
+  .sig{font-weight:700;border-radius:6px;padding:3px 9px;font-size:12px}
+  .BUY{background:#123a28;color:var(--buy)} .WATCH{background:#3a3112;color:var(--watch)}
+  .SELL{background:#3d1717;color:var(--sell)} .NONE{background:#222a3b;color:var(--mut)}
+  .score{display:inline-block;width:70px;height:7px;background:#232c42;border-radius:4px;vertical-align:middle;margin-inline-start:6px}
+  .score i{display:block;height:100%;border-radius:4px}
+  .det td{background:#121826;white-space:normal}
+  .rules{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .rules ul{list-style:none;padding:0;margin:6px 0}
+  .rules li{padding:3px 0;font-size:13px;color:var(--mut)}
+  .rules li.hit{color:var(--txt)}
+  .rules li em{font-style:normal;display:inline-block;width:40px}
+  .plan{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:10px;line-height:1.8}
+  .disc{color:var(--mut);font-size:12px;padding:0 24px 24px}
+  @media(max-width:800px){.rules{grid-template-columns:1fr} .hide-m{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
+  <span class="meta" id="meta">—</span>
+  
+</header>
+
+<div class="kpis" id="kpis"></div>
+<div class="bar" id="filters"></div>
+
+<table>
+  <thead><tr>
+    <th>מניה</th><th>איתות</th><th>ציון קנייה</th><th>ציון מכירה</th><th>מחיר</th>
+    <th>כניסה</th><th>סטופ לוס</th><th>סיכון</th><th class="hide-m">יעד 2R</th>
+    <th class="hide-m">מרחק מ-SMA50</th><th class="hide-m">RSI</th>
+  </tr></thead>
+  <tbody id="tb"></tbody>
+</table>
+<p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל מסחר לילי). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
+
+<script>
+const LBL={BUY:"קנייה",WATCH:"מעקב",SELL:"מכירה",NONE:"—"};
+let data=null, filter="BUY", open=null;
+
+function bar(v,c){return `<span class="score"><i style="width:${Math.min(v,100)}%;background:${c}"></i></span>`}
+function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
+
+async function load(){
+  const r=await fetch("results.json?"+Date.now()); data=await r.json();
+  document.getElementById("meta").textContent=data.generated
+     ?`עודכן ${data.generated} · ${data.analyzed} מניות נותחו`:"אין עדיין תוצאות. הסריקה הראשונה תרוץ הערב";
+  if(data.error) document.getElementById("meta").textContent+=" · שגיאה: "+data.error;
+  render();
+}
+
+function render(){
+  const res=data.results||[];
+  const cnt=s=>res.filter(r=>r.signal===s).length;
+  const t=data.thresholds||{};
+  document.getElementById("kpis").innerHTML=
+    `<div class="kpi"><b style="color:var(--buy)">${cnt("BUY")}</b><span>המלצות קנייה (≥${t.buy??70})</span></div>
+     <div class="kpi"><b style="color:var(--watch)">${cnt("WATCH")}</b><span>רשימת מעקב (≥${t.watch??55})</span></div>
+     <div class="kpi"><b style="color:var(--sell)">${cnt("SELL")}</b><span>איתותי מכירה (≥${t.sell??60})</span></div>
+     <div class="kpi"><b>${res.length}</b><span>סה"כ נותחו</span></div>`;
+  document.getElementById("filters").innerHTML=["BUY","WATCH","SELL","ALL"].map(f=>
+    `<span class="chip ${f===filter?"on":""}" onclick="filter='${f}';render()">${f==="ALL"?"הכל":LBL[f]}</span>`).join("");
+
+  const rows=res.filter(r=>filter==="ALL"||r.signal===filter);
+  document.getElementById("tb").innerHTML=rows.map(r=>{
+    const p=r.plan||{};
+    const entry=p.entry?`${p.entry}${p.entry_type==="LIMIT"?" <small style='color:var(--watch)'>(לימיט)</small>":""}`:"—";
+    let h=`<tr class="row" onclick="open=open==='${r.ticker}'?null:'${r.ticker}';render()">
+      <td><b>${esc(r.ticker)}</b></td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
+      <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
+      <td>${r.price}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
+      <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?p.targets[0]:"—"}</td>
+      <td class="hide-m">${r.pct_above_sma50}%</td><td class="hide-m">${r.rsi}</td></tr>`;
+    if(open===r.ticker) h+=detail(r);
+    return h;}).join("") || `<tr><td colspan="11" style="color:var(--mut)">אין מניות בקטגוריה הזו</td></tr>`;
+}
+
+function detail(r){
+  const li=x=>`<li class="${x.hit?"hit":""}"><em>${x.hit?(x.points>0?"+":"")+x.points:"·"}</em>${x.hit?"✔":"✘"} ${esc(x.desc)}</li>`;
+  const p=r.plan;
+  const plan=p?`<div class="plan"><b>תוכנית מסחר:</b> ${p.entry_type==="NOW"?"כניסה במחיר השוק":"המתן לתיקון: פקודת לימיט"} ב-<b>${p.entry}</b> ·
+     סטופ לוס <b style="color:var(--sell)">${p.stop}</b> (−${p.risk_pct}%) · יעדים: ${p.targets.join(" / ")}<br>
+     <span style="color:var(--mut)">${esc(p.trailing)}</span></div>`:"";
+  return `<tr class="det"><td colspan="11">${plan}
+    <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
+    <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
+    <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}</div>
+  </td></tr>`;
+}
+
+load();
+</script>
+</body>
+</html>

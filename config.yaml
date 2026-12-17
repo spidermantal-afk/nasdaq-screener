@@ -1,0 +1,67 @@
+# =====================================================================
+#  NASDAQ Screener – rules, weights and thresholds
+#  Edit the numbers here only, without touching the code.
+# =====================================================================
+
+universe:
+  source: ndx100          # ndx100 | full | custom
+  custom: [AAPL, MSFT, NVDA]
+  min_price: 5            # ignore stocks below $5
+  min_dollar_volume_m: 20 # minimum average daily turnover ($M, 50 days)
+  benchmark: QQQ
+
+data:
+  period: 2y
+  interval: 1d
+  live_prices: true    # live price from hourly bars incl. overnight (23/5)
+
+# ---------------------------------------------------------------------
+#  Buy score (max 100 before penalties)
+# ---------------------------------------------------------------------
+buy_rules:
+  golden_alignment:   {points: 15, desc: "SMA50 מעל SMA200 (מגמה עולה ארוכת טווח)"}
+  fresh_golden_cross: {points: 10, desc: "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)", lookback: 30}
+  price_above_both:   {points: 10, desc: "מחיר > SMA50 > SMA200"}
+  sma200_rising:      {points: 10, desc: "SMA200 בשיפוע עולה (מול 20 ימים אחורה)", lookback: 20}
+  sma50_rising:       {points: 5,  desc: "SMA50 בשיפוע עולה (מול 10 ימים אחורה)", lookback: 10}
+  entry_zone:         {points: 15, desc: "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו", max_above_pct: 4, breakout_days: 5}
+  rsi_healthy:        {points: 10, desc: "RSI(14) בטווח בריא 45-68", low: 45, high: 68}
+  macd_bullish:       {points: 10, desc: "MACD מעל קו הסיגנל"}
+  volume_confirm:     {points: 10, desc: "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר", ratio: 1.2}
+  relative_strength:  {points: 5,  desc: "תשואת 3 חודשים חזקה מ-QQQ", lookback: 63}
+
+buy_penalties:
+  overextended:   {points: -15, desc: "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50", pct: 12}
+  rsi_overbought: {points: -10, desc: "RSI מעל 75 (קנוי יתר)", level: 75}
+  weak_market:    {points: -10, desc: "QQQ מתחת ל-SMA200 (שוק חלש)"}
+
+# ---------------------------------------------------------------------
+#  Sell / exit score (max 100)
+# ---------------------------------------------------------------------
+sell_rules:
+  death_alignment:   {points: 20, desc: "SMA50 מתחת ל-SMA200"}
+  fresh_death_cross: {points: 10, desc: "חציית מוות טרייה (30 ימים)", lookback: 30}
+  below_sma50:       {points: 15, desc: "סגירה מתחת ל-SMA50"}
+  below_sma200:      {points: 15, desc: "סגירה מתחת ל-SMA200"}
+  sma200_falling:    {points: 10, desc: "SMA200 בשיפוע יורד", lookback: 20}
+  macd_bearish:      {points: 10, desc: "MACD מתחת לקו הסיגנל"}
+  distribution:      {points: 10, desc: "ווליום גבוה בירידות (הפצה)", ratio: 1.2}
+  rsi_overbought:    {points: 10, desc: "RSI מעל 75 (שקול מימוש)", level: 75}
+
+thresholds:
+  buy: 70        # at or above → buy recommendation
+  watch: 55      # 55-69 → watch list
+  sell: 60       # at or above → sell / exit recommendation
+
+# ---------------------------------------------------------------------
+#  Stop loss and targets
+# ---------------------------------------------------------------------
+stop_loss:
+  atr_period: 14
+  max_atr_mult: 2.5     # stop no wider than 2.5×ATR
+  min_atr_mult: 1.0     # stop no tighter than 1×ATR (avoid noise)
+  structure_lookback: 10 # swing low of the last 10 days
+  structure_buffer_atr: 0.5
+  max_loss_pct: 8       # O'Neil cap – no more than 8% below entry
+  targets_r: [2, 3]     # targets at 2R and 3R
+  pullback_entry_pct: 2 # if overextended – limit entry at SMA50 + 2%
