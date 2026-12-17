@@ -72,6 +72,7 @@ stop_loss:
 # ---------------------------------------------------------------------
 backtest:
   cost_pct: 0.1   # commission + slippage per round trip (%)
+  max_positions: 10  # at most 10 positions open at once in the portfolio simulation
 
 # ---------------------------------------------------------------------
 #  Phone alerts (Telegram) – the token and chat id are kept in GitHub Secrets

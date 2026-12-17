@@ -147,14 +147,34 @@ def benchmark(bench, start_idx=220):
                 return_pct=round(float((c.iloc[-1] / c.iloc[0] - 1) * 100), 1), max_dd_pct=round(dd, 1))
 
 
-def strategy_curve(trades, risk_pct=1.0):
-    """Approximate return on capital, risking risk_pct of the capital on each trade (compounded)."""
-    eq, peak, dd = 1.0, 1.0, 0.0
-    for x in sorted(trades, key=lambda x: x["exit_date"]):
-        eq *= 1 + x["r"] * risk_pct / 100
-        peak = max(peak, eq)
-        dd = max(dd, 1 - eq / peak)
-    return dict(return_pct=round((eq - 1) * 100, 1), max_dd_pct=round(dd * 100, 1))
+def strategy_curve(trades, risk_pct=1.0, max_pos=10):
+    """Realistic portfolio simulation: at most max_pos open positions at once, risk_pct of the
+    current capital per trade, chronological order. A signal that arrives when the portfolio is full is skipped."""
+    eq, peak, dd, taken, open_ = 1.0, 1.0, 0.0, 0, []
+    for t in sorted(trades, key=lambda x: (x["entry_date"], -x["score"])):
+        for o in sorted([o for o in open_ if o[0] < t["entry_date"]]):   # close positions that already exited
+            eq += o[1] * o[2]
+            peak = max(peak, eq); dd = max(dd, 1 - eq / peak)
+            open_.remove(o)
+        if len(open_) >= max_pos:
+            continue
+        open_.append((t["exit_date"], eq * risk_pct / 100, t["r"]))
+        taken += 1
+    for o in sorted(open_):
+        eq += o[1] * o[2]
+        peak = max(peak, eq); dd = max(dd, 1 - eq / peak)
+    return dict(return_pct=round((eq - 1) * 100, 1), max_dd_pct=round(dd * 100, 1),
+                taken=taken, skipped=len(trades) - taken, max_pos=max_pos)
+
+
+def split_periods(trades, months=12):
+    """Out-of-sample: the last year vs. everything before it."""
+    if not trades:
+        return None
+    last = max(x["entry_date"] for x in trades)
+    cut = str((pd.Timestamp(last) - pd.DateOffset(months=months)).date())
+    return dict(cutoff=cut, before=stats([x for x in trades if x["entry_date"] < cut]),
+                last_year=stats([x for x in trades if x["entry_date"] >= cut]))
 
 
 def run(out_path, universe=None, tickers=None, period="3y"):
@@ -182,6 +202,7 @@ def run(out_path, universe=None, tickers=None, period="3y"):
         print(f"{n}/{len(syms)} {t}: {len(sigs)} candidate days", flush=True)
 
     cur = cfg["thresholds"]["buy"]
+    bt_cfg = cfg.get("backtest", {})
     cur_trades = by_thr.get(cur, [])
     buckets = {}
     for lo, hi in [(55, 64), (65, 69), (70, 74), (75, 79), (80, 100)]:
@@ -201,8 +222,9 @@ def run(out_path, universe=None, tickers=None, period="3y"):
         rules=rule_analysis(by_thr[55], cfg),
         cost_pct=cfg.get("backtest", {}).get("cost_pct", 0.1),
         benchmark=dict(qqq=benchmark(bench) if bench is not None else None,
-                       strategy_1pct=strategy_curve(cur_trades, 1.0),
-                       strategy_2pct=strategy_curve(cur_trades, 2.0)),
+                       strategy_1pct=strategy_curve(cur_trades, 1.0, bt_cfg.get("max_positions", 10)),
+                       strategy_2pct=strategy_curve(cur_trades, 2.0, bt_cfg.get("max_positions", 10))),
+        periods=split_periods(cur_trades),
         trades=sorted([{k: v for k, v in x.items() if k != "rules"} for x in cur_trades], key=lambda x: x["entry_date"], reverse=True)[:300])
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
