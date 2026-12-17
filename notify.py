@@ -35,14 +35,25 @@ def send_ntfy(text, topic, url=""):
     urllib.request.urlopen(req, timeout=20).read()
 
 
-def send(text, token, chat):
+def extra_chat_ids():
+    """Extra recipients from config.yaml (notify.extra_chat_ids), in addition to the Secret."""
+    try:
+        cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("notify", {})
+        return [str(x).strip() for x in (cfg.get("extra_chat_ids") or []) if str(x).strip()]
+    except Exception:
+        return []
+
+
+def send(text, token, chat, _expand=True):
     if token == "ntfy":
         return send_ntfy(text, chat, os.getenv("PAGES_URL", ""))
     ids = [c.strip() for c in str(chat).split(",") if c.strip()]
+    if _expand:
+        ids += [x for x in extra_chat_ids() if x not in ids]
     if len(ids) > 1:                      # several recipients, comma-separated
         for c in ids:
             try:
-                send(text, token, c)
+                send(text, token, c, _expand=False)
             except Exception as e:
                 print(f"send to {c} failed:", e, file=sys.stderr)
         return
