@@ -50,8 +50,8 @@ sell_rules:
   rsi_overbought:    {points: 10, desc: "RSI מעל 75 (שקול מימוש)", level: 75}
 
 thresholds:
-  buy: 70        # at or above → buy recommendation
-  watch: 55      # 55-69 → watch list
+  buy: 75        # at or above → buy recommendation
+  watch: 65      # 55-69 → watch list
   sell: 60       # at or above → sell / exit recommendation
 
 # ---------------------------------------------------------------------
