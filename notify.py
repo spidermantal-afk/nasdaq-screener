@@ -38,6 +38,14 @@ def send_ntfy(text, topic, url=""):
 def send(text, token, chat):
     if token == "ntfy":
         return send_ntfy(text, chat, os.getenv("PAGES_URL", ""))
+    ids = [c.strip() for c in str(chat).split(",") if c.strip()]
+    if len(ids) > 1:                      # several recipients, comma-separated
+        for c in ids:
+            try:
+                send(text, token, c)
+            except Exception as e:
+                print(f"send to {c} failed:", e, file=sys.stderr)
+        return
     data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
                                    "disable_web_page_preview": "true"}).encode()
     urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20).read()
@@ -58,6 +66,26 @@ def discover_chat_id(token):
         print("getUpdates failed:", e, file=sys.stderr)
     print("chat id not found – send any message to your bot in Telegram and run again", file=sys.stderr)
     return None
+
+
+def list_chats(token):
+    """Prints everyone who messaged the bot in the last 24 hours – to add them to TELEGRAM_CHAT_ID."""
+    try:
+        with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20) as r:
+            ups = json.load(r).get("result", [])
+        seen = {}
+        for u in ups:
+            msg = u.get("message") or u.get("edited_message") or u.get("my_chat_member") or {}
+            ch = msg.get("chat", {})
+            if ch.get("id"):
+                seen[ch["id"]] = ch.get("title") or " ".join(filter(None, [ch.get("first_name"), ch.get("last_name")]))
+        print("=== chats that messaged the bot in the last 24 hours ===")
+        for cid, name in seen.items():
+            print(f"  {cid}  ←  {name}")
+        if not seen:
+            print("  (none – ask whoever should get alerts to send the bot a message, then run again)")
+    except Exception as e:
+        print("getUpdates failed:", e, file=sys.stderr)
 
 
 def previous(pages_url):
@@ -105,6 +133,7 @@ def main(test=False):
         path = BASE / "results.json"
     cur = json.load(open(path, encoding="utf-8"))
     if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch":
+        list_chats(token)
         cnt = {k: sum(1 for r in cur["results"] if r["signal"] == k) for k in ("BUY", "WATCH", "SELL")}
         buys = ", ".join(r["ticker"] for r in cur["results"] if r["signal"] == "BUY") or "אין"
         send(f"✅ <b>סורק NASDAQ: סריקה ידנית הושלמה</b>\n"
