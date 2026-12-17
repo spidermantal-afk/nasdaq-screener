@@ -80,6 +80,9 @@
   <div class="bt-sec">
     <h3>השוואה ל-QQQ (קנייה והחזקה) באותה תקופה</h3>
     <div class="kpis" id="btBench" style="padding:0"></div>
+    <h3>בדיקה מחוץ למדגם: השנה האחרונה מול התקופה שלפניה</h3>
+    <table><thead><tr><th>תקופה</th><th>עסקאות</th><th>אחוז הצלחה</th><th>R ממוצע</th><th>Profit Factor</th><th>ירידה מקסימלית (R)</th></tr></thead><tbody id="btPer"></tbody></table>
+    <p class="note">אם התוצאה בשנה האחרונה דומה לתקופה שלפניה, יש יותר סיבה לסמוך על השיטה. אם היא חלשה בהרבה, ייתכן שהחוקים "הותאמו" לעבר.</p>
     <h3>ניתוח לפי חוק: אילו חוקים באמת מנבאים? (כל העסקאות מציון 55)</h3>
     <table><thead><tr><th>חוק</th><th>נקודות</th><th>כשהתקיים: עסקאות</th><th>R ממוצע</th><th>הצלחה</th><th>כשלא התקיים: עסקאות</th><th>R ממוצע</th><th>הפרש (lift)</th><th>מסקנה</th></tr></thead><tbody id="btRules"></tbody></table>
     <p class="note">הפרש חיובי בחוק שנותן נקודות פירושו שהחוק עוזר. בחוק קנס (נקודות שליליות) הפרש שלילי פירושו שהקנס מוצדק. חוק שמסומן "פוגע" או "ללא ערך" הוא מועמד להורדת משקל או להסרה.</p>
@@ -181,13 +184,15 @@ async function loadBt(){
     <td>${sg(x.points)}</td><td>${x.n_hit}</td><td>${x.r_hit==null?"—":sg(x.r_hit)}</td><td>${x.win_hit==null?"—":x.win_hit+"%"}</td>
     <td>${x.n_miss}</td><td>${x.r_miss==null?"—":sg(x.r_miss)}</td><td><b>${x.lift==null?"—":sg(x.lift)}</b></td>
     <td class="${V[x.verdict]||""}">${esc(x.verdict)}</td></tr>`).join("");
+  const pr=bt.periods, prow=(n,x)=>x?`<tr><td>${n}</td><td>${x.trades}</td><td>${x.win_rate}%</td><td>${sg(x.avg_r)}</td><td>${x.profit_factor??"—"}</td><td>${x.max_dd_r}</td></tr>`:"";
+  document.getElementById("btPer").innerHTML=pr?prow("עד "+pr.cutoff,pr.before)+prow("השנה האחרונה (מ-"+pr.cutoff+")",pr.last_year):"<tr><td colspan=6>—</td></tr>";
   const b=bt.benchmark||{}, q=b.qqq||{};
   document.getElementById("btBench").innerHTML=
    `<div class="kpi"><b>${q.return_pct!=null?sg(q.return_pct,"%"):"—"}</b><span>QQQ קנייה והחזקה (${q.start||""} → ${q.end||""})</span></div>
     <div class="kpi"><b>${q.max_dd_pct??"—"}%</b><span>QQQ ירידה מקסימלית</span></div>
-    <div class="kpi"><b>${b.strategy_1pct?sg(b.strategy_1pct.return_pct,"%"):"—"}</b><span>השיטה, סיכון 1% לעסקה</span></div>
+    <div class="kpi"><b>${b.strategy_1pct?sg(b.strategy_1pct.return_pct,"%"):"—"}</b><span>השיטה: 1% סיכון, עד ${b.strategy_1pct?.max_pos??10} פוזיציות (${b.strategy_1pct?.taken??"—"} עסקאות בוצעו)</span></div>
     <div class="kpi"><b>${b.strategy_1pct?b.strategy_1pct.max_dd_pct+"%":"—"}</b><span>השיטה (1%) ירידה מקסימלית</span></div>
-    <div class="kpi"><b>${b.strategy_2pct?sg(b.strategy_2pct.return_pct,"%"):"—"}</b><span>השיטה, סיכון 2% לעסקה</span></div>
+    <div class="kpi"><b>${b.strategy_2pct?sg(b.strategy_2pct.return_pct,"%"):"—"}</b><span>השיטה: 2% סיכון, עד ${b.strategy_2pct?.max_pos??10} פוזיציות</span></div>
     <div class="kpi"><b>${b.strategy_2pct?b.strategy_2pct.max_dd_pct+"%":"—"}</b><span>השיטה (2%) ירידה מקסימלית</span></div>`;
   document.getElementById("btThr").innerHTML=bt.by_threshold.map(x=>`<tr class="${x.threshold===bt.current_threshold?"hl":""}">
     <td><b>${x.threshold}</b>${x.threshold===bt.current_threshold?" (נוכחי)":""}</td><td>${x.trades}</td><td>${x.win_rate}%</td>
