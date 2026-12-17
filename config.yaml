@@ -17,23 +17,24 @@ data:
 
 # ---------------------------------------------------------------------
 #  Buy score (max 100 before penalties)
+#  Weights updated 2026-12-17 from the per-rule backtest analysis (3 years, ~100 stocks)
 # ---------------------------------------------------------------------
 buy_rules:
-  golden_alignment:   {points: 15, desc: "SMA50 מעל SMA200 (מגמה עולה ארוכת טווח)"}
-  fresh_golden_cross: {points: 10, desc: "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)", lookback: 30}
-  price_above_both:   {points: 10, desc: "מחיר > SMA50 > SMA200"}
-  sma200_rising:      {points: 10, desc: "SMA200 בשיפוע עולה (מול 20 ימים אחורה)", lookback: 20}
-  sma50_rising:       {points: 5,  desc: "SMA50 בשיפוע עולה (מול 10 ימים אחורה)", lookback: 10}
-  entry_zone:         {points: 15, desc: "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו", max_above_pct: 4, breakout_days: 5}
-  rsi_healthy:        {points: 10, desc: "RSI(14) בטווח בריא 45-68", low: 45, high: 68}
-  macd_bullish:       {points: 10, desc: "MACD מעל קו הסיגנל"}
-  volume_confirm:     {points: 10, desc: "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר", ratio: 1.2}
-  relative_strength:  {points: 5,  desc: "תשואת 3 חודשים חזקה מ-QQQ", lookback: 63}
+  golden_alignment:   {points: 20, desc: "SMA50 מעל SMA200 (מגמה עולה ארוכת טווח)"}
+  fresh_golden_cross: {points: 5, desc: "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)", lookback: 30}
+  price_above_both:   {points: 15, desc: "מחיר > SMA50 > SMA200"}
+  sma200_rising:      {points: 15, desc: "SMA200 בשיפוע עולה (מול 20 ימים אחורה)", lookback: 20}
+  sma50_rising:       {points: 15,  desc: "SMA50 בשיפוע עולה (מול 10 ימים אחורה)", lookback: 10}
+  entry_zone:         {points: 5, desc: "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו", max_above_pct: 4, breakout_days: 5}
+  rsi_healthy:        {points: 0, desc: "RSI(14) בטווח בריא 45-68", low: 45, high: 68}
+  macd_bullish:       {points: 5, desc: "MACD מעל קו הסיגנל"}
+  volume_confirm:     {points: 5, desc: "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר", ratio: 1.2}
+  relative_strength:  {points: 15,  desc: "תשואת 3 חודשים חזקה מ-QQQ", lookback: 63}
 
 buy_penalties:
-  overextended:   {points: -15, desc: "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50", pct: 12}
+  overextended:   {points: 0, desc: "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50", pct: 12}
   rsi_overbought: {points: -10, desc: "RSI מעל 75 (קנוי יתר)", level: 75}
-  weak_market:    {points: -10, desc: "QQQ מתחת ל-SMA200 (שוק חלש)"}
+  weak_market:    {points: -5, desc: "QQQ מתחת ל-SMA200 (שוק חלש)"}
 
 # ---------------------------------------------------------------------
 #  Sell / exit score (max 100)
