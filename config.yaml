@@ -24,12 +24,12 @@ buy_rules:
   fresh_golden_cross: {points: 5, desc: "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)", lookback: 30}
   price_above_both:   {points: 15, desc: "מחיר > SMA50 > SMA200"}
   sma200_rising:      {points: 15, desc: "SMA200 בשיפוע עולה (מול 20 ימים אחורה)", lookback: 20}
-  sma50_rising:       {points: 15,  desc: "SMA50 בשיפוע עולה (מול 10 ימים אחורה)", lookback: 10}
+  sma50_rising:       {points: 15, desc: "SMA50 בשיפוע עולה (מול 10 ימים אחורה)", lookback: 10}
   entry_zone:         {points: 5, desc: "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו", max_above_pct: 4, breakout_days: 5}
   rsi_healthy:        {points: 0, desc: "RSI(14) בטווח בריא 45-68", low: 45, high: 68}
   macd_bullish:       {points: 5, desc: "MACD מעל קו הסיגנל"}
   volume_confirm:     {points: 5, desc: "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר", ratio: 1.2}
-  relative_strength:  {points: 15,  desc: "תשואת 3 חודשים חזקה מ-QQQ", lookback: 63}
+  relative_strength:  {points: 15, desc: "תשואת 3 חודשים חזקה מ-QQQ", lookback: 63}
 
 buy_penalties:
   overextended:   {points: 0, desc: "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50", pct: 12}
@@ -50,8 +50,8 @@ sell_rules:
   rsi_overbought:    {points: 10, desc: "RSI מעל 75 (שקול מימוש)", level: 75}
 
 thresholds:
-  buy: 75        # at or above → buy recommendation
-  watch: 65      # 55-69 → watch list
+  buy: 75        # at or above → buy recommendation (updated from the backtest)
+  watch: 65      # 65-74 → watch list
   sell: 60       # at or above → sell / exit recommendation
 
 # ---------------------------------------------------------------------
@@ -81,3 +81,4 @@ notify:
   new_buy: true        # alert on a stock that just turned BUY
   new_watch: false     # alert on a stock that just turned WATCH
   holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
+  extra_chat_ids: [210211521]   # more Telegram recipients – replace with your friend's number
