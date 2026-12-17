@@ -12,6 +12,7 @@ import sys
 import time
 import urllib.request
 from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import pandas as pd
@@ -134,7 +135,7 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
 
     order = {"BUY": 0, "WATCH": 1, "SELL": 2, "NONE": 3}
     results.sort(key=lambda r: (order[r["signal"]], -r["buy_score"], -r["sell_score"]))
-    payload = {"generated": datetime.now().strftime("%Y-%m-%d %H:%M"),
+    payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
                "scanned": len(syms), "analyzed": len(results),
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

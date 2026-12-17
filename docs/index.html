@@ -20,7 +20,7 @@
   .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;padding:0 24px}
   .kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}
   .kpi b{display:block;font-size:24px}
-  .kpi span{color:var(--mut);font-size:12px}
+  .kpi > span{color:var(--mut);font-size:12px}
   table{width:calc(100% - 48px);margin:14px 24px 40px;border-collapse:collapse;font-size:14px}
   th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
   th{color:var(--mut);font-weight:600;font-size:12px;position:sticky;top:0;background:var(--bg)}
@@ -37,6 +37,14 @@
   .rules li.hit{color:var(--txt)}
   .rules li em{font-style:normal;display:inline-block;width:40px}
   .plan{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin-bottom:10px;line-height:1.8}
+  .tabs{display:flex;gap:6px}
+  .tab{background:transparent;border:1px solid var(--line);color:var(--mut)}
+  .tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+  .bt-sec{padding:0 24px} .bt-sec h3{font-size:15px;margin:22px 0 8px}
+  .bt-sec table{width:100%;margin:0}
+  .hl td{background:#16243f}
+  .pos{color:var(--buy)} .neg{color:var(--sell)}
+  .note{color:var(--mut);font-size:13px;line-height:1.7;max-width:900px}
   .disc{color:var(--mut);font-size:12px;padding:0 24px 24px}
   @media(max-width:800px){.rules{grid-template-columns:1fr} .hide-m{display:none}}
 </style>
@@ -44,10 +52,12 @@
 <body>
 <header>
   <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
+  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button></div>
   <span class="meta" id="meta">—</span>
   
 </header>
 
+<div id="scanView">
 <div class="kpis" id="kpis"></div>
 <div class="bar" id="filters"></div>
 
@@ -59,6 +69,24 @@
   </tr></thead>
   <tbody id="tb"></tbody>
 </table>
+</div>
+<div id="btView" style="display:none">
+  <div class="kpis" id="btKpis" style="margin-top:14px"></div>
+  <div class="bt-sec">
+    <h3>לפי רף קנייה: איזה רף עובד הכי טוב?</h3>
+    <table><thead><tr><th>רף</th><th>עסקאות</th><th>אחוז הצלחה</th><th>R ממוצע</th><th>סה"כ R</th><th>Profit Factor</th><th>ירידה מקסימלית (R)</th><th>ימי החזקה</th></tr></thead><tbody id="btThr"></tbody></table>
+    <h3>לפי טווח ציון (כל העסקאות מ-55 ומעלה)</h3>
+    <table><thead><tr><th>טווח ציון</th><th>עסקאות</th><th>אחוז הצלחה</th><th>R ממוצע</th><th>סה"כ R</th><th>Profit Factor</th></tr></thead><tbody id="btScore"></tbody></table>
+    <h3>סיבות יציאה</h3><div id="btReasons" class="note"></div>
+    <h3>מניות: הכי טובות והכי גרועות</h3>
+    <table><thead><tr><th>מניה</th><th>עסקאות</th><th>סה"כ R</th></tr></thead><tbody id="btTick"></tbody></table>
+    <h3>עסקאות אחרונות (ברף הנוכחי)</h3>
+    <table><thead><tr><th>מניה</th><th>כניסה</th><th>יציאה</th><th>ציון</th><th>סוג</th><th>מחיר כניסה</th><th>סטופ</th><th>מחיר יציאה</th><th>תשואה</th><th>R</th><th>ימים</th><th>סיבה</th></tr></thead><tbody id="btTrades"></tbody></table>
+    <p class="note">R = יחידת סיכון. 1R הוא המרחק בין הכניסה לסטופ, כך ש־+2R פירושו רווח של פי 2 מהסיכון ו־‎−1R הוא נגיעה בסטופ.
+    R ממוצע חיובי אומר שלאורך זמן השיטה מרוויחה. Profit Factor הוא סך הרווחים חלקי סך ההפסדים, ומעל 1.5 זה טוב.
+    הבקטסט לא כולל עמלות והחלקה, ותוצאות עבר אינן מבטיחות תוצאות עתידיות.</p>
+  </div>
+</div>
 <p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל מסחר לילי). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
 
 <script>
@@ -115,6 +143,40 @@ function detail(r){
   </td></tr>`;
 }
 
+
+let bt=null, view="scan";
+function setView(v){view=v;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
+  document.getElementById("scanView").style.display=v==="scan"?"":"none";
+  document.getElementById("btView").style.display=v==="bt"?"":"none";
+  if(v==="bt"&&!bt) loadBt();
+}
+const sg=v=>v>0?`<bdi dir="ltr" class="pos">+${v}</bdi>`:v<0?`<bdi dir="ltr" class="neg">${v}</bdi>`:v;
+async function loadBt(){
+  try{const r=await fetch("backtest.json?"+Date.now()); if(!r.ok) throw 0; bt=await r.json();}
+  catch(e){document.getElementById("btKpis").innerHTML='<div class="kpi"><span>עדיין אין תוצאות בקטסט. הרץ את "NASDAQ backtest (weekly)" בלשונית Actions ב-GitHub.</span></div>';return;}
+  const s=bt.summary;
+  document.getElementById("btKpis").innerHTML=
+   `<div class="kpi"><b>${s.trades}</b><span>עסקאות (רף ${bt.current_threshold}, ${bt.period})</span></div>
+    <div class="kpi"><b>${s.win_rate}%</b><span>אחוז הצלחה</span></div>
+    <div class="kpi"><b>${sg(s.avg_r)}</b><span>R ממוצע לעסקה</span></div>
+    <div class="kpi"><b>${sg(s.total_r)}</b><span>סה"כ R</span></div>
+    <div class="kpi"><b>${s.profit_factor??"—"}</b><span>Profit Factor</span></div>
+    <div class="kpi"><b>${s.avg_pct}%</b><span>תשואה ממוצעת לעסקה</span></div>
+    <div class="kpi"><b>${s.max_dd_r}R</b><span>ירידה מקסימלית</span></div>
+    <div class="kpi"><b style="font-size:15px">${bt.generated}</b><span>עודכן · ${bt.tickers} מניות</span></div>`;
+  document.getElementById("btThr").innerHTML=bt.by_threshold.map(x=>`<tr class="${x.threshold===bt.current_threshold?"hl":""}">
+    <td><b>${x.threshold}</b>${x.threshold===bt.current_threshold?" (נוכחי)":""}</td><td>${x.trades}</td><td>${x.win_rate}%</td>
+    <td>${sg(x.avg_r)}</td><td>${sg(x.total_r)}</td><td>${x.profit_factor??"—"}</td><td>${x.max_dd_r}</td><td>${x.avg_days}</td></tr>`).join("");
+  document.getElementById("btScore").innerHTML=bt.by_score.map(x=>`<tr><td>${x.bucket}</td><td>${x.trades}</td><td>${x.win_rate}%</td>
+    <td>${sg(x.avg_r)}</td><td>${sg(x.total_r)}</td><td>${x.profit_factor??"—"}</td></tr>`).join("");
+  document.getElementById("btReasons").innerHTML=Object.entries(bt.exit_reasons).map(([k,v])=>`${esc(k)}: <b>${v}</b>`).join(" · ")||"—";
+  const pt=bt.per_ticker, tk=pt.length>16?pt.slice(0,8).concat(pt.slice(-8)):pt;
+  document.getElementById("btTick").innerHTML=tk.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${x.trades}</td><td>${sg(x.total_r)}</td></tr>`).join("");
+  document.getElementById("btTrades").innerHTML=bt.trades.slice(0,100).map(x=>`<tr><td><b>${esc(x.ticker)}</b></td>
+    <td>${x.entry_date}</td><td>${x.exit_date}</td><td>${x.score}</td><td>${x.type==="NOW"?"שוק":"לימיט"}</td><td>${x.entry}</td>
+    <td>${x.stop}</td><td>${x.exit}</td><td>${sg(x.pct)}%</td><td>${sg(x.r)}</td><td>${x.days}</td><td>${esc(x.reason)}</td></tr>`).join("");
+}
 load();
 </script>
 </body>

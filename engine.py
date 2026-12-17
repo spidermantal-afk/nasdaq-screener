@@ -174,4 +174,4 @@ def trade_plan(df, x, pct_above_50, cfg):
     return dict(entry_type=entry_type, entry=round(entry, 2), stop=round(stop, 2),
                 risk_pct=round(risk / entry * 100, 1),
                 targets=[round(entry + k * risk, 2) for k in sl["targets_r"]],
-                trailing="יציאה בסגירה מתחת ל-SMA50; אחרי 2R הזז סטופ לנקודת הכניסה")
+                trailing="אחרי רווח של 1R: יציאה בסגירה מתחת ל-SMA50. יעד ראשי 2R")
