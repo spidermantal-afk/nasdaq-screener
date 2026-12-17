@@ -53,6 +53,12 @@ def fetch(tickers):
             out[t] = df
         except Exception:
             pass
+    try:  # same live price as the scan (hourly bars incl. extended/overnight hours)
+        import yaml
+        from scanner import patch_live_prices
+        patch_live_prices(out, yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")))
+    except Exception as e:
+        print("live price patch failed:", e, file=sys.stderr)
     return out
 
 
