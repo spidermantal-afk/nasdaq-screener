@@ -15,8 +15,8 @@
     181.94
    ],
    "status": "PENDING",
-   "last_price": 167.04,
-   "updated": "2026-12-18 20:49"
+   "last_price": 167.85,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "VRSK-2026-12-16-1",
@@ -34,11 +34,11 @@
    "status": "OPEN",
    "fill": 202.84,
    "fill_date": "2026-12-16",
-   "last_price": 208.91,
-   "updated": "2026-12-18 20:49",
+   "last_price": 207.49,
+   "updated": "2026-12-18 21:46",
    "armed": true,
-   "open_r": 0.6,
-   "open_pct": 2.99
+   "open_r": 0.46,
+   "open_pct": 2.29
   },
   {
    "id": "NXPI-2026-12-17-2",
@@ -54,8 +54,8 @@
     292.35
    ],
    "status": "PENDING",
-   "last_price": 273.94,
-   "updated": "2026-12-18 20:49"
+   "last_price": 275.04,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "CSCO-2026-12-17-3",
@@ -71,8 +71,8 @@
     121.79
    ],
    "status": "PENDING",
-   "last_price": 130.93,
-   "updated": "2026-12-18 20:49"
+   "last_price": 131.66,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "ABNB-2026-12-16-4",
@@ -90,11 +90,11 @@
    "status": "OPEN",
    "fill": 182.65,
    "fill_date": "2026-12-16",
-   "last_price": 183.84,
-   "updated": "2026-12-18 20:49",
+   "last_price": 183.92,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.13,
-   "open_pct": 0.65
+   "open_r": 0.14,
+   "open_pct": 0.7
   },
   {
    "id": "AMGN-2026-12-17-5",
@@ -112,11 +112,11 @@
    "status": "OPEN",
    "fill": 466.6,
    "fill_date": "2026-12-17",
-   "last_price": 474.89,
-   "updated": "2026-12-18 20:49",
+   "last_price": 474.27,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.47,
-   "open_pct": 1.78
+   "open_r": 0.44,
+   "open_pct": 1.64
   },
   {
    "id": "ADP-2026-12-17-6",
@@ -134,11 +134,11 @@
    "status": "OPEN",
    "fill": 304.86,
    "fill_date": "2026-12-17",
-   "last_price": 312.3,
-   "updated": "2026-12-18 20:49",
+   "last_price": 312.65,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.55,
-   "open_pct": 2.44
+   "open_r": 0.58,
+   "open_pct": 2.56
   },
   {
    "id": "CTAS-2026-12-17-7",
@@ -156,11 +156,11 @@
    "status": "OPEN",
    "fill": 224.57,
    "fill_date": "2026-12-17",
-   "last_price": 225.96,
-   "updated": "2026-12-18 20:49",
+   "last_price": 225.82,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.11,
-   "open_pct": 0.62
+   "open_r": 0.1,
+   "open_pct": 0.56
   },
   {
    "id": "CCEP-2026-12-17-8",
@@ -178,11 +178,11 @@
    "status": "OPEN",
    "fill": 116.72,
    "fill_date": "2026-12-17",
-   "last_price": 116.68,
-   "updated": "2026-12-18 20:49",
+   "last_price": 116.61,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": -0.01,
-   "open_pct": -0.03
+   "open_r": -0.03,
+   "open_pct": -0.09
   },
   {
    "id": "IDXX-2026-12-16-9",
@@ -198,8 +198,8 @@
     724.36
    ],
    "status": "PENDING",
-   "last_price": 714.56,
-   "updated": "2026-12-18 20:49"
+   "last_price": 713.78,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "PANW-2026-12-17-10",
@@ -215,8 +215,8 @@
     460.2
    ],
    "status": "PENDING",
-   "last_price": 487.34,
-   "updated": "2026-12-18 20:49"
+   "last_price": 487.56,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "BIIB-2026-12-16-11",
@@ -232,8 +232,8 @@
     295.01
    ],
    "status": "PENDING",
-   "last_price": 299.23,
-   "updated": "2026-12-18 20:49"
+   "last_price": 298.82,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "REGN-2026-12-16-12",
@@ -249,8 +249,8 @@
     1025.61
    ],
    "status": "PENDING",
-   "last_price": 1030.37,
-   "updated": "2026-12-18 20:49"
+   "last_price": 1029.58,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "ZS-2026-12-17-13",
@@ -266,8 +266,8 @@
     287.42
    ],
    "status": "PENDING",
-   "last_price": 285.5,
-   "updated": "2026-12-18 20:49"
+   "last_price": 285.51,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "CDW-2026-12-16-14",
@@ -283,8 +283,8 @@
     189.59
    ],
    "status": "PENDING",
-   "last_price": 189.46,
-   "updated": "2026-12-18 20:49"
+   "last_price": 189.21,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "AMZN-2026-12-17-15",
@@ -302,11 +302,11 @@
    "status": "OPEN",
    "fill": 256.38,
    "fill_date": "2026-12-17",
-   "last_price": 266.14,
-   "updated": "2026-12-18 20:49",
+   "last_price": 266.19,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.65,
-   "open_pct": 3.81
+   "open_r": 0.66,
+   "open_pct": 3.83
   },
   {
    "id": "ROP-2026-12-17-16",
@@ -324,11 +324,11 @@
    "status": "OPEN",
    "fill": 452.44,
    "fill_date": "2026-12-17",
-   "last_price": 454.93,
-   "updated": "2026-12-18 20:49",
+   "last_price": 456.15,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.12,
-   "open_pct": 0.55
+   "open_r": 0.18,
+   "open_pct": 0.82
   },
   {
    "id": "VRTX-2026-12-17-17",
@@ -346,11 +346,11 @@
    "status": "OPEN",
    "fill": 532.43,
    "fill_date": "2026-12-17",
-   "last_price": 527.07,
-   "updated": "2026-12-18 20:49",
+   "last_price": 525.58,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": -0.19,
-   "open_pct": -1.01
+   "open_r": -0.24,
+   "open_pct": -1.29
   },
   {
    "id": "COST-2026-12-17-18",
@@ -368,8 +368,8 @@
    "status": "OPEN",
    "fill": 1027.25,
    "fill_date": "2026-12-17",
-   "last_price": 1038.94,
-   "updated": "2026-12-18 20:49",
+   "last_price": 1039.0,
+   "updated": "2026-12-18 21:46",
    "armed": false,
    "open_r": 0.29,
    "open_pct": 1.14
@@ -388,8 +388,8 @@
     516.38
    ],
    "status": "PENDING",
-   "last_price": 482.09,
-   "updated": "2026-12-18 20:49"
+   "last_price": 481.43,
+   "updated": "2026-12-18 21:46"
   },
   {
    "id": "SBUX-2026-12-18-20",
@@ -407,11 +407,11 @@
    "status": "OPEN",
    "fill": 104.78,
    "fill_date": "2026-12-18",
-   "last_price": 105.07,
-   "updated": "2026-12-18 20:49",
+   "last_price": 105.16,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": 0.05,
-   "open_pct": 0.28
+   "open_r": 0.06,
+   "open_pct": 0.36
   },
   {
    "id": "MNST-2026-12-18-21",
@@ -429,11 +429,11 @@
    "status": "OPEN",
    "fill": 45.05,
    "fill_date": "2026-12-18",
-   "last_price": 44.85,
-   "updated": "2026-12-18 20:49",
+   "last_price": 44.72,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": -0.07,
-   "open_pct": -0.44
+   "open_r": -0.11,
+   "open_pct": -0.73
   },
   {
    "id": "FAST-2026-12-18-22",
@@ -451,14 +451,14 @@
    "status": "OPEN",
    "fill": 53.03,
    "fill_date": "2026-12-18",
-   "last_price": 52.6,
-   "updated": "2026-12-18 20:49",
+   "last_price": 52.59,
+   "updated": "2026-12-18 21:46",
    "armed": false,
-   "open_r": -0.14,
-   "open_pct": -0.81
+   "open_r": -0.15,
+   "open_pct": -0.83
   }
  ],
- "updated": "2026-12-18 20:49",
+ "updated": "2026-12-18 21:46",
  "summary": {
   "signals": 23,
   "pending": 10,
@@ -469,6 +469,6 @@
   "avg_r": null,
   "total_r": 0,
   "profit_factor": null,
-  "open_r": 2.56
+  "open_r": 2.38
  }
 }
