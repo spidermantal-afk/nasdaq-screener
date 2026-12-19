@@ -120,6 +120,17 @@ def evaluate(p, df):
         return p["status"].lower()
     p["open_r"] = round((p["last_price"] - fill) / risk, 2)
     p["open_pct"] = round((p["last_price"] / fill - 1) * 100, 2)
+    warned = p.setdefault("warned", [])
+    lp = p["last_price"]
+    if "near_stop" not in warned and lp - stop <= 0.25 * risk:
+        warned.append("near_stop")
+        return event or "near_stop"
+    if "plus1r" not in warned and armed:
+        warned.append("plus1r")
+        return event or "plus1r"
+    if "near_target" not in warned and target - lp <= 0.25 * risk:
+        warned.append("near_target")
+        return event or "near_target"
     return event
 
 
@@ -169,7 +180,7 @@ def main():
     for p in pos:
         if p["status"] in ACTIVE and p["ticker"] in bars:
             ev = evaluate(p, bars[p["ticker"]])
-            if ev in ("win", "loss", "exit", "filled", "expired"):
+            if ev in ("win", "loss", "exit", "filled", "expired", "near_stop", "plus1r", "near_target"):
                 events.append((ev, p))
 
     data.update(updated=now(), summary=summary(pos), positions=pos)
@@ -190,15 +201,21 @@ def alert(events):
             chat = notify.discover_chat_id(token)
         if not token or not chat:
             return
-        icon = {"win": "🎯", "loss": "🛑", "exit": "↩️", "filled": "📥", "expired": "⌛"}
+        icon = {"win": "🎯", "loss": "🛑", "exit": "↩️", "filled": "📥", "expired": "⌛",
+                "near_stop": "⚠️", "plus1r": "📈", "near_target": "🔔"}
         text = {"win": "הגיעה ליעד", "loss": "נעצרה בסטופ", "exit": "יצאה", "filled": "פקודת הלימיט בוצעה",
-                "expired": "הלימיט לא בוצע תוך 10 ימים, האיתות בוטל"}
+                "expired": "הלימיט לא בוצע תוך 10 ימים, האיתות בוטל",
+                "near_stop": "מתקרבת לסטופ",
+                "plus1r": "הגיעה לרווח של 1R: מכאן יציאה בסגירה מתחת ל-SMA50, ושקול להזיז את הסטופ לנקודת הכניסה",
+                "near_target": "מתקרבת ליעד 2R"}
         for ev, p in events[:10]:
             line = f'{icon[ev]} <b>{p["ticker"]}</b> (מעקב חי) · {text[ev]}'
             if ev in ("win", "loss", "exit"):
                 line += f'\nכניסה {p["fill"]} → יציאה {p["exit"]} · {p["r"]:+}R ({p["pct"]:+}%)'
                 if p.get("reason"):
                     line += f' · {p["reason"]}'
+            elif ev in ("near_stop", "plus1r", "near_target"):
+                line += f'\nכניסה {p["fill"]} · מחיר עכשיו {p["last_price"]} · סטופ {p["stop"]} · יעד {p["targets"][0]} · {p["open_r"]:+}R'
             elif ev == "filled":
                 line += f'\nכניסה {p["fill"]} · סטופ {p["stop"]} · יעד {p["targets"][0]}'
             notify.send(line, token, chat)
