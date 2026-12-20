@@ -41,12 +41,17 @@ jobs:
       - name: SEC filings (insider buys, 8-K, 13D)
         run: python sec_watch.py
         continue-on-error: true
+      - name: My positions (personal alerts)
+        run: python my_positions.py
+        continue-on-error: true
+        env:
+          MY_POSITIONS: ${{ secrets.MY_POSITIONS }}
       - name: Save tracking history
         continue-on-error: true
         run: |
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
-          for f in docs/tracking.json docs/sec_state.json docs/health.json; do [ -f "$f" ] && git add "$f" || true; done
+          for f in docs/tracking.json docs/sec_state.json docs/health.json docs/my_state.json; do [ -f "$f" ] && git add "$f" || true; done
           git commit -m "tracking $(date -u +%F-%H%M)" || exit 0
           git pull --rebase -X theirs || true
           git push
