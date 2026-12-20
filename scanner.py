@@ -119,6 +119,43 @@ def patch_live_prices(data, cfg):
         time.sleep(1)
 
 
+def _news_item(n):
+    """yfinance returns news in two formats (old/new) – normalize to title/source/link/date."""
+    c = n.get("content") or n
+    title = c.get("title")
+    src = (c.get("provider") or {}).get("displayName") or n.get("publisher")
+    link = (c.get("canonicalUrl") or {}).get("url") or (c.get("clickThroughUrl") or {}).get("url") or n.get("link")
+    date = c.get("pubDate") or c.get("displayTime")
+    if not date and n.get("providerPublishTime"):
+        date = datetime.utcfromtimestamp(n["providerPublishTime"]).isoformat()
+    return {"title": title, "source": src, "link": link, "date": (date or "")[:10]} if title else None
+
+
+def enrich(results, cfg):
+    """For BUY/WATCH stocks: next earnings date. A BUY with a report within `block_days` → becomes WATCH
+    (risk of a price gap through the stop)."""
+    import yfinance as yf
+    block = int((cfg.get("earnings") or {}).get("block_days", 5))
+    today = pd.Timestamp.now(tz="Asia/Jerusalem").normalize().tz_localize(None)
+    for r in results:
+        if r["signal"] not in ("BUY", "WATCH"):
+            continue
+        try:
+            cal = yf.Ticker(r["ticker"]).calendar or {}
+            ed = cal.get("Earnings Date") if isinstance(cal, dict) else None
+            if ed:
+                d = pd.Timestamp(ed[0] if isinstance(ed, (list, tuple)) else ed)
+                if d >= today - pd.Timedelta(days=1):
+                    r["earnings"] = str(d.date())
+                    r["earnings_days"] = int((d - today).days)
+        except Exception:
+            pass
+        if r["signal"] == "BUY" and r.get("earnings_days") is not None and 0 <= r["earnings_days"] <= block:
+            r["signal"] = "WATCH"
+            r["blocked"] = f"דוח רבעוני בעוד {r['earnings_days']} ימים ({r['earnings']}), הכניסה נדחית עד אחרי הדוח"
+        time.sleep(0.3)
+
+
 def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     out_path = Path(out_path)
     cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8"))
@@ -138,6 +175,11 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                     results.append(r)
             except Exception as e:  # one bad ticker doesn't stop the scan
                 print(f"{t}: {e}", file=sys.stderr)
+
+    try:
+        enrich(results, cfg)
+    except Exception as e:
+        print("enrich failed:", e, file=sys.stderr)
 
     order = {"BUY": 0, "WATCH": 1, "SELL": 2, "NONE": 3}
     results.sort(key=lambda r: (order[r["signal"]], -r["buy_score"], -r["sell_score"]))

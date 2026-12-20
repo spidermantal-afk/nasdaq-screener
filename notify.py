@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import re
+import html
 import sys
 import urllib.parse
 import urllib.request
@@ -110,16 +111,34 @@ def previous(pages_url):
         return None
 
 
+def skipped_note(ticker):
+    """Note from the tracker when a stock was not entered because of portfolio limits."""
+    try:
+        t = json.load(open(BASE / "docs" / "tracking.json", encoding="utf-8"))
+        for s in t.get("skipped_now", []):
+            if s["ticker"] == ticker:
+                return f"⛔ <b>לא נכנס למעקב:</b> {s['reason']}\n"
+    except Exception:
+        pass
+    return ""
+
+
 def buy_msg(r, url):
     p = r["plan"]
     entry = (f"כניסה במחיר שוק: <b>{p['entry']}</b>" if p["entry_type"] == "NOW"
              else f"לימיט (המתן לתיקון): <b>{p['entry']}</b>")
     hits = [h["desc"] for h in r["buy_rules"] if h["hit"] and h["points"] > 0][:4]
+    extra = ""
+    if r.get("earnings"):
+        d = r.get("earnings_days", 99)
+        warn = "⚠️ " if d <= 7 else "📅 "
+        extra += f"{warn}דוח רבעוני: {r['earnings']} (בעוד {d} ימים)" + (" — סיכון לפער מחיר מעבר לסטופ" if d <= 7 else "") + "\n"
     return (f"🟢 <b>{r['ticker']}</b> · איתות קנייה · ציון {r['buy_score']}\n"
             f"מחיר: {r['price']}\n{entry}\n"
             f"סטופ לוס: <b>{p['stop']}</b> (−{p['risk_pct']}%)\n"
             f"יעדים: {' / '.join(map(str, p['targets']))}\n"
             + "".join(f"• {h}\n" for h in hits)
+            + extra + skipped_note(r["ticker"])
             + (f'<a href="{url}">לדשבורד</a>' if url else ""))
 
 
