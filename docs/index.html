@@ -166,7 +166,10 @@ function detail(r){
   const plan=p?`<div class="plan"><b>תוכנית מסחר:</b> ${p.entry_type==="NOW"?"כניסה במחיר השוק":"המתן לתיקון: פקודת לימיט"} ב-<b>${p.entry}</b> ·
      סטופ לוס <b style="color:var(--sell)">${p.stop}</b> (−${p.risk_pct}%) · יעדים: ${p.targets.join(" / ")}<br>
      <span style="color:var(--mut)">${esc(p.trailing)}</span></div>`:"";
-  return `<tr class="det"><td colspan="11">${plan}
+  const ed=r.earnings?`<div class="plan" style="${r.earnings_days<=7?'border-color:var(--watch)':''}">${r.earnings_days<=7?"⚠️":"📅"} <b>דוח רבעוני:</b> ${esc(r.earnings)} (בעוד ${r.earnings_days} ימים)${r.earnings_days<=7?" · סיכון לפער מחיר מעבר לסטופ":""}</div>`:"";
+  const nw=(r.news||[]).length?`<div class="plan"><b>חדשות אחרונות:</b><br>${r.news.map(x=>`📰 ${x.link?`<a href="${esc(x.link)}" target="_blank" style="color:var(--acc)">${esc(x.title)}</a>`:esc(x.title)} <span style="color:var(--mut)">· ${esc(x.source||"")} ${esc(x.date||"")}</span>`).join("<br>")}</div>`:"";
+  const bl=r.blocked?`<div class="plan" style="border-color:var(--watch)">⏸️ <b>איתות הקנייה נדחה:</b> ${esc(r.blocked)}</div>`:"";
+  return `<tr class="det"><td colspan="11">${bl}${plan}${ed}${nw}
     <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
     <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
     <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}</div>
