@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
@@ -37,19 +38,32 @@ ITEMS_8K = {  # material items only (2.02 results, 7.01/9.01 press releases/exhi
 
 # ------------------------------------------------------------------ http
 def ua(cfg):
-    return (cfg.get("sec") or {}).get("user_agent") or "nasdaq-screener spidermantal-afk@users.noreply.github.com"
+    """SEC requires a name + a real email. Taken from the SEC_USER_AGENT Secret (preferred, not public) or from config."""
+    return (os.getenv("SEC_USER_AGENT") or (cfg.get("sec") or {}).get("user_agent")
+            or "nasdaq-screener spidermantal-afk@users.noreply.github.com").strip()
 
 
 def get(url, agent, tries=3):
+    import gzip
+    import urllib.error
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept-Encoding": "identity"})
+            req = urllib.request.Request(url, headers={"User-Agent": agent, "Accept-Encoding": "gzip, deflate",
+                                                       "Host": urllib.parse.urlparse(url).netloc})
             with urllib.request.urlopen(req, timeout=30) as r:
-                return r.read()
-        except Exception as e:
+                data = r.read()
+                return gzip.decompress(data) if r.headers.get("Content-Encoding") == "gzip" else data
+        except urllib.error.HTTPError as e:
+            body = e.read()[:300].decode("utf-8", "replace")
+            print(f"SEC answered {e.code} for {url}\nUser-Agent sent: {agent}\n{body}", file=sys.stderr)
+            if e.code in (401, 403) or i == tries - 1:
+                raise SystemExit(f"SEC blocked the request ({e.code}). Make sure the SEC_USER_AGENT Secret "
+                                 f"holds a name + real email, e.g.: Rotem Screener rotem@gmail.com")
+            time.sleep(2 * (i + 1))
+        except Exception:
             if i == tries - 1:
                 raise
-            time.sleep(1.5 * (i + 1))
+            time.sleep(2 * (i + 1))
     return b""
 
 
