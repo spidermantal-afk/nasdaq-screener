@@ -137,6 +137,11 @@ def analyze(ticker, df, bench, cfg):
     else:
         signal = "NONE"
 
+    blocked = None
+    if signal == "BUY" and not bench_ok and (cfg.get("regime") or {}).get("block_buys_in_weak_market"):
+        signal = "WATCH"
+        blocked = "השוק חלש (QQQ מתחת ל-SMA200), לא נכנסים לעסקאות חדשות עד שהמגמה תתהפך"
+
     plan = trade_plan(df, x, pct_above_50, cfg) if signal in ("BUY", "WATCH") else None
 
     return dict(ticker=ticker, signal=signal, buy_score=int(buy_score), sell_score=int(sell_score),
@@ -145,7 +150,8 @@ def analyze(ticker, df, bench, cfg):
                 atr=round(x["atr"], 2), vol_ratio=round(vol_ratio, 2),
                 dollar_vol_m=round(dollar_vol, 1), plan=plan,
                 buy_rules=buy_hits, sell_rules=sell_hits,
-                date=str(df.index[-1].date()), live_ts=df.attrs.get("live_ts"))
+                date=str(df.index[-1].date()), live_ts=df.attrs.get("live_ts"),
+                market_weak=not bench_ok, **({"blocked": blocked} if blocked else {}))
 
 
 def trade_plan(df, x, pct_above_50, cfg):

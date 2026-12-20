@@ -79,7 +79,8 @@
 </table>
 </div>
 <div id="btView" style="display:none">
-  <div class="kpis" id="btKpis" style="margin-top:14px"></div>
+  <div class="bar" id="btUni"></div>
+  <div class="kpis" id="btKpis"></div>
   <div class="bt-sec">
     <h3>השוואה ל-QQQ (קנייה והחזקה) באותה תקופה</h3>
     <div class="kpis" id="btBench" style="padding:0"></div>
@@ -187,9 +188,13 @@ function setView(v){view=v;
   if(v==="live"&&!lv) loadLive();
 }
 const sg=(v,u="")=>v>0?`<bdi dir="ltr" class="pos">+${v}${u}</bdi>`:v<0?`<bdi dir="ltr" class="neg">${v}${u}</bdi>`:`<bdi dir="ltr">${v}${u}</bdi>`;
+let btFile="backtest.json";
 async function loadBt(){
-  try{const r=await fetch("backtest.json?"+Date.now()); if(!r.ok) throw 0; bt=await r.json();}
-  catch(e){document.getElementById("btKpis").innerHTML='<div class="kpi"><span>עדיין אין תוצאות בקטסט. הרץ את "NASDAQ backtest (weekly)" בלשונית Actions ב-GitHub.</span></div>';return;}
+  document.getElementById("btUni").innerHTML=[["backtest.json","NASDAQ-100"],["backtest_full.json","כל מניות הנאסד\"ק (בלי הטיית שורדים)"]].map(([f,n])=>
+    `<span class="chip ${f===btFile?"on":""}" onclick="btFile='${f}';bt=null;loadBt()">${n}</span>`).join("");
+  try{const r=await fetch(btFile+"?"+Date.now()); if(!r.ok) throw 0; bt=await r.json();}
+  catch(e){document.getElementById("btKpis").innerHTML=`<div class="kpi"><span>${btFile==="backtest.json"?'עדיין אין תוצאות בקטסט. הרץ את "NASDAQ backtest (weekly)" ב-Actions.':'עדיין אין בקטסט על כל הנאסד"ק. ב-Actions הרץ את "NASDAQ backtest (weekly)" ובחר universe: full (לוקח כשעה וחצי).'}</span></div>`;
+    ["btThr","btScore","btRules","btBench","btPer","btTick","btTrades"].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML="";});return;}
   const s=bt.summary;
   document.getElementById("btKpis").innerHTML=
    `<div class="kpi"><b>${s.trades}</b><span>עסקאות (רף ${bt.current_threshold}, ${bt.period})</span></div>

@@ -35,6 +35,8 @@ def signals_for(ticker, df, bench, cfg):
     for i in range(220, len(df) - 1):
         d = df.index[i]
         r = analyze(ticker, df.iloc[:i + 1], bench.loc[:d] if bench is not None else None, cfg)
+        if r and r.get("market_weak") and (cfg.get("regime") or {}).get("block_buys_in_weak_market"):
+            continue  # same as live: no new trades in a weak market
         if r and r["plan"]:
             hits = [h["rule"] + ("" if h["points"] > 0 else "*") for h in r["buy_rules"] if h["hit"]]
             out.append((i, r["buy_score"], r["plan"], hits))
@@ -214,7 +216,7 @@ def run(out_path, universe=None, tickers=None, period="3y"):
                   if cur_trades else [])
     payload = dict(
         generated=datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
-        period=period, tickers=len(syms), current_threshold=cur,
+        period=period, tickers=len(syms), universe=universe or cfg["universe"]["source"], current_threshold=cur,
         summary=stats(cur_trades),
         by_threshold=[dict(threshold=t, **stats(by_thr[t])) for t in THRESHOLDS],
         by_score=[dict(bucket=k, **v) for k, v in buckets.items()],
@@ -233,12 +235,13 @@ def run(out_path, universe=None, tickers=None, period="3y"):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=str(BASE / "docs" / "backtest.json"))
+    ap.add_argument("--out", default=None)
     ap.add_argument("--universe", choices=["ndx100", "full", "custom"])
     ap.add_argument("--tickers", nargs="*")
     ap.add_argument("--period", default="3y")
     a = ap.parse_args()
-    p = run(a.out, a.universe, a.tickers, a.period)
+    out = a.out or str(BASE / "docs" / ("backtest_full.json" if a.universe == "full" else "backtest.json"))
+    p = run(out, a.universe, a.tickers, a.period)
     print(json.dumps(p["summary"], ensure_ascii=False))
     for row in p["by_threshold"]:
         print(row)
