@@ -1,0 +1,12178 @@
+{
+ "generated": "2026-12-20 16:24",
+ "period": "3y",
+ "tickers": 3894,
+ "universe": "full",
+ "current_threshold": 75,
+ "summary": {
+  "trades": 9369,
+  "win_rate": 45.7,
+  "avg_r": 0.25,
+  "total_r": 2344.5,
+  "avg_pct": 1.49,
+  "avg_days": 7.7,
+  "max_dd_r": 279.6,
+  "profit_factor": 1.51,
+  "avg_r_gross": 0.27
+ },
+ "by_threshold": [
+  {
+   "threshold": 55,
+   "trades": 13460,
+   "win_rate": 45.8,
+   "avg_r": 0.19,
+   "total_r": 2541.2,
+   "avg_pct": 1.03,
+   "avg_days": 7.1,
+   "max_dd_r": 469.8,
+   "profit_factor": 1.38,
+   "avg_r_gross": 0.21
+  },
+  {
+   "threshold": 60,
+   "trades": 13460,
+   "win_rate": 45.8,
+   "avg_r": 0.19,
+   "total_r": 2541.2,
+   "avg_pct": 1.03,
+   "avg_days": 7.1,
+   "max_dd_r": 469.8,
+   "profit_factor": 1.38,
+   "avg_r_gross": 0.21
+  },
+  {
+   "threshold": 65,
+   "trades": 13460,
+   "win_rate": 45.8,
+   "avg_r": 0.19,
+   "total_r": 2541.2,
+   "avg_pct": 1.03,
+   "avg_days": 7.1,
+   "max_dd_r": 469.8,
+   "profit_factor": 1.38,
+   "avg_r_gross": 0.21
+  },
+  {
+   "threshold": 70,
+   "trades": 10863,
+   "win_rate": 45.5,
+   "avg_r": -1.73,
+   "total_r": -18834.2,
+   "avg_pct": 1.27,
+   "avg_days": 7.5,
+   "max_dd_r": 21257.5,
+   "profit_factor": 0.29,
+   "avg_r_gross": 0.24
+  },
+  {
+   "threshold": 75,
+   "trades": 9369,
+   "win_rate": 45.7,
+   "avg_r": 0.25,
+   "total_r": 2344.5,
+   "avg_pct": 1.49,
+   "avg_days": 7.7,
+   "max_dd_r": 279.6,
+   "profit_factor": 1.51,
+   "avg_r_gross": 0.27
+  },
+  {
+   "threshold": 80,
+   "trades": 8037,
+   "win_rate": 46.3,
+   "avg_r": 0.27,
+   "total_r": 2136.2,
+   "avg_pct": 1.58,
+   "avg_days": 7.2,
+   "max_dd_r": 242.8,
+   "profit_factor": 1.55,
+   "avg_r_gross": 0.29
+  },
+  {
+   "threshold": 85,
+   "trades": 6954,
+   "win_rate": 41.7,
+   "avg_r": 0.16,
+   "total_r": 1122.7,
+   "avg_pct": 0.95,
+   "avg_days": 7.5,
+   "max_dd_r": 220.7,
+   "profit_factor": 1.31,
+   "avg_r_gross": 0.18
+  }
+ ],
+ "by_score": [
+  {
+   "bucket": "55-64",
+   "trades": 0,
+   "win_rate": 0,
+   "avg_r": 0,
+   "total_r": 0,
+   "avg_pct": 0,
+   "avg_days": 0,
+   "max_dd_r": 0,
+   "profit_factor": 0,
+   "avg_r_gross": 0
+  },
+  {
+   "bucket": "65-69",
+   "trades": 3654,
+   "win_rate": 43.7,
+   "avg_r": 0.02,
+   "total_r": 60.5,
+   "avg_pct": -0.18,
+   "avg_days": 6.9,
+   "max_dd_r": 185.0,
+   "profit_factor": 1.03,
+   "avg_r_gross": 0.04
+  },
+  {
+   "bucket": "70-74",
+   "trades": 2152,
+   "win_rate": 43.5,
+   "avg_r": 0.1,
+   "total_r": 209.0,
+   "avg_pct": 0.25,
+   "avg_days": 7.8,
+   "max_dd_r": 96.5,
+   "profit_factor": 1.18,
+   "avg_r_gross": 0.12
+  },
+  {
+   "bucket": "75-79",
+   "trades": 1585,
+   "win_rate": 39.7,
+   "avg_r": 0.12,
+   "total_r": 192.0,
+   "avg_pct": 0.71,
+   "avg_days": 10.0,
+   "max_dd_r": 71.1,
+   "profit_factor": 1.22,
+   "avg_r_gross": 0.14
+  },
+  {
+   "bucket": "80-100",
+   "trades": 6069,
+   "win_rate": 49.5,
+   "avg_r": 0.34,
+   "total_r": 2079.7,
+   "avg_pct": 2.11,
+   "avg_days": 6.2,
+   "max_dd_r": 182.2,
+   "profit_factor": 1.76,
+   "avg_r_gross": 0.36
+  }
+ ],
+ "exit_reasons": {
+  "סטופ": 3869,
+  "יעד 2R": 3120,
+  "מתחת SMA50": 2321,
+  "60 ימים": 47,
+  "פתוחה": 12
+ },
+ "per_ticker": [
+  {
+   "ticker": "COGT",
+   "trades": 8,
+   "total_r": 24.45
+  },
+  {
+   "ticker": "ALMS",
+   "trades": 3,
+   "total_r": 21.64
+  },
+  {
+   "ticker": "ROIV",
+   "trades": 13,
+   "total_r": 18.99
+  },
+  {
+   "ticker": "JAZZ",
+   "trades": 14,
+   "total_r": 18.74
+  },
+  {
+   "ticker": "TIGO",
+   "trades": 18,
+   "total_r": 18.01
+  },
+  {
+   "ticker": "MRCY",
+   "trades": 14,
+   "total_r": 17.39
+  },
+  {
+   "ticker": "PPTA",
+   "trades": 20,
+   "total_r": 17.39
+  },
+  {
+   "ticker": "AVGO",
+   "trades": 11,
+   "total_r": 15.82
+  },
+  {
+   "ticker": "MRNA",
+   "trades": 7,
+   "total_r": 15.43
+  },
+  {
+   "ticker": "GTX",
+   "trades": 12,
+   "total_r": 15.22
+  },
+  {
+   "ticker": "RPRX",
+   "trades": 12,
+   "total_r": 15.2
+  },
+  {
+   "ticker": "SLAB",
+   "trades": 8,
+   "total_r": 14.72
+  },
+  {
+   "ticker": "FLEX",
+   "trades": 18,
+   "total_r": 14.5
+  },
+  {
+   "ticker": "IBKR",
+   "trades": 13,
+   "total_r": 14.25
+  },
+  {
+   "ticker": "LTBR",
+   "trades": 11,
+   "total_r": 14.13
+  },
+  {
+   "ticker": "MU",
+   "trades": 14,
+   "total_r": 13.68
+  },
+  {
+   "ticker": "GCT",
+   "trades": 12,
+   "total_r": 13.43
+  },
+  {
+   "ticker": "NTRA",
+   "trades": 11,
+   "total_r": 13.37
+  },
+  {
+   "ticker": "LASR",
+   "trades": 12,
+   "total_r": 13.37
+  },
+  {
+   "ticker": "DFTX",
+   "trades": 13,
+   "total_r": 13.24
+  },
+  {
+   "ticker": "AXSM",
+   "trades": 14,
+   "total_r": 13.19
+  },
+  {
+   "ticker": "AGNC",
+   "trades": 9,
+   "total_r": 13.16
+  },
+  {
+   "ticker": "BTSG",
+   "trades": 14,
+   "total_r": 13.16
+  },
+  {
+   "ticker": "SSRM",
+   "trades": 17,
+   "total_r": 13.02
+  },
+  {
+   "ticker": "ATRO",
+   "trades": 14,
+   "total_r": 13.01
+  },
+  {
+   "ticker": "PLTR",
+   "trades": 14,
+   "total_r": 12.67
+  },
+  {
+   "ticker": "SMTC",
+   "trades": 17,
+   "total_r": 12.65
+  },
+  {
+   "ticker": "EVRG",
+   "trades": 15,
+   "total_r": 12.63
+  },
+  {
+   "ticker": "KLAC",
+   "trades": 11,
+   "total_r": 12.59
+  },
+  {
+   "ticker": "ARQT",
+   "trades": 17,
+   "total_r": 12.51
+  },
+  {
+   "ticker": "SEPN",
+   "trades": 14,
+   "total_r": 12.36
+  },
+  {
+   "ticker": "JOYY",
+   "trades": 14,
+   "total_r": 12.32
+  },
+  {
+   "ticker": "BIIB",
+   "trades": 10,
+   "total_r": 12.31
+  },
+  {
+   "ticker": "DJCO",
+   "trades": 15,
+   "total_r": 12.08
+  },
+  {
+   "ticker": "EXTR",
+   "trades": 12,
+   "total_r": 11.9
+  },
+  {
+   "ticker": "DMRA",
+   "trades": 6,
+   "total_r": 11.89
+  },
+  {
+   "ticker": "CCEP",
+   "trades": 14,
+   "total_r": 11.67
+  },
+  {
+   "ticker": "ARGX",
+   "trades": 12,
+   "total_r": 11.5
+  },
+  {
+   "ticker": "AMAT",
+   "trades": 8,
+   "total_r": 11.49
+  },
+  {
+   "ticker": "ECPG",
+   "trades": 10,
+   "total_r": 11.49
+  },
+  {
+   "ticker": "ANAB",
+   "trades": 9,
+   "total_r": 11.36
+  },
+  {
+   "ticker": "PVLA",
+   "trades": 11,
+   "total_r": 11.31
+  },
+  {
+   "ticker": "LLYVA",
+   "trades": 16,
+   "total_r": 11.3
+  },
+  {
+   "ticker": "FIVE",
+   "trades": 14,
+   "total_r": 11.12
+  },
+  {
+   "ticker": "NXT",
+   "trades": 13,
+   "total_r": 10.97
+  },
+  {
+   "ticker": "AVPT",
+   "trades": 10,
+   "total_r": 10.97
+  },
+  {
+   "ticker": "RYTM",
+   "trades": 15,
+   "total_r": 10.94
+  },
+  {
+   "ticker": "IONS",
+   "trades": 9,
+   "total_r": 10.88
+  },
+  {
+   "ticker": "OSPN",
+   "trades": 7,
+   "total_r": 10.82
+  },
+  {
+   "ticker": "LQDT",
+   "trades": 13,
+   "total_r": 10.8
+  },
+  {
+   "ticker": "SITM",
+   "trades": 19,
+   "total_r": 10.76
+  },
+  {
+   "ticker": "CGEM",
+   "trades": 12,
+   "total_r": 10.71
+  },
+  {
+   "ticker": "FTNT",
+   "trades": 10,
+   "total_r": 10.4
+  },
+  {
+   "ticker": "RCAT",
+   "trades": 12,
+   "total_r": 10.33
+  },
+  {
+   "ticker": "AMBA",
+   "trades": 12,
+   "total_r": 10.25
+  },
+  {
+   "ticker": "LLYVK",
+   "trades": 13,
+   "total_r": 10.23
+  },
+  {
+   "ticker": "HOOD",
+   "trades": 13,
+   "total_r": 10.18
+  },
+  {
+   "ticker": "XMTR",
+   "trades": 17,
+   "total_r": 10.16
+  },
+  {
+   "ticker": "SRCE",
+   "trades": 11,
+   "total_r": 10.08
+  },
+  {
+   "ticker": "BBIO",
+   "trades": 15,
+   "total_r": 10.08
+  },
+  {
+   "ticker": "IDXX",
+   "trades": 6,
+   "total_r": 10.04
+  },
+  {
+   "ticker": "MKSI",
+   "trades": 7,
+   "total_r": 10.03
+  },
+  {
+   "ticker": "AEP",
+   "trades": 9,
+   "total_r": 10.01
+  },
+  {
+   "ticker": "DRH",
+   "trades": 10,
+   "total_r": 9.91
+  },
+  {
+   "ticker": "GILD",
+   "trades": 13,
+   "total_r": 9.89
+  },
+  {
+   "ticker": "COCO",
+   "trades": 16,
+   "total_r": 9.89
+  },
+  {
+   "ticker": "COKE",
+   "trades": 16,
+   "total_r": 9.86
+  },
+  {
+   "ticker": "CGON",
+   "trades": 9,
+   "total_r": 9.84
+  },
+  {
+   "ticker": "AKAM",
+   "trades": 9,
+   "total_r": 9.76
+  },
+  {
+   "ticker": "BUSE",
+   "trades": 9,
+   "total_r": 9.66
+  },
+  {
+   "ticker": "AXGN",
+   "trades": 19,
+   "total_r": 9.58
+  },
+  {
+   "ticker": "CART",
+   "trades": 11,
+   "total_r": 9.55
+  },
+  {
+   "ticker": "AEIS",
+   "trades": 15,
+   "total_r": 9.51
+  },
+  {
+   "ticker": "CELC",
+   "trades": 6,
+   "total_r": 9.4
+  },
+  {
+   "ticker": "FFIV",
+   "trades": 9,
+   "total_r": 9.39
+  },
+  {
+   "ticker": "SYBT",
+   "trades": 12,
+   "total_r": 9.35
+  },
+  {
+   "ticker": "PHVS",
+   "trades": 11,
+   "total_r": 9.27
+  },
+  {
+   "ticker": "CSX",
+   "trades": 11,
+   "total_r": 9.25
+  },
+  {
+   "ticker": "DNLI",
+   "trades": 10,
+   "total_r": 9.16
+  },
+  {
+   "ticker": "DAVE",
+   "trades": 16,
+   "total_r": 9.12
+  },
+  {
+   "ticker": "GDYN",
+   "trades": 4,
+   "total_r": 9.12
+  },
+  {
+   "ticker": "APEI",
+   "trades": 8,
+   "total_r": 9.04
+  },
+  {
+   "ticker": "HOPE",
+   "trades": 11,
+   "total_r": 9.01
+  },
+  {
+   "ticker": "SCHL",
+   "trades": 13,
+   "total_r": 8.93
+  },
+  {
+   "ticker": "PUBM",
+   "trades": 4,
+   "total_r": 8.91
+  },
+  {
+   "ticker": "PLPC",
+   "trades": 13,
+   "total_r": 8.83
+  },
+  {
+   "ticker": "LITE",
+   "trades": 12,
+   "total_r": 8.82
+  },
+  {
+   "ticker": "ALHC",
+   "trades": 13,
+   "total_r": 8.8
+  },
+  {
+   "ticker": "MBIN",
+   "trades": 9,
+   "total_r": 8.8
+  },
+  {
+   "ticker": "CSCO",
+   "trades": 14,
+   "total_r": 8.78
+  },
+  {
+   "ticker": "SBLK",
+   "trades": 11,
+   "total_r": 8.66
+  },
+  {
+   "ticker": "FLYW",
+   "trades": 13,
+   "total_r": 8.63
+  },
+  {
+   "ticker": "FIVN",
+   "trades": 8,
+   "total_r": 8.62
+  },
+  {
+   "ticker": "SEDG",
+   "trades": 12,
+   "total_r": 8.58
+  },
+  {
+   "ticker": "EWTX",
+   "trades": 13,
+   "total_r": 8.58
+  },
+  {
+   "ticker": "CME",
+   "trades": 11,
+   "total_r": 8.57
+  },
+  {
+   "ticker": "WB",
+   "trades": 8,
+   "total_r": 8.52
+  },
+  {
+   "ticker": "SOFI",
+   "trades": 11,
+   "total_r": 8.48
+  },
+  {
+   "ticker": "FSLY",
+   "trades": 12,
+   "total_r": 8.46
+  },
+  {
+   "ticker": "HLT",
+   "trades": 13,
+   "total_r": 8.33
+  },
+  {
+   "ticker": "LNT",
+   "trades": 11,
+   "total_r": 8.32
+  },
+  {
+   "ticker": "NN",
+   "trades": 18,
+   "total_r": 8.31
+  },
+  {
+   "ticker": "NXST",
+   "trades": 7,
+   "total_r": 8.21
+  },
+  {
+   "ticker": "MGNI",
+   "trades": 10,
+   "total_r": 8.17
+  },
+  {
+   "ticker": "TXG",
+   "trades": 11,
+   "total_r": 8.14
+  },
+  {
+   "ticker": "SNEX",
+   "trades": 16,
+   "total_r": 8.14
+  },
+  {
+   "ticker": "VIR",
+   "trades": 8,
+   "total_r": 8.13
+  },
+  {
+   "ticker": "MEOH",
+   "trades": 11,
+   "total_r": 8.12
+  },
+  {
+   "ticker": "VSEC",
+   "trades": 16,
+   "total_r": 8.06
+  },
+  {
+   "ticker": "APP",
+   "trades": 10,
+   "total_r": 8.05
+  },
+  {
+   "ticker": "ADPT",
+   "trades": 15,
+   "total_r": 8.03
+  },
+  {
+   "ticker": "VNET",
+   "trades": 10,
+   "total_r": 8.01
+  },
+  {
+   "ticker": "DGII",
+   "trades": 15,
+   "total_r": 8.01
+  },
+  {
+   "ticker": "ABEO",
+   "trades": 7,
+   "total_r": 7.97
+  },
+  {
+   "ticker": "RPD",
+   "trades": 4,
+   "total_r": 7.96
+  },
+  {
+   "ticker": "KYTX",
+   "trades": 9,
+   "total_r": 7.94
+  },
+  {
+   "ticker": "ABTC",
+   "trades": 5,
+   "total_r": 7.91
+  },
+  {
+   "ticker": "ORLY",
+   "trades": 7,
+   "total_r": 7.89
+  },
+  {
+   "ticker": "AMKR",
+   "trades": 7,
+   "total_r": 7.89
+  },
+  {
+   "ticker": "RMBS",
+   "trades": 14,
+   "total_r": 7.88
+  },
+  {
+   "ticker": "TATT",
+   "trades": 7,
+   "total_r": 7.87
+  },
+  {
+   "ticker": "AMGN",
+   "trades": 8,
+   "total_r": 7.86
+  },
+  {
+   "ticker": "AIP",
+   "trades": 10,
+   "total_r": 7.85
+  },
+  {
+   "ticker": "UFPT",
+   "trades": 8,
+   "total_r": 7.82
+  },
+  {
+   "ticker": "FTRE",
+   "trades": 9,
+   "total_r": 7.78
+  },
+  {
+   "ticker": "PRCH",
+   "trades": 8,
+   "total_r": 7.77
+  },
+  {
+   "ticker": "TNGX",
+   "trades": 16,
+   "total_r": 7.76
+  },
+  {
+   "ticker": "LNTH",
+   "trades": 7,
+   "total_r": 7.73
+  },
+  {
+   "ticker": "LSCC",
+   "trades": 12,
+   "total_r": 7.73
+  },
+  {
+   "ticker": "OSW",
+   "trades": 17,
+   "total_r": 7.64
+  },
+  {
+   "ticker": "EXPE",
+   "trades": 11,
+   "total_r": 7.6
+  },
+  {
+   "ticker": "CRUS",
+   "trades": 9,
+   "total_r": 7.58
+  },
+  {
+   "ticker": "RIGL",
+   "trades": 10,
+   "total_r": 7.5
+  },
+  {
+   "ticker": "PSMT",
+   "trades": 13,
+   "total_r": 7.45
+  },
+  {
+   "ticker": "FTDR",
+   "trades": 15,
+   "total_r": 7.44
+  },
+  {
+   "ticker": "LRCX",
+   "trades": 13,
+   "total_r": 7.38
+  },
+  {
+   "ticker": "MRX",
+   "trades": 13,
+   "total_r": 7.3
+  },
+  {
+   "ticker": "FROG",
+   "trades": 17,
+   "total_r": 7.26
+  },
+  {
+   "ticker": "TTMI",
+   "trades": 11,
+   "total_r": 7.19
+  },
+  {
+   "ticker": "STOK",
+   "trades": 8,
+   "total_r": 7.17
+  },
+  {
+   "ticker": "SIBN",
+   "trades": 7,
+   "total_r": 7.15
+  },
+  {
+   "ticker": "URBN",
+   "trades": 13,
+   "total_r": 7.15
+  },
+  {
+   "ticker": "STGW",
+   "trades": 9,
+   "total_r": 7.14
+  },
+  {
+   "ticker": "HTO",
+   "trades": 9,
+   "total_r": 7.0
+  },
+  {
+   "ticker": "BIDU",
+   "trades": 8,
+   "total_r": 6.99
+  },
+  {
+   "ticker": "ROST",
+   "trades": 13,
+   "total_r": 6.97
+  },
+  {
+   "ticker": "SRAD",
+   "trades": 8,
+   "total_r": 6.95
+  },
+  {
+   "ticker": "APLD",
+   "trades": 14,
+   "total_r": 6.93
+  },
+  {
+   "ticker": "CDW",
+   "trades": 5,
+   "total_r": 6.89
+  },
+  {
+   "ticker": "EXEL",
+   "trades": 13,
+   "total_r": 6.86
+  },
+  {
+   "ticker": "OMER",
+   "trades": 7,
+   "total_r": 6.82
+  },
+  {
+   "ticker": "CYRX",
+   "trades": 11,
+   "total_r": 6.81
+  },
+  {
+   "ticker": "DAKT",
+   "trades": 7,
+   "total_r": 6.76
+  },
+  {
+   "ticker": "PAHC",
+   "trades": 10,
+   "total_r": 6.76
+  },
+  {
+   "ticker": "FRSH",
+   "trades": 8,
+   "total_r": 6.74
+  },
+  {
+   "ticker": "AIOT",
+   "trades": 6,
+   "total_r": 6.72
+  },
+  {
+   "ticker": "PLUS",
+   "trades": 10,
+   "total_r": 6.71
+  },
+  {
+   "ticker": "NVDA",
+   "trades": 17,
+   "total_r": 6.71
+  },
+  {
+   "ticker": "MQ",
+   "trades": 5,
+   "total_r": 6.68
+  },
+  {
+   "ticker": "GIII",
+   "trades": 9,
+   "total_r": 6.64
+  },
+  {
+   "ticker": "KNSA",
+   "trades": 13,
+   "total_r": 6.62
+  },
+  {
+   "ticker": "CRWD",
+   "trades": 13,
+   "total_r": 6.6
+  },
+  {
+   "ticker": "PECO",
+   "trades": 7,
+   "total_r": 6.56
+  },
+  {
+   "ticker": "QNST",
+   "trades": 8,
+   "total_r": 6.52
+  },
+  {
+   "ticker": "ZLAB",
+   "trades": 10,
+   "total_r": 6.48
+  },
+  {
+   "ticker": "STLN",
+   "trades": 5,
+   "total_r": 6.47
+  },
+  {
+   "ticker": "FWONK",
+   "trades": 11,
+   "total_r": 6.47
+  },
+  {
+   "ticker": "FTAI",
+   "trades": 11,
+   "total_r": 6.47
+  },
+  {
+   "ticker": "FEIM",
+   "trades": 14,
+   "total_r": 6.45
+  },
+  {
+   "ticker": "VLY",
+   "trades": 12,
+   "total_r": 6.4
+  },
+  {
+   "ticker": "MCHB",
+   "trades": 8,
+   "total_r": 6.39
+  },
+  {
+   "ticker": "BLBD",
+   "trades": 8,
+   "total_r": 6.38
+  },
+  {
+   "ticker": "TLN",
+   "trades": 14,
+   "total_r": 6.36
+  },
+  {
+   "ticker": "MAR",
+   "trades": 12,
+   "total_r": 6.35
+  },
+  {
+   "ticker": "FSLR",
+   "trades": 6,
+   "total_r": 6.34
+  },
+  {
+   "ticker": "DDOG",
+   "trades": 15,
+   "total_r": 6.31
+  },
+  {
+   "ticker": "LINC",
+   "trades": 10,
+   "total_r": 6.31
+  },
+  {
+   "ticker": "BEAM",
+   "trades": 13,
+   "total_r": 6.24
+  },
+  {
+   "ticker": "TIGR",
+   "trades": 11,
+   "total_r": 6.24
+  },
+  {
+   "ticker": "SKYW",
+   "trades": 7,
+   "total_r": 6.2
+  },
+  {
+   "ticker": "IMKTA",
+   "trades": 11,
+   "total_r": 6.19
+  },
+  {
+   "ticker": "HUT",
+   "trades": 16,
+   "total_r": 6.17
+  },
+  {
+   "ticker": "VCTR",
+   "trades": 12,
+   "total_r": 6.13
+  },
+  {
+   "ticker": "RNW",
+   "trades": 8,
+   "total_r": 6.12
+  },
+  {
+   "ticker": "MYRG",
+   "trades": 10,
+   "total_r": 6.12
+  },
+  {
+   "ticker": "AAOI",
+   "trades": 10,
+   "total_r": 6.1
+  },
+  {
+   "ticker": "PAYS",
+   "trades": 6,
+   "total_r": 6.08
+  },
+  {
+   "ticker": "PLAB",
+   "trades": 5,
+   "total_r": 6.06
+  },
+  {
+   "ticker": "LAUR",
+   "trades": 19,
+   "total_r": 6.06
+  },
+  {
+   "ticker": "IDYA",
+   "trades": 11,
+   "total_r": 6.05
+  },
+  {
+   "ticker": "FGI",
+   "trades": 3,
+   "total_r": 6.04
+  },
+  {
+   "ticker": "ASND",
+   "trades": 14,
+   "total_r": 6.0
+  },
+  {
+   "ticker": "RGTI",
+   "trades": 6,
+   "total_r": 5.96
+  },
+  {
+   "ticker": "BUG",
+   "trades": 12,
+   "total_r": 5.95
+  },
+  {
+   "ticker": "DHC",
+   "trades": 6,
+   "total_r": 5.95
+  },
+  {
+   "ticker": "GLNG",
+   "trades": 14,
+   "total_r": 5.95
+  },
+  {
+   "ticker": "MCRI",
+   "trades": 11,
+   "total_r": 5.93
+  },
+  {
+   "ticker": "ADEA",
+   "trades": 15,
+   "total_r": 5.93
+  },
+  {
+   "ticker": "SLDE",
+   "trades": 3,
+   "total_r": 5.93
+  },
+  {
+   "ticker": "INTA",
+   "trades": 8,
+   "total_r": 5.91
+  },
+  {
+   "ticker": "BLMN",
+   "trades": 6,
+   "total_r": 5.9
+  },
+  {
+   "ticker": "CTKB",
+   "trades": 6,
+   "total_r": 5.89
+  },
+  {
+   "ticker": "ESQ",
+   "trades": 12,
+   "total_r": 5.88
+  },
+  {
+   "ticker": "TRST",
+   "trades": 6,
+   "total_r": 5.87
+  },
+  {
+   "ticker": "BZ",
+   "trades": 6,
+   "total_r": 5.82
+  },
+  {
+   "ticker": "POWL",
+   "trades": 9,
+   "total_r": 5.81
+  },
+  {
+   "ticker": "CENX",
+   "trades": 9,
+   "total_r": 5.81
+  },
+  {
+   "ticker": "ITIC",
+   "trades": 7,
+   "total_r": 5.81
+  },
+  {
+   "ticker": "IREN",
+   "trades": 10,
+   "total_r": 5.77
+  },
+  {
+   "ticker": "PNTG",
+   "trades": 12,
+   "total_r": 5.77
+  },
+  {
+   "ticker": "VRSN",
+   "trades": 9,
+   "total_r": 5.75
+  },
+  {
+   "ticker": "IIIV",
+   "trades": 11,
+   "total_r": 5.7
+  },
+  {
+   "ticker": "PAGP",
+   "trades": 11,
+   "total_r": 5.68
+  },
+  {
+   "ticker": "PLMR",
+   "trades": 8,
+   "total_r": 5.68
+  },
+  {
+   "ticker": "LKFT",
+   "trades": 6,
+   "total_r": 5.65
+  },
+  {
+   "ticker": "INOD",
+   "trades": 6,
+   "total_r": 5.64
+  },
+  {
+   "ticker": "PTEN",
+   "trades": 6,
+   "total_r": 5.64
+  },
+  {
+   "ticker": "AAPL",
+   "trades": 13,
+   "total_r": 5.62
+  },
+  {
+   "ticker": "GLUE",
+   "trades": 3,
+   "total_r": 5.6
+  },
+  {
+   "ticker": "CSTL",
+   "trades": 10,
+   "total_r": 5.57
+  },
+  {
+   "ticker": "GO",
+   "trades": 5,
+   "total_r": 5.56
+  },
+  {
+   "ticker": "NESR",
+   "trades": 7,
+   "total_r": 5.56
+  },
+  {
+   "ticker": "DXPE",
+   "trades": 14,
+   "total_r": 5.54
+  },
+  {
+   "ticker": "STRL",
+   "trades": 8,
+   "total_r": 5.5
+  },
+  {
+   "ticker": "ARWR",
+   "trades": 7,
+   "total_r": 5.48
+  },
+  {
+   "ticker": "INCY",
+   "trades": 13,
+   "total_r": 5.4
+  },
+  {
+   "ticker": "ULCC",
+   "trades": 12,
+   "total_r": 5.39
+  },
+  {
+   "ticker": "LGND",
+   "trades": 14,
+   "total_r": 5.39
+  },
+  {
+   "ticker": "ASYS",
+   "trades": 5,
+   "total_r": 5.39
+  },
+  {
+   "ticker": "TRMK",
+   "trades": 12,
+   "total_r": 5.35
+  },
+  {
+   "ticker": "POET",
+   "trades": 18,
+   "total_r": 5.34
+  },
+  {
+   "ticker": "GH",
+   "trades": 13,
+   "total_r": 5.34
+  },
+  {
+   "ticker": "TRMD",
+   "trades": 10,
+   "total_r": 5.33
+  },
+  {
+   "ticker": "RYAAY",
+   "trades": 7,
+   "total_r": 5.32
+  },
+  {
+   "ticker": "RKLB",
+   "trades": 11,
+   "total_r": 5.3
+  },
+  {
+   "ticker": "IESC",
+   "trades": 17,
+   "total_r": 5.29
+  },
+  {
+   "ticker": "BFC",
+   "trades": 12,
+   "total_r": 5.25
+  },
+  {
+   "ticker": "CNOB",
+   "trades": 10,
+   "total_r": 5.19
+  },
+  {
+   "ticker": "CBLL",
+   "trades": 3,
+   "total_r": 5.19
+  },
+  {
+   "ticker": "DXCM",
+   "trades": 9,
+   "total_r": 5.17
+  },
+  {
+   "ticker": "APA",
+   "trades": 10,
+   "total_r": 5.16
+  },
+  {
+   "ticker": "HST",
+   "trades": 6,
+   "total_r": 5.13
+  },
+  {
+   "ticker": "VOD",
+   "trades": 12,
+   "total_r": 5.08
+  },
+  {
+   "ticker": "BBSI",
+   "trades": 5,
+   "total_r": 5.07
+  },
+  {
+   "ticker": "RILY",
+   "trades": 11,
+   "total_r": 5.02
+  },
+  {
+   "ticker": "SHOO",
+   "trades": 7,
+   "total_r": 4.99
+  },
+  {
+   "ticker": "PLXS",
+   "trades": 9,
+   "total_r": 4.97
+  },
+  {
+   "ticker": "KYMR",
+   "trades": 11,
+   "total_r": 4.97
+  },
+  {
+   "ticker": "EBAY",
+   "trades": 17,
+   "total_r": 4.96
+  },
+  {
+   "ticker": "CMPS",
+   "trades": 8,
+   "total_r": 4.96
+  },
+  {
+   "ticker": "OSS",
+   "trades": 6,
+   "total_r": 4.94
+  },
+  {
+   "ticker": "GSAT",
+   "trades": 14,
+   "total_r": 4.94
+  },
+  {
+   "ticker": "NSIT",
+   "trades": 4,
+   "total_r": 4.91
+  },
+  {
+   "ticker": "QCRH",
+   "trades": 11,
+   "total_r": 4.88
+  },
+  {
+   "ticker": "CALM",
+   "trades": 8,
+   "total_r": 4.85
+  },
+  {
+   "ticker": "TGTX",
+   "trades": 11,
+   "total_r": 4.77
+  },
+  {
+   "ticker": "AZTA",
+   "trades": 5,
+   "total_r": 4.72
+  },
+  {
+   "ticker": "TILE",
+   "trades": 9,
+   "total_r": 4.68
+  },
+  {
+   "ticker": "AMD",
+   "trades": 12,
+   "total_r": 4.67
+  },
+  {
+   "ticker": "GPRE",
+   "trades": 14,
+   "total_r": 4.65
+  },
+  {
+   "ticker": "QURE",
+   "trades": 11,
+   "total_r": 4.58
+  },
+  {
+   "ticker": "ASPI",
+   "trades": 11,
+   "total_r": 4.57
+  },
+  {
+   "ticker": "BRZE",
+   "trades": 5,
+   "total_r": 4.57
+  },
+  {
+   "ticker": "ORKA",
+   "trades": 8,
+   "total_r": 4.56
+  },
+  {
+   "ticker": "RRR",
+   "trades": 11,
+   "total_r": 4.56
+  },
+  {
+   "ticker": "RVMD",
+   "trades": 8,
+   "total_r": 4.54
+  },
+  {
+   "ticker": "MLTX",
+   "trades": 7,
+   "total_r": 4.53
+  },
+  {
+   "ticker": "CADL",
+   "trades": 6,
+   "total_r": 4.52
+  },
+  {
+   "ticker": "UMBF",
+   "trades": 11,
+   "total_r": 4.51
+  },
+  {
+   "ticker": "USAR",
+   "trades": 8,
+   "total_r": 4.5
+  },
+  {
+   "ticker": "HNRG",
+   "trades": 15,
+   "total_r": 4.5
+  },
+  {
+   "ticker": "OZK",
+   "trades": 10,
+   "total_r": 4.49
+  },
+  {
+   "ticker": "ENGN",
+   "trades": 3,
+   "total_r": 4.48
+  },
+  {
+   "ticker": "FER",
+   "trades": 10,
+   "total_r": 4.48
+  },
+  {
+   "ticker": "NTCT",
+   "trades": 13,
+   "total_r": 4.47
+  },
+  {
+   "ticker": "SYRE",
+   "trades": 6,
+   "total_r": 4.46
+  },
+  {
+   "ticker": "SILC",
+   "trades": 7,
+   "total_r": 4.44
+  },
+  {
+   "ticker": "LAMR",
+   "trades": 10,
+   "total_r": 4.43
+  },
+  {
+   "ticker": "ARRY",
+   "trades": 7,
+   "total_r": 4.43
+  },
+  {
+   "ticker": "CMPR",
+   "trades": 12,
+   "total_r": 4.41
+  },
+  {
+   "ticker": "NNE",
+   "trades": 5,
+   "total_r": 4.4
+  },
+  {
+   "ticker": "MTCH",
+   "trades": 6,
+   "total_r": 4.33
+  },
+  {
+   "ticker": "OKTA",
+   "trades": 6,
+   "total_r": 4.32
+  },
+  {
+   "ticker": "LIVN",
+   "trades": 11,
+   "total_r": 4.31
+  },
+  {
+   "ticker": "ORIC",
+   "trades": 8,
+   "total_r": 4.3
+  },
+  {
+   "ticker": "RDWR",
+   "trades": 9,
+   "total_r": 4.29
+  },
+  {
+   "ticker": "VRNS",
+   "trades": 8,
+   "total_r": 4.28
+  },
+  {
+   "ticker": "WTFC",
+   "trades": 11,
+   "total_r": 4.27
+  },
+  {
+   "ticker": "VELO",
+   "trades": 5,
+   "total_r": 4.25
+  },
+  {
+   "ticker": "SDGR",
+   "trades": 7,
+   "total_r": 4.23
+  },
+  {
+   "ticker": "HURN",
+   "trades": 9,
+   "total_r": 4.22
+  },
+  {
+   "ticker": "TRUP",
+   "trades": 6,
+   "total_r": 4.22
+  },
+  {
+   "ticker": "SSNC",
+   "trades": 8,
+   "total_r": 4.22
+  },
+  {
+   "ticker": "EXLS",
+   "trades": 7,
+   "total_r": 4.2
+  },
+  {
+   "ticker": "HSIC",
+   "trades": 11,
+   "total_r": 4.19
+  },
+  {
+   "ticker": "HBNC",
+   "trades": 10,
+   "total_r": 4.19
+  },
+  {
+   "ticker": "MNST",
+   "trades": 12,
+   "total_r": 4.19
+  },
+  {
+   "ticker": "CAE",
+   "trades": 10,
+   "total_r": 4.18
+  },
+  {
+   "ticker": "SPRY",
+   "trades": 4,
+   "total_r": 4.18
+  },
+  {
+   "ticker": "SPPL",
+   "trades": 3,
+   "total_r": 4.17
+  },
+  {
+   "ticker": "BELFB",
+   "trades": 13,
+   "total_r": 4.15
+  },
+  {
+   "ticker": "STX",
+   "trades": 13,
+   "total_r": 4.14
+  },
+  {
+   "ticker": "MITK",
+   "trades": 13,
+   "total_r": 4.14
+  },
+  {
+   "ticker": "GSIT",
+   "trades": 6,
+   "total_r": 4.13
+  },
+  {
+   "ticker": "ATAT",
+   "trades": 15,
+   "total_r": 4.12
+  },
+  {
+   "ticker": "WGS",
+   "trades": 11,
+   "total_r": 4.1
+  },
+  {
+   "ticker": "MTSI",
+   "trades": 9,
+   "total_r": 4.08
+  },
+  {
+   "ticker": "CTRN",
+   "trades": 5,
+   "total_r": 4.08
+  },
+  {
+   "ticker": "NIKI",
+   "trades": 3,
+   "total_r": 4.07
+  },
+  {
+   "ticker": "BKR",
+   "trades": 13,
+   "total_r": 4.06
+  },
+  {
+   "ticker": "LSTR",
+   "trades": 6,
+   "total_r": 4.01
+  },
+  {
+   "ticker": "PANW",
+   "trades": 12,
+   "total_r": 3.99
+  },
+  {
+   "ticker": "PHAT",
+   "trades": 7,
+   "total_r": 3.99
+  },
+  {
+   "ticker": "TNXP",
+   "trades": 2,
+   "total_r": 3.98
+  },
+  {
+   "ticker": "WMT",
+   "trades": 12,
+   "total_r": 3.98
+  },
+  {
+   "ticker": "TENB",
+   "trades": 6,
+   "total_r": 3.97
+  },
+  {
+   "ticker": "CHA",
+   "trades": 2,
+   "total_r": 3.97
+  },
+  {
+   "ticker": "LOCO",
+   "trades": 2,
+   "total_r": 3.96
+  },
+  {
+   "ticker": "TBCH",
+   "trades": 2,
+   "total_r": 3.96
+  },
+  {
+   "ticker": "NGNE",
+   "trades": 5,
+   "total_r": 3.95
+  },
+  {
+   "ticker": "CUE",
+   "trades": 5,
+   "total_r": 3.95
+  },
+  {
+   "ticker": "WSBC",
+   "trades": 13,
+   "total_r": 3.95
+  },
+  {
+   "ticker": "TCOM",
+   "trades": 9,
+   "total_r": 3.93
+  },
+  {
+   "ticker": "EXC",
+   "trades": 9,
+   "total_r": 3.93
+  },
+  {
+   "ticker": "BFST",
+   "trades": 6,
+   "total_r": 3.92
+  },
+  {
+   "ticker": "POWI",
+   "trades": 3,
+   "total_r": 3.92
+  },
+  {
+   "ticker": "AGIO",
+   "trades": 5,
+   "total_r": 3.91
+  },
+  {
+   "ticker": "TRVI",
+   "trades": 10,
+   "total_r": 3.91
+  },
+  {
+   "ticker": "STNE",
+   "trades": 5,
+   "total_r": 3.91
+  },
+  {
+   "ticker": "MGTX",
+   "trades": 5,
+   "total_r": 3.91
+  },
+  {
+   "ticker": "AHCO",
+   "trades": 6,
+   "total_r": 3.89
+  },
+  {
+   "ticker": "ZBRA",
+   "trades": 6,
+   "total_r": 3.88
+  },
+  {
+   "ticker": "AVAV",
+   "trades": 5,
+   "total_r": 3.88
+  },
+  {
+   "ticker": "HCSG",
+   "trades": 14,
+   "total_r": 3.87
+  },
+  {
+   "ticker": "MBX",
+   "trades": 10,
+   "total_r": 3.87
+  },
+  {
+   "ticker": "HSAI",
+   "trades": 7,
+   "total_r": 3.86
+  },
+  {
+   "ticker": "MPWR",
+   "trades": 9,
+   "total_r": 3.85
+  },
+  {
+   "ticker": "ARCC",
+   "trades": 6,
+   "total_r": 3.83
+  },
+  {
+   "ticker": "BANF",
+   "trades": 10,
+   "total_r": 3.82
+  },
+  {
+   "ticker": "SNDK",
+   "trades": 5,
+   "total_r": 3.81
+  },
+  {
+   "ticker": "CTMX",
+   "trades": 2,
+   "total_r": 3.79
+  },
+  {
+   "ticker": "SHOP",
+   "trades": 14,
+   "total_r": 3.79
+  },
+  {
+   "ticker": "ACDC",
+   "trades": 7,
+   "total_r": 3.78
+  },
+  {
+   "ticker": "SIMO",
+   "trades": 10,
+   "total_r": 3.76
+  },
+  {
+   "ticker": "CNXN",
+   "trades": 6,
+   "total_r": 3.74
+  },
+  {
+   "ticker": "VERA",
+   "trades": 5,
+   "total_r": 3.71
+  },
+  {
+   "ticker": "ALRS",
+   "trades": 4,
+   "total_r": 3.71
+  },
+  {
+   "ticker": "PDD",
+   "trades": 3,
+   "total_r": 3.7
+  },
+  {
+   "ticker": "SIRI",
+   "trades": 6,
+   "total_r": 3.69
+  },
+  {
+   "ticker": "TXN",
+   "trades": 11,
+   "total_r": 3.67
+  },
+  {
+   "ticker": "XMAX",
+   "trades": 7,
+   "total_r": 3.66
+  },
+  {
+   "ticker": "ROAD",
+   "trades": 13,
+   "total_r": 3.57
+  },
+  {
+   "ticker": "INBX",
+   "trades": 7,
+   "total_r": 3.56
+  },
+  {
+   "ticker": "AYA",
+   "trades": 7,
+   "total_r": 3.55
+  },
+  {
+   "ticker": "MSTR",
+   "trades": 8,
+   "total_r": 3.55
+  },
+  {
+   "ticker": "ALGM",
+   "trades": 8,
+   "total_r": 3.54
+  },
+  {
+   "ticker": "NBIX",
+   "trades": 7,
+   "total_r": 3.54
+  },
+  {
+   "ticker": "SOUN",
+   "trades": 4,
+   "total_r": 3.52
+  },
+  {
+   "ticker": "UPWK",
+   "trades": 13,
+   "total_r": 3.52
+  },
+  {
+   "ticker": "RDNT",
+   "trades": 9,
+   "total_r": 3.52
+  },
+  {
+   "ticker": "UCTT",
+   "trades": 5,
+   "total_r": 3.51
+  },
+  {
+   "ticker": "SFIX",
+   "trades": 6,
+   "total_r": 3.49
+  },
+  {
+   "ticker": "IOSP",
+   "trades": 5,
+   "total_r": 3.47
+  },
+  {
+   "ticker": "ORRF",
+   "trades": 10,
+   "total_r": 3.47
+  },
+  {
+   "ticker": "BMRN",
+   "trades": 4,
+   "total_r": 3.47
+  },
+  {
+   "ticker": "WDC",
+   "trades": 5,
+   "total_r": 3.46
+  },
+  {
+   "ticker": "XNCR",
+   "trades": 9,
+   "total_r": 3.44
+  },
+  {
+   "ticker": "VRDN",
+   "trades": 4,
+   "total_r": 3.42
+  },
+  {
+   "ticker": "MDB",
+   "trades": 6,
+   "total_r": 3.42
+  },
+  {
+   "ticker": "OSBC",
+   "trades": 9,
+   "total_r": 3.42
+  },
+  {
+   "ticker": "CCB",
+   "trades": 12,
+   "total_r": 3.42
+  },
+  {
+   "ticker": "ESLT",
+   "trades": 8,
+   "total_r": 3.37
+  },
+  {
+   "ticker": "KURA",
+   "trades": 5,
+   "total_r": 3.34
+  },
+  {
+   "ticker": "WFRD",
+   "trades": 4,
+   "total_r": 3.34
+  },
+  {
+   "ticker": "BJRI",
+   "trades": 11,
+   "total_r": 3.32
+  },
+  {
+   "ticker": "IOVA",
+   "trades": 2,
+   "total_r": 3.32
+  },
+  {
+   "ticker": "SEZL",
+   "trades": 4,
+   "total_r": 3.29
+  },
+  {
+   "ticker": "ASTS",
+   "trades": 11,
+   "total_r": 3.29
+  },
+  {
+   "ticker": "NEXT",
+   "trades": 11,
+   "total_r": 3.28
+  },
+  {
+   "ticker": "TCBK",
+   "trades": 6,
+   "total_r": 3.28
+  },
+  {
+   "ticker": "CNXC",
+   "trades": 4,
+   "total_r": 3.28
+  },
+  {
+   "ticker": "SBRA",
+   "trades": 13,
+   "total_r": 3.28
+  },
+  {
+   "ticker": "QS",
+   "trades": 3,
+   "total_r": 3.27
+  },
+  {
+   "ticker": "OCS",
+   "trades": 4,
+   "total_r": 3.27
+  },
+  {
+   "ticker": "LFST",
+   "trades": 9,
+   "total_r": 3.26
+  },
+  {
+   "ticker": "FOXA",
+   "trades": 11,
+   "total_r": 3.22
+  },
+  {
+   "ticker": "APPN",
+   "trades": 4,
+   "total_r": 3.21
+  },
+  {
+   "ticker": "NXH",
+   "trades": 4,
+   "total_r": 3.21
+  },
+  {
+   "ticker": "PENG",
+   "trades": 6,
+   "total_r": 3.21
+  },
+  {
+   "ticker": "ADMA",
+   "trades": 4,
+   "total_r": 3.2
+  },
+  {
+   "ticker": "RGLD",
+   "trades": 11,
+   "total_r": 3.2
+  },
+  {
+   "ticker": "OLLI",
+   "trades": 9,
+   "total_r": 3.2
+  },
+  {
+   "ticker": "MEDP",
+   "trades": 7,
+   "total_r": 3.18
+  },
+  {
+   "ticker": "QFIN",
+   "trades": 8,
+   "total_r": 3.18
+  },
+  {
+   "ticker": "TSHA",
+   "trades": 10,
+   "total_r": 3.17
+  },
+  {
+   "ticker": "BWIN",
+   "trades": 2,
+   "total_r": 3.17
+  },
+  {
+   "ticker": "WSFS",
+   "trades": 11,
+   "total_r": 3.16
+  },
+  {
+   "ticker": "CLYM",
+   "trades": 4,
+   "total_r": 3.16
+  },
+  {
+   "ticker": "SLS",
+   "trades": 6,
+   "total_r": 3.15
+  },
+  {
+   "ticker": "TEAM",
+   "trades": 5,
+   "total_r": 3.11
+  },
+  {
+   "ticker": "LIND",
+   "trades": 9,
+   "total_r": 3.11
+  },
+  {
+   "ticker": "TEM",
+   "trades": 7,
+   "total_r": 3.09
+  },
+  {
+   "ticker": "AMRX",
+   "trades": 12,
+   "total_r": 3.08
+  },
+  {
+   "ticker": "LQDA",
+   "trades": 12,
+   "total_r": 3.06
+  },
+  {
+   "ticker": "IRON",
+   "trades": 4,
+   "total_r": 3.06
+  },
+  {
+   "ticker": "DASH",
+   "trades": 9,
+   "total_r": 3.05
+  },
+  {
+   "ticker": "PRAX",
+   "trades": 13,
+   "total_r": 3.05
+  },
+  {
+   "ticker": "ACHC",
+   "trades": 7,
+   "total_r": 3.05
+  },
+  {
+   "ticker": "SHC",
+   "trades": 9,
+   "total_r": 3.04
+  },
+  {
+   "ticker": "HAS",
+   "trades": 8,
+   "total_r": 3.04
+  },
+  {
+   "ticker": "ZVRA",
+   "trades": 9,
+   "total_r": 3.04
+  },
+  {
+   "ticker": "RAPP",
+   "trades": 10,
+   "total_r": 3.03
+  },
+  {
+   "ticker": "DIOD",
+   "trades": 7,
+   "total_r": 3.03
+  },
+  {
+   "ticker": "COST",
+   "trades": 10,
+   "total_r": 3.01
+  },
+  {
+   "ticker": "CVBF",
+   "trades": 13,
+   "total_r": 2.99
+  },
+  {
+   "ticker": "AUPH",
+   "trades": 14,
+   "total_r": 2.99
+  },
+  {
+   "ticker": "GABC",
+   "trades": 9,
+   "total_r": 2.99
+  },
+  {
+   "ticker": "TYRA",
+   "trades": 4,
+   "total_r": 2.99
+  },
+  {
+   "ticker": "APOG",
+   "trades": 4,
+   "total_r": 2.98
+  },
+  {
+   "ticker": "OPRA",
+   "trades": 10,
+   "total_r": 2.98
+  },
+  {
+   "ticker": "CRNC",
+   "trades": 10,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "AXTI",
+   "trades": 3,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "LXEO",
+   "trades": 3,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "WINA",
+   "trades": 9,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "ICHR",
+   "trades": 3,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "BIOA",
+   "trades": 3,
+   "total_r": 2.97
+  },
+  {
+   "ticker": "ATLC",
+   "trades": 3,
+   "total_r": 2.96
+  },
+  {
+   "ticker": "MBAI",
+   "trades": 6,
+   "total_r": 2.96
+  },
+  {
+   "ticker": "UPB",
+   "trades": 3,
+   "total_r": 2.96
+  },
+  {
+   "ticker": "DRTS",
+   "trades": 3,
+   "total_r": 2.96
+  },
+  {
+   "ticker": "QUIT",
+   "trades": 3,
+   "total_r": 2.95
+  },
+  {
+   "ticker": "RZLT",
+   "trades": 3,
+   "total_r": 2.95
+  },
+  {
+   "ticker": "RGC",
+   "trades": 4,
+   "total_r": 2.95
+  },
+  {
+   "ticker": "TTEK",
+   "trades": 6,
+   "total_r": 2.95
+  },
+  {
+   "ticker": "ATRC",
+   "trades": 9,
+   "total_r": 2.94
+  },
+  {
+   "ticker": "HSTM",
+   "trades": 3,
+   "total_r": 2.93
+  },
+  {
+   "ticker": "LINE",
+   "trades": 3,
+   "total_r": 2.93
+  },
+  {
+   "ticker": "SMBC",
+   "trades": 3,
+   "total_r": 2.92
+  },
+  {
+   "ticker": "AFRM",
+   "trades": 10,
+   "total_r": 2.91
+  },
+  {
+   "ticker": "CRVS",
+   "trades": 7,
+   "total_r": 2.9
+  },
+  {
+   "ticker": "IBEX",
+   "trades": 3,
+   "total_r": 2.89
+  },
+  {
+   "ticker": "WWD",
+   "trades": 11,
+   "total_r": 2.89
+  },
+  {
+   "ticker": "ENLT",
+   "trades": 6,
+   "total_r": 2.89
+  },
+  {
+   "ticker": "KROS",
+   "trades": 6,
+   "total_r": 2.89
+  },
+  {
+   "ticker": "ZYME",
+   "trades": 15,
+   "total_r": 2.88
+  },
+  {
+   "ticker": "IPX",
+   "trades": 5,
+   "total_r": 2.87
+  },
+  {
+   "ticker": "XERS",
+   "trades": 6,
+   "total_r": 2.86
+  },
+  {
+   "ticker": "NTGR",
+   "trades": 7,
+   "total_r": 2.84
+  },
+  {
+   "ticker": "TLS",
+   "trades": 3,
+   "total_r": 2.84
+  },
+  {
+   "ticker": "SAIL",
+   "trades": 4,
+   "total_r": 2.83
+  },
+  {
+   "ticker": "HBCP",
+   "trades": 4,
+   "total_r": 2.83
+  },
+  {
+   "ticker": "AVR",
+   "trades": 6,
+   "total_r": 2.81
+  },
+  {
+   "ticker": "SONO",
+   "trades": 11,
+   "total_r": 2.81
+  },
+  {
+   "ticker": "DLO",
+   "trades": 14,
+   "total_r": 2.8
+  },
+  {
+   "ticker": "ACT",
+   "trades": 11,
+   "total_r": 2.8
+  },
+  {
+   "ticker": "ATEX",
+   "trades": 2,
+   "total_r": 2.8
+  },
+  {
+   "ticker": "BRKR",
+   "trades": 9,
+   "total_r": 2.79
+  },
+  {
+   "ticker": "MATW",
+   "trades": 6,
+   "total_r": 2.79
+  },
+  {
+   "ticker": "ISRG",
+   "trades": 9,
+   "total_r": 2.78
+  },
+  {
+   "ticker": "EGBN",
+   "trades": 7,
+   "total_r": 2.77
+  },
+  {
+   "ticker": "API",
+   "trades": 3,
+   "total_r": 2.75
+  },
+  {
+   "ticker": "CASY",
+   "trades": 16,
+   "total_r": 2.75
+  },
+  {
+   "ticker": "FLNC",
+   "trades": 7,
+   "total_r": 2.74
+  },
+  {
+   "ticker": "INTU",
+   "trades": 4,
+   "total_r": 2.73
+  },
+  {
+   "ticker": "KTOS",
+   "trades": 9,
+   "total_r": 2.7
+  },
+  {
+   "ticker": "IPGP",
+   "trades": 8,
+   "total_r": 2.69
+  },
+  {
+   "ticker": "CHRD",
+   "trades": 6,
+   "total_r": 2.68
+  },
+  {
+   "ticker": "ERIC",
+   "trades": 13,
+   "total_r": 2.68
+  },
+  {
+   "ticker": "UVSP",
+   "trades": 7,
+   "total_r": 2.68
+  },
+  {
+   "ticker": "ANDE",
+   "trades": 7,
+   "total_r": 2.67
+  },
+  {
+   "ticker": "IMVT",
+   "trades": 6,
+   "total_r": 2.66
+  },
+  {
+   "ticker": "CLDX",
+   "trades": 11,
+   "total_r": 2.64
+  },
+  {
+   "ticker": "HERE",
+   "trades": 4,
+   "total_r": 2.63
+  },
+  {
+   "ticker": "SENEA",
+   "trades": 11,
+   "total_r": 2.62
+  },
+  {
+   "ticker": "NTLA",
+   "trades": 10,
+   "total_r": 2.62
+  },
+  {
+   "ticker": "STRT",
+   "trades": 5,
+   "total_r": 2.62
+  },
+  {
+   "ticker": "ICLR",
+   "trades": 6,
+   "total_r": 2.62
+  },
+  {
+   "ticker": "LOGI",
+   "trades": 10,
+   "total_r": 2.61
+  },
+  {
+   "ticker": "TW",
+   "trades": 7,
+   "total_r": 2.6
+  },
+  {
+   "ticker": "PSIX",
+   "trades": 9,
+   "total_r": 2.59
+  },
+  {
+   "ticker": "NVMI",
+   "trades": 14,
+   "total_r": 2.58
+  },
+  {
+   "ticker": "PTCT",
+   "trades": 10,
+   "total_r": 2.57
+  },
+  {
+   "ticker": "CAMT",
+   "trades": 12,
+   "total_r": 2.53
+  },
+  {
+   "ticker": "WAFD",
+   "trades": 9,
+   "total_r": 2.52
+  },
+  {
+   "ticker": "GOOGL",
+   "trades": 7,
+   "total_r": 2.52
+  },
+  {
+   "ticker": "LBTYA",
+   "trades": 7,
+   "total_r": 2.49
+  },
+  {
+   "ticker": "TER",
+   "trades": 10,
+   "total_r": 2.49
+  },
+  {
+   "ticker": "RELY",
+   "trades": 7,
+   "total_r": 2.49
+  },
+  {
+   "ticker": "NVAX",
+   "trades": 9,
+   "total_r": 2.47
+  },
+  {
+   "ticker": "ECHO",
+   "trades": 13,
+   "total_r": 2.47
+  },
+  {
+   "ticker": "PODD",
+   "trades": 7,
+   "total_r": 2.46
+  },
+  {
+   "ticker": "GM",
+   "trades": 14,
+   "total_r": 2.45
+  },
+  {
+   "ticker": "ALNT",
+   "trades": 17,
+   "total_r": 2.44
+  },
+  {
+   "ticker": "FNKO",
+   "trades": 6,
+   "total_r": 2.44
+  },
+  {
+   "ticker": "NWS",
+   "trades": 9,
+   "total_r": 2.4
+  },
+  {
+   "ticker": "RUSHB",
+   "trades": 5,
+   "total_r": 2.39
+  },
+  {
+   "ticker": "ATEC",
+   "trades": 8,
+   "total_r": 2.38
+  },
+  {
+   "ticker": "REAL",
+   "trades": 3,
+   "total_r": 2.36
+  },
+  {
+   "ticker": "PEGA",
+   "trades": 10,
+   "total_r": 2.35
+  },
+  {
+   "ticker": "CHSN",
+   "trades": 4,
+   "total_r": 2.34
+  },
+  {
+   "ticker": "ARTV",
+   "trades": 2,
+   "total_r": 2.34
+  },
+  {
+   "ticker": "HELE",
+   "trades": 5,
+   "total_r": 2.32
+  },
+  {
+   "ticker": "PAA",
+   "trades": 12,
+   "total_r": 2.32
+  },
+  {
+   "ticker": "CHRN",
+   "trades": 3,
+   "total_r": 2.32
+  },
+  {
+   "ticker": "GLSI",
+   "trades": 2,
+   "total_r": 2.32
+  },
+  {
+   "ticker": "OMAB",
+   "trades": 8,
+   "total_r": 2.3
+  },
+  {
+   "ticker": "CRDO",
+   "trades": 15,
+   "total_r": 2.3
+  },
+  {
+   "ticker": "ALTO",
+   "trades": 5,
+   "total_r": 2.29
+  },
+  {
+   "ticker": "DBX",
+   "trades": 11,
+   "total_r": 2.28
+  },
+  {
+   "ticker": "CHEF",
+   "trades": 13,
+   "total_r": 2.26
+  },
+  {
+   "ticker": "ASTL",
+   "trades": 3,
+   "total_r": 2.26
+  },
+  {
+   "ticker": "TAOX",
+   "trades": 2,
+   "total_r": 2.24
+  },
+  {
+   "ticker": "LPLA",
+   "trades": 10,
+   "total_r": 2.24
+  },
+  {
+   "ticker": "XENE",
+   "trades": 7,
+   "total_r": 2.24
+  },
+  {
+   "ticker": "PAYO",
+   "trades": 4,
+   "total_r": 2.23
+  },
+  {
+   "ticker": "GILT",
+   "trades": 9,
+   "total_r": 2.23
+  },
+  {
+   "ticker": "AMCX",
+   "trades": 4,
+   "total_r": 2.22
+  },
+  {
+   "ticker": "VECO",
+   "trades": 10,
+   "total_r": 2.21
+  },
+  {
+   "ticker": "FRHC",
+   "trades": 12,
+   "total_r": 2.2
+  },
+  {
+   "ticker": "SNDX",
+   "trades": 9,
+   "total_r": 2.2
+  },
+  {
+   "ticker": "CFFN",
+   "trades": 9,
+   "total_r": 2.2
+  },
+  {
+   "ticker": "KMB",
+   "trades": 5,
+   "total_r": 2.18
+  },
+  {
+   "ticker": "NEGG",
+   "trades": 3,
+   "total_r": 2.17
+  },
+  {
+   "ticker": "ERAS",
+   "trades": 3,
+   "total_r": 2.17
+  },
+  {
+   "ticker": "XP",
+   "trades": 6,
+   "total_r": 2.17
+  },
+  {
+   "ticker": "XPON",
+   "trades": 3,
+   "total_r": 2.16
+  },
+  {
+   "ticker": "NUTX",
+   "trades": 12,
+   "total_r": 2.16
+  },
+  {
+   "ticker": "HPK",
+   "trades": 5,
+   "total_r": 2.14
+  },
+  {
+   "ticker": "ESTA",
+   "trades": 7,
+   "total_r": 2.14
+  },
+  {
+   "ticker": "CLMT",
+   "trades": 12,
+   "total_r": 2.14
+  },
+  {
+   "ticker": "QLYS",
+   "trades": 9,
+   "total_r": 2.11
+  },
+  {
+   "ticker": "SRTA",
+   "trades": 4,
+   "total_r": 2.1
+  },
+  {
+   "ticker": "CDZI",
+   "trades": 3,
+   "total_r": 2.1
+  },
+  {
+   "ticker": "VC",
+   "trades": 4,
+   "total_r": 2.1
+  },
+  {
+   "ticker": "AEHR",
+   "trades": 13,
+   "total_r": 2.09
+  },
+  {
+   "ticker": "NWPX",
+   "trades": 3,
+   "total_r": 2.09
+  },
+  {
+   "ticker": "FMBH",
+   "trades": 3,
+   "total_r": 2.08
+  },
+  {
+   "ticker": "PWP",
+   "trades": 5,
+   "total_r": 2.07
+  },
+  {
+   "ticker": "SBGI",
+   "trades": 9,
+   "total_r": 2.05
+  },
+  {
+   "ticker": "JKHY",
+   "trades": 8,
+   "total_r": 2.04
+  },
+  {
+   "ticker": "SIGI",
+   "trades": 4,
+   "total_r": 2.04
+  },
+  {
+   "ticker": "MAZE",
+   "trades": 3,
+   "total_r": 2.04
+  },
+  {
+   "ticker": "HAFC",
+   "trades": 8,
+   "total_r": 2.04
+  },
+  {
+   "ticker": "DRUG",
+   "trades": 5,
+   "total_r": 2.03
+  },
+  {
+   "ticker": "KRSA",
+   "trades": 3,
+   "total_r": 2.02
+  },
+  {
+   "ticker": "TDUP",
+   "trades": 3,
+   "total_r": 2.01
+  },
+  {
+   "ticker": "GOOG",
+   "trades": 9,
+   "total_r": 2.01
+  },
+  {
+   "ticker": "PCLA",
+   "trades": 1,
+   "total_r": 2.0
+  },
+  {
+   "ticker": "WFF",
+   "trades": 1,
+   "total_r": 2.0
+  },
+  {
+   "ticker": "ATTT",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "GEOS",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "KIDS",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "PEPG",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "NTSK",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "UROY",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "BIRD",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "GFS",
+   "trades": 3,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "MASS",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "CRNT",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "PIII",
+   "trades": 1,
+   "total_r": 1.99
+  },
+  {
+   "ticker": "PERI",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "PTRN",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "CBC",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "FRNM",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "INDI",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "UPBD",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "GRSD",
+   "trades": 1,
+   "total_r": 1.98
+  },
+  {
+   "ticker": "TASK",
+   "trades": 1,
+   "total_r": 1.97
+  },
+  {
+   "ticker": "NDSN",
+   "trades": 10,
+   "total_r": 1.96
+  },
+  {
+   "ticker": "BYRN",
+   "trades": 4,
+   "total_r": 1.96
+  },
+  {
+   "ticker": "THFF",
+   "trades": 5,
+   "total_r": 1.96
+  },
+  {
+   "ticker": "ACB",
+   "trades": 4,
+   "total_r": 1.95
+  },
+  {
+   "ticker": "FCUV",
+   "trades": 2,
+   "total_r": 1.95
+  },
+  {
+   "ticker": "GDS",
+   "trades": 16,
+   "total_r": 1.94
+  },
+  {
+   "ticker": "CDNS",
+   "trades": 9,
+   "total_r": 1.92
+  },
+  {
+   "ticker": "MORN",
+   "trades": 4,
+   "total_r": 1.91
+  },
+  {
+   "ticker": "ARCB",
+   "trades": 4,
+   "total_r": 1.91
+  },
+  {
+   "ticker": "CSGP",
+   "trades": 4,
+   "total_r": 1.9
+  },
+  {
+   "ticker": "AMPH",
+   "trades": 4,
+   "total_r": 1.89
+  },
+  {
+   "ticker": "UFCS",
+   "trades": 4,
+   "total_r": 1.89
+  },
+  {
+   "ticker": "BTSGU",
+   "trades": 4,
+   "total_r": 1.89
+  },
+  {
+   "ticker": "FCFS",
+   "trades": 12,
+   "total_r": 1.89
+  },
+  {
+   "ticker": "JBLU",
+   "trades": 11,
+   "total_r": 1.88
+  },
+  {
+   "ticker": "APPS",
+   "trades": 9,
+   "total_r": 1.88
+  },
+  {
+   "ticker": "CUB",
+   "trades": 1,
+   "total_r": 1.88
+  },
+  {
+   "ticker": "TMUS",
+   "trades": 4,
+   "total_r": 1.87
+  },
+  {
+   "ticker": "DNTH",
+   "trades": 8,
+   "total_r": 1.86
+  },
+  {
+   "ticker": "DJT",
+   "trades": 2,
+   "total_r": 1.85
+  },
+  {
+   "ticker": "KC",
+   "trades": 6,
+   "total_r": 1.85
+  },
+  {
+   "ticker": "BATRK",
+   "trades": 5,
+   "total_r": 1.85
+  },
+  {
+   "ticker": "QBTS",
+   "trades": 9,
+   "total_r": 1.84
+  },
+  {
+   "ticker": "VCYT",
+   "trades": 8,
+   "total_r": 1.83
+  },
+  {
+   "ticker": "ZD",
+   "trades": 9,
+   "total_r": 1.83
+  },
+  {
+   "ticker": "OLMA",
+   "trades": 3,
+   "total_r": 1.81
+  },
+  {
+   "ticker": "VICR",
+   "trades": 12,
+   "total_r": 1.8
+  },
+  {
+   "ticker": "TNDM",
+   "trades": 3,
+   "total_r": 1.79
+  },
+  {
+   "ticker": "GRRR",
+   "trades": 4,
+   "total_r": 1.78
+  },
+  {
+   "ticker": "EZPW",
+   "trades": 12,
+   "total_r": 1.78
+  },
+  {
+   "ticker": "NDAQ",
+   "trades": 10,
+   "total_r": 1.77
+  },
+  {
+   "ticker": "META",
+   "trades": 11,
+   "total_r": 1.75
+  },
+  {
+   "ticker": "CTBI",
+   "trades": 3,
+   "total_r": 1.74
+  },
+  {
+   "ticker": "ARVN",
+   "trades": 5,
+   "total_r": 1.73
+  },
+  {
+   "ticker": "KALU",
+   "trades": 8,
+   "total_r": 1.7
+  },
+  {
+   "ticker": "AOSL",
+   "trades": 10,
+   "total_r": 1.69
+  },
+  {
+   "ticker": "NEOG",
+   "trades": 4,
+   "total_r": 1.68
+  },
+  {
+   "ticker": "MPB",
+   "trades": 3,
+   "total_r": 1.67
+  },
+  {
+   "ticker": "MKTX",
+   "trades": 2,
+   "total_r": 1.64
+  },
+  {
+   "ticker": "CAC",
+   "trades": 3,
+   "total_r": 1.64
+  },
+  {
+   "ticker": "PONY",
+   "trades": 2,
+   "total_r": 1.62
+  },
+  {
+   "ticker": "ACRS",
+   "trades": 2,
+   "total_r": 1.62
+  },
+  {
+   "ticker": "MIRM",
+   "trades": 14,
+   "total_r": 1.61
+  },
+  {
+   "ticker": "SEIC",
+   "trades": 9,
+   "total_r": 1.59
+  },
+  {
+   "ticker": "IPAR",
+   "trades": 7,
+   "total_r": 1.59
+  },
+  {
+   "ticker": "GHRS",
+   "trades": 9,
+   "total_r": 1.59
+  },
+  {
+   "ticker": "TFSL",
+   "trades": 7,
+   "total_r": 1.58
+  },
+  {
+   "ticker": "MNPR",
+   "trades": 4,
+   "total_r": 1.57
+  },
+  {
+   "ticker": "IBRX",
+   "trades": 11,
+   "total_r": 1.55
+  },
+  {
+   "ticker": "SUPN",
+   "trades": 4,
+   "total_r": 1.55
+  },
+  {
+   "ticker": "MBWM",
+   "trades": 6,
+   "total_r": 1.55
+  },
+  {
+   "ticker": "RGEN",
+   "trades": 10,
+   "total_r": 1.55
+  },
+  {
+   "ticker": "TSLA",
+   "trades": 6,
+   "total_r": 1.55
+  },
+  {
+   "ticker": "ALGT",
+   "trades": 8,
+   "total_r": 1.54
+  },
+  {
+   "ticker": "OPTX",
+   "trades": 3,
+   "total_r": 1.53
+  },
+  {
+   "ticker": "CCOI",
+   "trades": 2,
+   "total_r": 1.53
+  },
+  {
+   "ticker": "ENSG",
+   "trades": 9,
+   "total_r": 1.51
+  },
+  {
+   "ticker": "CLFD",
+   "trades": 3,
+   "total_r": 1.5
+  },
+  {
+   "ticker": "PDEX",
+   "trades": 5,
+   "total_r": 1.49
+  },
+  {
+   "ticker": "ETON",
+   "trades": 6,
+   "total_r": 1.47
+  },
+  {
+   "ticker": "KLIC",
+   "trades": 9,
+   "total_r": 1.46
+  },
+  {
+   "ticker": "KRUS",
+   "trades": 4,
+   "total_r": 1.46
+  },
+  {
+   "ticker": "GMAB",
+   "trades": 4,
+   "total_r": 1.46
+  },
+  {
+   "ticker": "PFG",
+   "trades": 14,
+   "total_r": 1.46
+  },
+  {
+   "ticker": "PDFS",
+   "trades": 8,
+   "total_r": 1.43
+  },
+  {
+   "ticker": "RLAY",
+   "trades": 9,
+   "total_r": 1.43
+  },
+  {
+   "ticker": "TROW",
+   "trades": 8,
+   "total_r": 1.43
+  },
+  {
+   "ticker": "DUOL",
+   "trades": 9,
+   "total_r": 1.42
+  },
+  {
+   "ticker": "HTLD",
+   "trades": 3,
+   "total_r": 1.42
+  },
+  {
+   "ticker": "NFE",
+   "trades": 2,
+   "total_r": 1.41
+  },
+  {
+   "ticker": "TSEM",
+   "trades": 14,
+   "total_r": 1.41
+  },
+  {
+   "ticker": "QNRX",
+   "trades": 3,
+   "total_r": 1.4
+  },
+  {
+   "ticker": "SANM",
+   "trades": 11,
+   "total_r": 1.4
+  },
+  {
+   "ticker": "SANA",
+   "trades": 3,
+   "total_r": 1.38
+  },
+  {
+   "ticker": "INTC",
+   "trades": 7,
+   "total_r": 1.37
+  },
+  {
+   "ticker": "BSY",
+   "trades": 3,
+   "total_r": 1.37
+  },
+  {
+   "ticker": "FBNC",
+   "trades": 12,
+   "total_r": 1.37
+  },
+  {
+   "ticker": "PTC",
+   "trades": 3,
+   "total_r": 1.36
+  },
+  {
+   "ticker": "STAA",
+   "trades": 4,
+   "total_r": 1.36
+  },
+  {
+   "ticker": "PCVX",
+   "trades": 7,
+   "total_r": 1.35
+  },
+  {
+   "ticker": "LPTH",
+   "trades": 13,
+   "total_r": 1.35
+  },
+  {
+   "ticker": "LVLU",
+   "trades": 2,
+   "total_r": 1.34
+  },
+  {
+   "ticker": "FMNB",
+   "trades": 3,
+   "total_r": 1.33
+  },
+  {
+   "ticker": "FWDI",
+   "trades": 3,
+   "total_r": 1.33
+  },
+  {
+   "ticker": "VIAV",
+   "trades": 9,
+   "total_r": 1.33
+  },
+  {
+   "ticker": "IMXI",
+   "trades": 2,
+   "total_r": 1.3
+  },
+  {
+   "ticker": "ACAD",
+   "trades": 8,
+   "total_r": 1.3
+  },
+  {
+   "ticker": "ENPH",
+   "trades": 3,
+   "total_r": 1.28
+  },
+  {
+   "ticker": "EXE",
+   "trades": 8,
+   "total_r": 1.25
+  },
+  {
+   "ticker": "ACGL",
+   "trades": 6,
+   "total_r": 1.24
+  },
+  {
+   "ticker": "FIBK",
+   "trades": 12,
+   "total_r": 1.23
+  },
+  {
+   "ticker": "FSBC",
+   "trades": 3,
+   "total_r": 1.22
+  },
+  {
+   "ticker": "KRNT",
+   "trades": 4,
+   "total_r": 1.2
+  },
+  {
+   "ticker": "LUNR",
+   "trades": 9,
+   "total_r": 1.2
+  },
+  {
+   "ticker": "CATY",
+   "trades": 9,
+   "total_r": 1.2
+  },
+  {
+   "ticker": "CGNX",
+   "trades": 12,
+   "total_r": 1.2
+  },
+  {
+   "ticker": "JBHT",
+   "trades": 4,
+   "total_r": 1.19
+  },
+  {
+   "ticker": "IMMX",
+   "trades": 7,
+   "total_r": 1.19
+  },
+  {
+   "ticker": "LENZ",
+   "trades": 6,
+   "total_r": 1.17
+  },
+  {
+   "ticker": "VNOM",
+   "trades": 6,
+   "total_r": 1.16
+  },
+  {
+   "ticker": "COLL",
+   "trades": 6,
+   "total_r": 1.16
+  },
+  {
+   "ticker": "ULTA",
+   "trades": 6,
+   "total_r": 1.16
+  },
+  {
+   "ticker": "DWTX",
+   "trades": 3,
+   "total_r": 1.16
+  },
+  {
+   "ticker": "PGNY",
+   "trades": 3,
+   "total_r": 1.14
+  },
+  {
+   "ticker": "HFWA",
+   "trades": 4,
+   "total_r": 1.12
+  },
+  {
+   "ticker": "CORT",
+   "trades": 12,
+   "total_r": 1.11
+  },
+  {
+   "ticker": "CEVA",
+   "trades": 8,
+   "total_r": 1.1
+  },
+  {
+   "ticker": "AVBP",
+   "trades": 8,
+   "total_r": 1.1
+  },
+  {
+   "ticker": "PCTY",
+   "trades": 6,
+   "total_r": 1.1
+  },
+  {
+   "ticker": "ALM",
+   "trades": 7,
+   "total_r": 1.09
+  },
+  {
+   "ticker": "EBC",
+   "trades": 11,
+   "total_r": 1.09
+  },
+  {
+   "ticker": "AUGO",
+   "trades": 3,
+   "total_r": 1.08
+  },
+  {
+   "ticker": "ALAB",
+   "trades": 9,
+   "total_r": 1.07
+  },
+  {
+   "ticker": "MDXG",
+   "trades": 2,
+   "total_r": 1.06
+  },
+  {
+   "ticker": "INTR",
+   "trades": 9,
+   "total_r": 1.05
+  },
+  {
+   "ticker": "SMCI",
+   "trades": 3,
+   "total_r": 1.05
+  },
+  {
+   "ticker": "VTRS",
+   "trades": 8,
+   "total_r": 1.04
+  },
+  {
+   "ticker": "FWRD",
+   "trades": 6,
+   "total_r": 1.03
+  },
+  {
+   "ticker": "TRIP",
+   "trades": 3,
+   "total_r": 1.03
+  },
+  {
+   "ticker": "NBBK",
+   "trades": 6,
+   "total_r": 1.01
+  },
+  {
+   "ticker": "CCC",
+   "trades": 3,
+   "total_r": 1.01
+  },
+  {
+   "ticker": "QH",
+   "trades": 1,
+   "total_r": 1.01
+  },
+  {
+   "ticker": "FULT",
+   "trades": 9,
+   "total_r": 1.01
+  },
+  {
+   "ticker": "HTCO",
+   "trades": 2,
+   "total_r": 1.0
+  },
+  {
+   "ticker": "CPOP",
+   "trades": 2,
+   "total_r": 1.0
+  },
+  {
+   "ticker": "SOGP",
+   "trades": 2,
+   "total_r": 1.0
+  },
+  {
+   "ticker": "DFDV",
+   "trades": 2,
+   "total_r": 1.0
+  },
+  {
+   "ticker": "MOVE",
+   "trades": 2,
+   "total_r": 0.99
+  },
+  {
+   "ticker": "ADVB",
+   "trades": 2,
+   "total_r": 0.99
+  },
+  {
+   "ticker": "RXT",
+   "trades": 2,
+   "total_r": 0.99
+  },
+  {
+   "ticker": "GPCR",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "FTFT",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "TLRY",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "SUPX",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "SVCO",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "ZURA",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "VRAX",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "ZNTL",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "IMTX",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "CRSP",
+   "trades": 5,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "RLMD",
+   "trades": 2,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "BLZE",
+   "trades": 4,
+   "total_r": 0.98
+  },
+  {
+   "ticker": "PRTH",
+   "trades": 2,
+   "total_r": 0.97
+  },
+  {
+   "ticker": "CERT",
+   "trades": 2,
+   "total_r": 0.97
+  },
+  {
+   "ticker": "IART",
+   "trades": 2,
+   "total_r": 0.97
+  },
+  {
+   "ticker": "ASST",
+   "trades": 5,
+   "total_r": 0.97
+  },
+  {
+   "ticker": "MBUU",
+   "trades": 2,
+   "total_r": 0.97
+  },
+  {
+   "ticker": "AVAH",
+   "trades": 5,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "WSC",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "ROCK",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "SPSC",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "CELH",
+   "trades": 6,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "LGIH",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "OPRX",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "ONMD",
+   "trades": 4,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "SHIP",
+   "trades": 2,
+   "total_r": 0.96
+  },
+  {
+   "ticker": "CHYM",
+   "trades": 2,
+   "total_r": 0.95
+  },
+  {
+   "ticker": "PDYN",
+   "trades": 5,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "GAIN",
+   "trades": 2,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "VERX",
+   "trades": 2,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "SVRA",
+   "trades": 9,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "RICK",
+   "trades": 2,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "LTRX",
+   "trades": 5,
+   "total_r": 0.94
+  },
+  {
+   "ticker": "ARQQ",
+   "trades": 8,
+   "total_r": 0.92
+  },
+  {
+   "ticker": "HTFL",
+   "trades": 5,
+   "total_r": 0.92
+  },
+  {
+   "ticker": "MAMA",
+   "trades": 4,
+   "total_r": 0.91
+  },
+  {
+   "ticker": "ICFI",
+   "trades": 5,
+   "total_r": 0.91
+  },
+  {
+   "ticker": "SPT",
+   "trades": 5,
+   "total_r": 0.91
+  },
+  {
+   "ticker": "ALRM",
+   "trades": 3,
+   "total_r": 0.9
+  },
+  {
+   "ticker": "SAIA",
+   "trades": 5,
+   "total_r": 0.89
+  },
+  {
+   "ticker": "BCAX",
+   "trades": 8,
+   "total_r": 0.88
+  },
+  {
+   "ticker": "CLBK",
+   "trades": 5,
+   "total_r": 0.88
+  },
+  {
+   "ticker": "NICE",
+   "trades": 2,
+   "total_r": 0.88
+  },
+  {
+   "ticker": "CWBC",
+   "trades": 4,
+   "total_r": 0.88
+  },
+  {
+   "ticker": "ALLT",
+   "trades": 2,
+   "total_r": 0.86
+  },
+  {
+   "ticker": "PEBO",
+   "trades": 6,
+   "total_r": 0.86
+  },
+  {
+   "ticker": "CRML",
+   "trades": 3,
+   "total_r": 0.85
+  },
+  {
+   "ticker": "IRMD",
+   "trades": 4,
+   "total_r": 0.84
+  },
+  {
+   "ticker": "RRGB",
+   "trades": 1,
+   "total_r": 0.83
+  },
+  {
+   "ticker": "CTNM",
+   "trades": 2,
+   "total_r": 0.81
+  },
+  {
+   "ticker": "FFBC",
+   "trades": 7,
+   "total_r": 0.8
+  },
+  {
+   "ticker": "GTLB",
+   "trades": 4,
+   "total_r": 0.8
+  },
+  {
+   "ticker": "TRT",
+   "trades": 3,
+   "total_r": 0.8
+  },
+  {
+   "ticker": "EVLV",
+   "trades": 4,
+   "total_r": 0.79
+  },
+  {
+   "ticker": "DSGX",
+   "trades": 4,
+   "total_r": 0.79
+  },
+  {
+   "ticker": "AGYS",
+   "trades": 7,
+   "total_r": 0.79
+  },
+  {
+   "ticker": "RIOT",
+   "trades": 12,
+   "total_r": 0.79
+  },
+  {
+   "ticker": "FIP",
+   "trades": 2,
+   "total_r": 0.78
+  },
+  {
+   "ticker": "PAX",
+   "trades": 7,
+   "total_r": 0.77
+  },
+  {
+   "ticker": "XCUR",
+   "trades": 1,
+   "total_r": 0.76
+  },
+  {
+   "ticker": "ADTN",
+   "trades": 11,
+   "total_r": 0.76
+  },
+  {
+   "ticker": "BMRA",
+   "trades": 1,
+   "total_r": 0.75
+  },
+  {
+   "ticker": "SAFT",
+   "trades": 4,
+   "total_r": 0.75
+  },
+  {
+   "ticker": "COLB",
+   "trades": 10,
+   "total_r": 0.75
+  },
+  {
+   "ticker": "CLBT",
+   "trades": 3,
+   "total_r": 0.72
+  },
+  {
+   "ticker": "LWLG",
+   "trades": 3,
+   "total_r": 0.72
+  },
+  {
+   "ticker": "EVAX",
+   "trades": 2,
+   "total_r": 0.71
+  },
+  {
+   "ticker": "ABSI",
+   "trades": 6,
+   "total_r": 0.7
+  },
+  {
+   "ticker": "CAR",
+   "trades": 2,
+   "total_r": 0.69
+  },
+  {
+   "ticker": "TWST",
+   "trades": 12,
+   "total_r": 0.69
+  },
+  {
+   "ticker": "JG",
+   "trades": 1,
+   "total_r": 0.67
+  },
+  {
+   "ticker": "QUBT",
+   "trades": 3,
+   "total_r": 0.67
+  },
+  {
+   "ticker": "DBVT",
+   "trades": 3,
+   "total_r": 0.66
+  },
+  {
+   "ticker": "HWC",
+   "trades": 8,
+   "total_r": 0.64
+  },
+  {
+   "ticker": "CCNE",
+   "trades": 4,
+   "total_r": 0.64
+  },
+  {
+   "ticker": "INDB",
+   "trades": 14,
+   "total_r": 0.64
+  },
+  {
+   "ticker": "HTZ",
+   "trades": 4,
+   "total_r": 0.62
+  },
+  {
+   "ticker": "ILMN",
+   "trades": 6,
+   "total_r": 0.61
+  },
+  {
+   "ticker": "ALNY",
+   "trades": 3,
+   "total_r": 0.59
+  },
+  {
+   "ticker": "EFSC",
+   "trades": 10,
+   "total_r": 0.59
+  },
+  {
+   "ticker": "CARE",
+   "trades": 1,
+   "total_r": 0.58
+  },
+  {
+   "ticker": "ZION",
+   "trades": 8,
+   "total_r": 0.57
+  },
+  {
+   "ticker": "PRGS",
+   "trades": 7,
+   "total_r": 0.57
+  },
+  {
+   "ticker": "QMCO",
+   "trades": 5,
+   "total_r": 0.56
+  },
+  {
+   "ticker": "FISV",
+   "trades": 4,
+   "total_r": 0.56
+  },
+  {
+   "ticker": "NTRS",
+   "trades": 13,
+   "total_r": 0.55
+  },
+  {
+   "ticker": "EVER",
+   "trades": 8,
+   "total_r": 0.53
+  },
+  {
+   "ticker": "ATOM",
+   "trades": 4,
+   "total_r": 0.53
+  },
+  {
+   "ticker": "AUR",
+   "trades": 13,
+   "total_r": 0.53
+  },
+  {
+   "ticker": "WASH",
+   "trades": 4,
+   "total_r": 0.52
+  },
+  {
+   "ticker": "UPST",
+   "trades": 6,
+   "total_r": 0.52
+  },
+  {
+   "ticker": "VCEL",
+   "trades": 4,
+   "total_r": 0.49
+  },
+  {
+   "ticker": "TRNS",
+   "trades": 6,
+   "total_r": 0.49
+  },
+  {
+   "ticker": "ABCL",
+   "trades": 4,
+   "total_r": 0.48
+  },
+  {
+   "ticker": "NBTB",
+   "trades": 11,
+   "total_r": 0.47
+  },
+  {
+   "ticker": "CSWC",
+   "trades": 8,
+   "total_r": 0.47
+  },
+  {
+   "ticker": "MDLZ",
+   "trades": 6,
+   "total_r": 0.46
+  },
+  {
+   "ticker": "AVTX",
+   "trades": 6,
+   "total_r": 0.46
+  },
+  {
+   "ticker": "ITRI",
+   "trades": 4,
+   "total_r": 0.45
+  },
+  {
+   "ticker": "COHU",
+   "trades": 11,
+   "total_r": 0.45
+  },
+  {
+   "ticker": "FELE",
+   "trades": 9,
+   "total_r": 0.43
+  },
+  {
+   "ticker": "USLM",
+   "trades": 8,
+   "total_r": 0.4
+  },
+  {
+   "ticker": "MARA",
+   "trades": 4,
+   "total_r": 0.4
+  },
+  {
+   "ticker": "SYNA",
+   "trades": 5,
+   "total_r": 0.39
+  },
+  {
+   "ticker": "CAPR",
+   "trades": 8,
+   "total_r": 0.39
+  },
+  {
+   "ticker": "NXTT",
+   "trades": 1,
+   "total_r": 0.38
+  },
+  {
+   "ticker": "USAU",
+   "trades": 5,
+   "total_r": 0.38
+  },
+  {
+   "ticker": "HBT",
+   "trades": 1,
+   "total_r": 0.37
+  },
+  {
+   "ticker": "HQY",
+   "trades": 9,
+   "total_r": 0.37
+  },
+  {
+   "ticker": "FA",
+   "trades": 5,
+   "total_r": 0.36
+  },
+  {
+   "ticker": "KRNY",
+   "trades": 1,
+   "total_r": 0.35
+  },
+  {
+   "ticker": "CZR",
+   "trades": 2,
+   "total_r": 0.33
+  },
+  {
+   "ticker": "STBA",
+   "trades": 8,
+   "total_r": 0.33
+  },
+  {
+   "ticker": "REGN",
+   "trades": 6,
+   "total_r": 0.33
+  },
+  {
+   "ticker": "PPLI",
+   "trades": 6,
+   "total_r": 0.31
+  },
+  {
+   "ticker": "JBSS",
+   "trades": 4,
+   "total_r": 0.31
+  },
+  {
+   "ticker": "AMZN",
+   "trades": 12,
+   "total_r": 0.31
+  },
+  {
+   "ticker": "FWONA",
+   "trades": 9,
+   "total_r": 0.3
+  },
+  {
+   "ticker": "KRYS",
+   "trades": 6,
+   "total_r": 0.3
+  },
+  {
+   "ticker": "CINF",
+   "trades": 11,
+   "total_r": 0.3
+  },
+  {
+   "ticker": "LBTYK",
+   "trades": 5,
+   "total_r": 0.28
+  },
+  {
+   "ticker": "IMRX",
+   "trades": 6,
+   "total_r": 0.26
+  },
+  {
+   "ticker": "PENN",
+   "trades": 6,
+   "total_r": 0.26
+  },
+  {
+   "ticker": "KINS",
+   "trades": 4,
+   "total_r": 0.26
+  },
+  {
+   "ticker": "GRFS",
+   "trades": 4,
+   "total_r": 0.26
+  },
+  {
+   "ticker": "HBAN",
+   "trades": 10,
+   "total_r": 0.25
+  },
+  {
+   "ticker": "INSG",
+   "trades": 1,
+   "total_r": 0.25
+  },
+  {
+   "ticker": "AISP",
+   "trades": 4,
+   "total_r": 0.25
+  },
+  {
+   "ticker": "SKWD",
+   "trades": 8,
+   "total_r": 0.24
+  },
+  {
+   "ticker": "BLDP",
+   "trades": 1,
+   "total_r": 0.23
+  },
+  {
+   "ticker": "WIX",
+   "trades": 4,
+   "total_r": 0.23
+  },
+  {
+   "ticker": "ALVO",
+   "trades": 1,
+   "total_r": 0.22
+  },
+  {
+   "ticker": "CAKE",
+   "trades": 11,
+   "total_r": 0.22
+  },
+  {
+   "ticker": "IPDN",
+   "trades": 1,
+   "total_r": 0.21
+  },
+  {
+   "ticker": "VSTM",
+   "trades": 8,
+   "total_r": 0.21
+  },
+  {
+   "ticker": "AIIO",
+   "trades": 1,
+   "total_r": 0.2
+  },
+  {
+   "ticker": "EMBC",
+   "trades": 4,
+   "total_r": 0.2
+  },
+  {
+   "ticker": "MCHPP",
+   "trades": 3,
+   "total_r": 0.19
+  },
+  {
+   "ticker": "SCSC",
+   "trades": 6,
+   "total_r": 0.19
+  },
+  {
+   "ticker": "RUM",
+   "trades": 9,
+   "total_r": 0.19
+  },
+  {
+   "ticker": "NEO",
+   "trades": 5,
+   "total_r": 0.18
+  },
+  {
+   "ticker": "LOPE",
+   "trades": 7,
+   "total_r": 0.18
+  },
+  {
+   "ticker": "WABC",
+   "trades": 9,
+   "total_r": 0.17
+  },
+  {
+   "ticker": "RDVT",
+   "trades": 4,
+   "total_r": 0.16
+  },
+  {
+   "ticker": "UFPI",
+   "trades": 4,
+   "total_r": 0.16
+  },
+  {
+   "ticker": "OM",
+   "trades": 1,
+   "total_r": 0.15
+  },
+  {
+   "ticker": "CFFI",
+   "trades": 1,
+   "total_r": 0.15
+  },
+  {
+   "ticker": "HLMN",
+   "trades": 6,
+   "total_r": 0.15
+  },
+  {
+   "ticker": "DOO",
+   "trades": 4,
+   "total_r": 0.15
+  },
+  {
+   "ticker": "AMLX",
+   "trades": 9,
+   "total_r": 0.15
+  },
+  {
+   "ticker": "SATL",
+   "trades": 1,
+   "total_r": 0.14
+  },
+  {
+   "ticker": "PNRG",
+   "trades": 10,
+   "total_r": 0.14
+  },
+  {
+   "ticker": "BTDR",
+   "trades": 4,
+   "total_r": 0.14
+  },
+  {
+   "ticker": "SFST",
+   "trades": 5,
+   "total_r": 0.14
+  },
+  {
+   "ticker": "EWBC",
+   "trades": 11,
+   "total_r": 0.14
+  },
+  {
+   "ticker": "OXLC",
+   "trades": 2,
+   "total_r": 0.13
+  },
+  {
+   "ticker": "ANIP",
+   "trades": 2,
+   "total_r": 0.13
+  },
+  {
+   "ticker": "NKTR",
+   "trades": 6,
+   "total_r": 0.12
+  },
+  {
+   "ticker": "BPOP",
+   "trades": 9,
+   "total_r": 0.12
+  },
+  {
+   "ticker": "ETOR",
+   "trades": 2,
+   "total_r": 0.11
+  },
+  {
+   "ticker": "LITS",
+   "trades": 1,
+   "total_r": 0.1
+  },
+  {
+   "ticker": "NCNO",
+   "trades": 4,
+   "total_r": 0.09
+  },
+  {
+   "ticker": "OPCH",
+   "trades": 4,
+   "total_r": 0.09
+  },
+  {
+   "ticker": "BAND",
+   "trades": 4,
+   "total_r": 0.09
+  },
+  {
+   "ticker": "HUCK",
+   "trades": 5,
+   "total_r": 0.08
+  },
+  {
+   "ticker": "GOOD",
+   "trades": 4,
+   "total_r": 0.07
+  },
+  {
+   "ticker": "ADAM",
+   "trades": 4,
+   "total_r": 0.05
+  },
+  {
+   "ticker": "RBCAA",
+   "trades": 2,
+   "total_r": 0.04
+  },
+  {
+   "ticker": "CHCO",
+   "trades": 12,
+   "total_r": 0.04
+  },
+  {
+   "ticker": "NOVT",
+   "trades": 7,
+   "total_r": 0.02
+  },
+  {
+   "ticker": "SYM",
+   "trades": 5,
+   "total_r": 0.02
+  },
+  {
+   "ticker": "OUST",
+   "trades": 11,
+   "total_r": 0.01
+  },
+  {
+   "ticker": "TRMB",
+   "trades": 6,
+   "total_r": 0.0
+  },
+  {
+   "ticker": "NVTS",
+   "trades": 10,
+   "total_r": 0.0
+  },
+  {
+   "ticker": "RCBC",
+   "trades": 1,
+   "total_r": 0.0
+  },
+  {
+   "ticker": "GLXY",
+   "trades": 1,
+   "total_r": 0.0
+  },
+  {
+   "ticker": "URGN",
+   "trades": 5,
+   "total_r": 0.0
+  },
+  {
+   "ticker": "ABAT",
+   "trades": 1,
+   "total_r": -0.01
+  },
+  {
+   "ticker": "SBAC",
+   "trades": 1,
+   "total_r": -0.01
+  },
+  {
+   "ticker": "SLN",
+   "trades": 1,
+   "total_r": -0.01
+  },
+  {
+   "ticker": "ADUS",
+   "trades": 5,
+   "total_r": -0.01
+  },
+  {
+   "ticker": "METC",
+   "trades": 1,
+   "total_r": -0.02
+  },
+  {
+   "ticker": "NAKA",
+   "trades": 3,
+   "total_r": -0.02
+  },
+  {
+   "ticker": "CTAS",
+   "trades": 7,
+   "total_r": -0.02
+  },
+  {
+   "ticker": "NBP",
+   "trades": 1,
+   "total_r": -0.03
+  },
+  {
+   "ticker": "MVIS",
+   "trades": 3,
+   "total_r": -0.03
+  },
+  {
+   "ticker": "FTH",
+   "trades": 3,
+   "total_r": -0.03
+  },
+  {
+   "ticker": "NLST",
+   "trades": 3,
+   "total_r": -0.03
+  },
+  {
+   "ticker": "FANG",
+   "trades": 9,
+   "total_r": -0.03
+  },
+  {
+   "ticker": "ORGO",
+   "trades": 3,
+   "total_r": -0.04
+  },
+  {
+   "ticker": "ELVN",
+   "trades": 8,
+   "total_r": -0.04
+  },
+  {
+   "ticker": "IMOS",
+   "trades": 3,
+   "total_r": -0.04
+  },
+  {
+   "ticker": "IQMX",
+   "trades": 3,
+   "total_r": -0.04
+  },
+  {
+   "ticker": "VNDA",
+   "trades": 3,
+   "total_r": -0.04
+  },
+  {
+   "ticker": "FORM",
+   "trades": 7,
+   "total_r": -0.05
+  },
+  {
+   "ticker": "WAY",
+   "trades": 3,
+   "total_r": -0.05
+  },
+  {
+   "ticker": "SWIM",
+   "trades": 3,
+   "total_r": -0.05
+  },
+  {
+   "ticker": "GT",
+   "trades": 3,
+   "total_r": -0.05
+  },
+  {
+   "ticker": "SGMT",
+   "trades": 11,
+   "total_r": -0.06
+  },
+  {
+   "ticker": "AMPG",
+   "trades": 1,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "KARO",
+   "trades": 1,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "TTD",
+   "trades": 3,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "BGLC",
+   "trades": 4,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "CTSH",
+   "trades": 9,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "KSPI",
+   "trades": 3,
+   "total_r": -0.07
+  },
+  {
+   "ticker": "MLCO",
+   "trades": 3,
+   "total_r": -0.08
+  },
+  {
+   "ticker": "UBSI",
+   "trades": 9,
+   "total_r": -0.08
+  },
+  {
+   "ticker": "CRWV",
+   "trades": 3,
+   "total_r": -0.09
+  },
+  {
+   "ticker": "ENVX",
+   "trades": 2,
+   "total_r": -0.1
+  },
+  {
+   "ticker": "IRD",
+   "trades": 1,
+   "total_r": -0.1
+  },
+  {
+   "ticker": "ATYR",
+   "trades": 3,
+   "total_r": -0.1
+  },
+  {
+   "ticker": "KDP",
+   "trades": 4,
+   "total_r": -0.11
+  },
+  {
+   "ticker": "RELL",
+   "trades": 1,
+   "total_r": -0.12
+  },
+  {
+   "ticker": "ZS",
+   "trades": 6,
+   "total_r": -0.12
+  },
+  {
+   "ticker": "MIDD",
+   "trades": 7,
+   "total_r": -0.12
+  },
+  {
+   "ticker": "OMCL",
+   "trades": 6,
+   "total_r": -0.13
+  },
+  {
+   "ticker": "HRMY",
+   "trades": 10,
+   "total_r": -0.13
+  },
+  {
+   "ticker": "RADX",
+   "trades": 1,
+   "total_r": -0.14
+  },
+  {
+   "ticker": "TH",
+   "trades": 3,
+   "total_r": -0.15
+  },
+  {
+   "ticker": "CBSH",
+   "trades": 5,
+   "total_r": -0.16
+  },
+  {
+   "ticker": "ELVA",
+   "trades": 2,
+   "total_r": -0.16
+  },
+  {
+   "ticker": "DKNG",
+   "trades": 7,
+   "total_r": -0.16
+  },
+  {
+   "ticker": "PSNY",
+   "trades": 1,
+   "total_r": -0.17
+  },
+  {
+   "ticker": "LYTS",
+   "trades": 3,
+   "total_r": -0.18
+  },
+  {
+   "ticker": "ACLS",
+   "trades": 9,
+   "total_r": -0.18
+  },
+  {
+   "ticker": "NVCT",
+   "trades": 1,
+   "total_r": -0.19
+  },
+  {
+   "ticker": "MRVI",
+   "trades": 7,
+   "total_r": -0.2
+  },
+  {
+   "ticker": "NBTX",
+   "trades": 1,
+   "total_r": -0.2
+  },
+  {
+   "ticker": "MTRI",
+   "trades": 1,
+   "total_r": -0.2
+  },
+  {
+   "ticker": "EOSE",
+   "trades": 9,
+   "total_r": -0.21
+  },
+  {
+   "ticker": "NRDS",
+   "trades": 3,
+   "total_r": -0.21
+  },
+  {
+   "ticker": "AGEN",
+   "trades": 2,
+   "total_r": -0.21
+  },
+  {
+   "ticker": "AMSF",
+   "trades": 1,
+   "total_r": -0.22
+  },
+  {
+   "ticker": "HNST",
+   "trades": 3,
+   "total_r": -0.26
+  },
+  {
+   "ticker": "CLMB",
+   "trades": 2,
+   "total_r": -0.27
+  },
+  {
+   "ticker": "JCAP",
+   "trades": 1,
+   "total_r": -0.28
+  },
+  {
+   "ticker": "WTW",
+   "trades": 11,
+   "total_r": -0.3
+  },
+  {
+   "ticker": "WOOF",
+   "trades": 1,
+   "total_r": -0.31
+  },
+  {
+   "ticker": "WYHG",
+   "trades": 1,
+   "total_r": -0.31
+  },
+  {
+   "ticker": "QCOM",
+   "trades": 8,
+   "total_r": -0.31
+  },
+  {
+   "ticker": "PRAA",
+   "trades": 6,
+   "total_r": -0.31
+  },
+  {
+   "ticker": "LI",
+   "trades": 3,
+   "total_r": -0.32
+  },
+  {
+   "ticker": "SGML",
+   "trades": 5,
+   "total_r": -0.33
+  },
+  {
+   "ticker": "UAL",
+   "trades": 10,
+   "total_r": -0.37
+  },
+  {
+   "ticker": "KMTS",
+   "trades": 5,
+   "total_r": -0.37
+  },
+  {
+   "ticker": "WERN",
+   "trades": 4,
+   "total_r": -0.37
+  },
+  {
+   "ticker": "PFBC",
+   "trades": 11,
+   "total_r": -0.38
+  },
+  {
+   "ticker": "LAES",
+   "trades": 2,
+   "total_r": -0.38
+  },
+  {
+   "ticker": "DMLP",
+   "trades": 1,
+   "total_r": -0.38
+  },
+  {
+   "ticker": "DCTH",
+   "trades": 6,
+   "total_r": -0.38
+  },
+  {
+   "ticker": "NUAI",
+   "trades": 8,
+   "total_r": -0.38
+  },
+  {
+   "ticker": "ANL",
+   "trades": 4,
+   "total_r": -0.39
+  },
+  {
+   "ticker": "ARKO",
+   "trades": 2,
+   "total_r": -0.39
+  },
+  {
+   "ticker": "DPRO",
+   "trades": 5,
+   "total_r": -0.39
+  },
+  {
+   "ticker": "UNIT",
+   "trades": 10,
+   "total_r": -0.42
+  },
+  {
+   "ticker": "TRI",
+   "trades": 7,
+   "total_r": -0.42
+  },
+  {
+   "ticker": "LULU",
+   "trades": 1,
+   "total_r": -0.43
+  },
+  {
+   "ticker": "CEG",
+   "trades": 11,
+   "total_r": -0.43
+  },
+  {
+   "ticker": "BLTE",
+   "trades": 6,
+   "total_r": -0.44
+  },
+  {
+   "ticker": "ASO",
+   "trades": 6,
+   "total_r": -0.44
+  },
+  {
+   "ticker": "ASTC",
+   "trades": 1,
+   "total_r": -0.45
+  },
+  {
+   "ticker": "CSIQ",
+   "trades": 4,
+   "total_r": -0.46
+  },
+  {
+   "ticker": "OPEN",
+   "trades": 3,
+   "total_r": -0.48
+  },
+  {
+   "ticker": "SMMT",
+   "trades": 10,
+   "total_r": -0.48
+  },
+  {
+   "ticker": "WLDN",
+   "trades": 7,
+   "total_r": -0.48
+  },
+  {
+   "ticker": "MGRC",
+   "trades": 9,
+   "total_r": -0.49
+  },
+  {
+   "ticker": "EVGO",
+   "trades": 2,
+   "total_r": -0.5
+  },
+  {
+   "ticker": "QUIK",
+   "trades": 2,
+   "total_r": -0.5
+  },
+  {
+   "ticker": "IRTC",
+   "trades": 7,
+   "total_r": -0.5
+  },
+  {
+   "ticker": "OCSL",
+   "trades": 2,
+   "total_r": -0.51
+  },
+  {
+   "ticker": "OFIX",
+   "trades": 2,
+   "total_r": -0.51
+  },
+  {
+   "ticker": "NWSA",
+   "trades": 8,
+   "total_r": -0.51
+  },
+  {
+   "ticker": "WEN",
+   "trades": 4,
+   "total_r": -0.52
+  },
+  {
+   "ticker": "GCMG",
+   "trades": 7,
+   "total_r": -0.53
+  },
+  {
+   "ticker": "IMCR",
+   "trades": 8,
+   "total_r": -0.53
+  },
+  {
+   "ticker": "INKT",
+   "trades": 2,
+   "total_r": -0.54
+  },
+  {
+   "ticker": "ICUI",
+   "trades": 6,
+   "total_r": -0.56
+  },
+  {
+   "ticker": "VISN",
+   "trades": 3,
+   "total_r": -0.56
+  },
+  {
+   "ticker": "WDFC",
+   "trades": 3,
+   "total_r": -0.57
+  },
+  {
+   "ticker": "EGAN",
+   "trades": 1,
+   "total_r": -0.59
+  },
+  {
+   "ticker": "ANGO",
+   "trades": 6,
+   "total_r": -0.59
+  },
+  {
+   "ticker": "LFUS",
+   "trades": 8,
+   "total_r": -0.6
+  },
+  {
+   "ticker": "TIL",
+   "trades": 2,
+   "total_r": -0.6
+  },
+  {
+   "ticker": "SWBI",
+   "trades": 7,
+   "total_r": -0.6
+  },
+  {
+   "ticker": "CRVL",
+   "trades": 5,
+   "total_r": -0.6
+  },
+  {
+   "ticker": "ASMB",
+   "trades": 1,
+   "total_r": -0.61
+  },
+  {
+   "ticker": "OTTR",
+   "trades": 9,
+   "total_r": -0.61
+  },
+  {
+   "ticker": "IA",
+   "trades": 4,
+   "total_r": -0.62
+  },
+  {
+   "ticker": "HLIT",
+   "trades": 6,
+   "total_r": -0.62
+  },
+  {
+   "ticker": "DGXX",
+   "trades": 2,
+   "total_r": -0.66
+  },
+  {
+   "ticker": "DORM",
+   "trades": 8,
+   "total_r": -0.66
+  },
+  {
+   "ticker": "GTM",
+   "trades": 4,
+   "total_r": -0.67
+  },
+  {
+   "ticker": "MNRO",
+   "trades": 5,
+   "total_r": -0.67
+  },
+  {
+   "ticker": "FHB",
+   "trades": 8,
+   "total_r": -0.71
+  },
+  {
+   "ticker": "LYFT",
+   "trades": 9,
+   "total_r": -0.74
+  },
+  {
+   "ticker": "ANGI",
+   "trades": 2,
+   "total_r": -0.74
+  },
+  {
+   "ticker": "MNKD",
+   "trades": 10,
+   "total_r": -0.75
+  },
+  {
+   "ticker": "GAME",
+   "trades": 1,
+   "total_r": -0.76
+  },
+  {
+   "ticker": "SBET",
+   "trades": 5,
+   "total_r": -0.76
+  },
+  {
+   "ticker": "PRVA",
+   "trades": 8,
+   "total_r": -0.76
+  },
+  {
+   "ticker": "ADI",
+   "trades": 9,
+   "total_r": -0.76
+  },
+  {
+   "ticker": "ASML",
+   "trades": 10,
+   "total_r": -0.77
+  },
+  {
+   "ticker": "MRVL",
+   "trades": 12,
+   "total_r": -0.78
+  },
+  {
+   "ticker": "MNDY",
+   "trades": 7,
+   "total_r": -0.79
+  },
+  {
+   "ticker": "MMYT",
+   "trades": 3,
+   "total_r": -0.79
+  },
+  {
+   "ticker": "SRRK",
+   "trades": 12,
+   "total_r": -0.79
+  },
+  {
+   "ticker": "LIN",
+   "trades": 6,
+   "total_r": -0.8
+  },
+  {
+   "ticker": "ARHS",
+   "trades": 5,
+   "total_r": -0.8
+  },
+  {
+   "ticker": "PYPL",
+   "trades": 6,
+   "total_r": -0.81
+  },
+  {
+   "ticker": "WVE",
+   "trades": 3,
+   "total_r": -0.81
+  },
+  {
+   "ticker": "ARDX",
+   "trades": 7,
+   "total_r": -0.82
+  },
+  {
+   "ticker": "MSFT",
+   "trades": 7,
+   "total_r": -0.82
+  },
+  {
+   "ticker": "CVLT",
+   "trades": 9,
+   "total_r": -0.83
+  },
+  {
+   "ticker": "ISTR",
+   "trades": 2,
+   "total_r": -0.83
+  },
+  {
+   "ticker": "PPC",
+   "trades": 6,
+   "total_r": -0.84
+  },
+  {
+   "ticker": "TVTX",
+   "trades": 8,
+   "total_r": -0.85
+  },
+  {
+   "ticker": "MCHP",
+   "trades": 5,
+   "total_r": -0.86
+  },
+  {
+   "ticker": "JBIO",
+   "trades": 5,
+   "total_r": -0.87
+  },
+  {
+   "ticker": "ALP",
+   "trades": 2,
+   "total_r": -0.88
+  },
+  {
+   "ticker": "BCPC",
+   "trades": 6,
+   "total_r": -0.89
+  },
+  {
+   "ticker": "MBLY",
+   "trades": 2,
+   "total_r": -0.9
+  },
+  {
+   "ticker": "WRLD",
+   "trades": 6,
+   "total_r": -0.9
+  },
+  {
+   "ticker": "WBTN",
+   "trades": 2,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "FRMM",
+   "trades": 1,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "NVEC",
+   "trades": 5,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "ARM",
+   "trades": 8,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "INVA",
+   "trades": 8,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "THRM",
+   "trades": 5,
+   "total_r": -0.91
+  },
+  {
+   "ticker": "PLSE",
+   "trades": 5,
+   "total_r": -0.92
+  },
+  {
+   "ticker": "RBB",
+   "trades": 2,
+   "total_r": -0.96
+  },
+  {
+   "ticker": "DOCU",
+   "trades": 4,
+   "total_r": -0.96
+  },
+  {
+   "ticker": "WATT",
+   "trades": 2,
+   "total_r": -0.97
+  },
+  {
+   "ticker": "VSAT",
+   "trades": 17,
+   "total_r": -0.97
+  },
+  {
+   "ticker": "SPFI",
+   "trades": 2,
+   "total_r": -0.99
+  },
+  {
+   "ticker": "AMSC",
+   "trades": 8,
+   "total_r": -0.99
+  },
+  {
+   "ticker": "OMSW",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "UPC",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "FAC",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "NCI",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "XRPN",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "SKYQ",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "RYM",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "CDIO",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "CD",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "TRON",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "IPWR",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "EDSA",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "TONX",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "GRML",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "CODX",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "NVX",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "DFNS",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "XBIO",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "CPSH",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "STAK",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "FSV",
+   "trades": 2,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "SUIG",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "WNW",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "KZIA",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "WLDS",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "ZOOZ",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "YIBO",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "XHLD",
+   "trades": 1,
+   "total_r": -1.0
+  },
+  {
+   "ticker": "XNET",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "XLO",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "IHRT",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "FLYE",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "RXRX",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "IMSR",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "WYFI",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "QNTM",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "STTK",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "STRZ",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "PUSA",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SUPA",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SRPT",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "QTRX",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "ITOC",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SOPH",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "LGVN",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "DMRC",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "RAIL",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "RENX",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "DUOT",
+   "trades": 2,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "TOYO",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "RFIL",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "BTCS",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SPCB",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "BMBL",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "BRUN",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SGRY",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "UNCY",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "FCDH",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SLDP",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SILO",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "EDRY",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "ENTA",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "OST",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "ARCT",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "HIVE",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "KEEL",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "RZLV",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "ALGS",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SGRX",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "FATN",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "SHEN",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "WORX",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "MNTS",
+   "trades": 1,
+   "total_r": -1.01
+  },
+  {
+   "ticker": "HON",
+   "trades": 6,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "GOGO",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "KELYA",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "NAVN",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "MZTI",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "CGBD",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "CGNT",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "LKQ",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "CLOV",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "PESI",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "AIRS",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "PLAY",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "PSIG",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "PRCT",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "AURA",
+   "trades": 1,
+   "total_r": -1.02
+  },
+  {
+   "ticker": "HLNE",
+   "trades": 1,
+   "total_r": -1.03
+  },
+  {
+   "ticker": "TENX",
+   "trades": 2,
+   "total_r": -1.03
+  },
+  {
+   "ticker": "LAND",
+   "trades": 1,
+   "total_r": -1.03
+  },
+  {
+   "ticker": "POOL",
+   "trades": 1,
+   "total_r": -1.03
+  },
+  {
+   "ticker": "PRME",
+   "trades": 1,
+   "total_r": -1.04
+  },
+  {
+   "ticker": "CAI",
+   "trades": 1,
+   "total_r": -1.04
+  },
+  {
+   "ticker": "PCT",
+   "trades": 5,
+   "total_r": -1.04
+  },
+  {
+   "ticker": "SMTI",
+   "trades": 1,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "FBIZ",
+   "trades": 1,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "BBNX",
+   "trades": 4,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "HELP",
+   "trades": 2,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "VKTX",
+   "trades": 5,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "AMPL",
+   "trades": 4,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "MOMO",
+   "trades": 8,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "UTHR",
+   "trades": 6,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "DRS",
+   "trades": 9,
+   "total_r": -1.05
+  },
+  {
+   "ticker": "STRC",
+   "trades": 1,
+   "total_r": -1.06
+  },
+  {
+   "ticker": "MRAM",
+   "trades": 4,
+   "total_r": -1.06
+  },
+  {
+   "ticker": "STRD",
+   "trades": 1,
+   "total_r": -1.06
+  },
+  {
+   "ticker": "XEL",
+   "trades": 11,
+   "total_r": -1.06
+  },
+  {
+   "ticker": "UXIN",
+   "trades": 2,
+   "total_r": -1.07
+  },
+  {
+   "ticker": "FIZZ",
+   "trades": 4,
+   "total_r": -1.07
+  },
+  {
+   "ticker": "NXPI",
+   "trades": 9,
+   "total_r": -1.08
+  },
+  {
+   "ticker": "TTWO",
+   "trades": 9,
+   "total_r": -1.1
+  },
+  {
+   "ticker": "BILI",
+   "trades": 8,
+   "total_r": -1.11
+  },
+  {
+   "ticker": "DOX",
+   "trades": 2,
+   "total_r": -1.11
+  },
+  {
+   "ticker": "CBIO",
+   "trades": 2,
+   "total_r": -1.11
+  },
+  {
+   "ticker": "TITN",
+   "trades": 4,
+   "total_r": -1.11
+  },
+  {
+   "ticker": "VITL",
+   "trades": 4,
+   "total_r": -1.12
+  },
+  {
+   "ticker": "IBCP",
+   "trades": 4,
+   "total_r": -1.12
+  },
+  {
+   "ticker": "PANL",
+   "trades": 1,
+   "total_r": -1.13
+  },
+  {
+   "ticker": "PGEN",
+   "trades": 2,
+   "total_r": -1.13
+  },
+  {
+   "ticker": "PCAR",
+   "trades": 6,
+   "total_r": -1.14
+  },
+  {
+   "ticker": "ESEA",
+   "trades": 2,
+   "total_r": -1.15
+  },
+  {
+   "ticker": "LZ",
+   "trades": 7,
+   "total_r": -1.15
+  },
+  {
+   "ticker": "SFM",
+   "trades": 7,
+   "total_r": -1.15
+  },
+  {
+   "ticker": "GEN",
+   "trades": 7,
+   "total_r": -1.15
+  },
+  {
+   "ticker": "NAMS",
+   "trades": 8,
+   "total_r": -1.17
+  },
+  {
+   "ticker": "WLFC",
+   "trades": 10,
+   "total_r": -1.17
+  },
+  {
+   "ticker": "PRTA",
+   "trades": 5,
+   "total_r": -1.18
+  },
+  {
+   "ticker": "FCEL",
+   "trades": 10,
+   "total_r": -1.18
+  },
+  {
+   "ticker": "BLKB",
+   "trades": 5,
+   "total_r": -1.18
+  },
+  {
+   "ticker": "ROP",
+   "trades": 5,
+   "total_r": -1.18
+  },
+  {
+   "ticker": "PTLO",
+   "trades": 2,
+   "total_r": -1.21
+  },
+  {
+   "ticker": "SLMT",
+   "trades": 1,
+   "total_r": -1.22
+  },
+  {
+   "ticker": "VEON",
+   "trades": 7,
+   "total_r": -1.22
+  },
+  {
+   "ticker": "LILAK",
+   "trades": 13,
+   "total_r": -1.22
+  },
+  {
+   "ticker": "MGEE",
+   "trades": 2,
+   "total_r": -1.24
+  },
+  {
+   "ticker": "VRSK",
+   "trades": 4,
+   "total_r": -1.26
+  },
+  {
+   "ticker": "CASH",
+   "trades": 9,
+   "total_r": -1.26
+  },
+  {
+   "ticker": "NAGE",
+   "trades": 3,
+   "total_r": -1.27
+  },
+  {
+   "ticker": "COO",
+   "trades": 1,
+   "total_r": -1.27
+  },
+  {
+   "ticker": "XPEL",
+   "trades": 6,
+   "total_r": -1.3
+  },
+  {
+   "ticker": "SCZM",
+   "trades": 2,
+   "total_r": -1.31
+  },
+  {
+   "ticker": "CRSR",
+   "trades": 7,
+   "total_r": -1.32
+  },
+  {
+   "ticker": "HAPN",
+   "trades": 9,
+   "total_r": -1.33
+  },
+  {
+   "ticker": "TPG",
+   "trades": 5,
+   "total_r": -1.33
+  },
+  {
+   "ticker": "MRLN",
+   "trades": 2,
+   "total_r": -1.34
+  },
+  {
+   "ticker": "AEVA",
+   "trades": 4,
+   "total_r": -1.34
+  },
+  {
+   "ticker": "QTTB",
+   "trades": 2,
+   "total_r": -1.36
+  },
+  {
+   "ticker": "KOPN",
+   "trades": 2,
+   "total_r": -1.37
+  },
+  {
+   "ticker": "CCSI",
+   "trades": 8,
+   "total_r": -1.38
+  },
+  {
+   "ticker": "STI",
+   "trades": 2,
+   "total_r": -1.39
+  },
+  {
+   "ticker": "FLGT",
+   "trades": 5,
+   "total_r": -1.39
+  },
+  {
+   "ticker": "CORZ",
+   "trades": 8,
+   "total_r": -1.41
+  },
+  {
+   "ticker": "MELI",
+   "trades": 7,
+   "total_r": -1.42
+  },
+  {
+   "ticker": "COIN",
+   "trades": 6,
+   "total_r": -1.43
+  },
+  {
+   "ticker": "ONB",
+   "trades": 11,
+   "total_r": -1.44
+  },
+  {
+   "ticker": "ACMR",
+   "trades": 6,
+   "total_r": -1.45
+  },
+  {
+   "ticker": "EPRX",
+   "trades": 3,
+   "total_r": -1.45
+  },
+  {
+   "ticker": "EYE",
+   "trades": 10,
+   "total_r": -1.46
+  },
+  {
+   "ticker": "CHMG",
+   "trades": 3,
+   "total_r": -1.47
+  },
+  {
+   "ticker": "MLYS",
+   "trades": 5,
+   "total_r": -1.48
+  },
+  {
+   "ticker": "BVC",
+   "trades": 1,
+   "total_r": -1.48
+  },
+  {
+   "ticker": "ARTL",
+   "trades": 1,
+   "total_r": -1.49
+  },
+  {
+   "ticker": "PZZA",
+   "trades": 2,
+   "total_r": -1.49
+  },
+  {
+   "ticker": "CYPH",
+   "trades": 3,
+   "total_r": -1.5
+  },
+  {
+   "ticker": "GSM",
+   "trades": 4,
+   "total_r": -1.53
+  },
+  {
+   "ticker": "BVS",
+   "trades": 4,
+   "total_r": -1.54
+  },
+  {
+   "ticker": "RUSHA",
+   "trades": 7,
+   "total_r": -1.54
+  },
+  {
+   "ticker": "RRBI",
+   "trades": 6,
+   "total_r": -1.55
+  },
+  {
+   "ticker": "AMAL",
+   "trades": 8,
+   "total_r": -1.55
+  },
+  {
+   "ticker": "PEP",
+   "trades": 6,
+   "total_r": -1.58
+  },
+  {
+   "ticker": "SAIC",
+   "trades": 6,
+   "total_r": -1.59
+  },
+  {
+   "ticker": "ROOT",
+   "trades": 7,
+   "total_r": -1.59
+  },
+  {
+   "ticker": "NWBI",
+   "trades": 10,
+   "total_r": -1.61
+  },
+  {
+   "ticker": "NAVI",
+   "trades": 2,
+   "total_r": -1.62
+  },
+  {
+   "ticker": "HWKN",
+   "trades": 6,
+   "total_r": -1.62
+  },
+  {
+   "ticker": "CVCO",
+   "trades": 11,
+   "total_r": -1.62
+  },
+  {
+   "ticker": "MESO",
+   "trades": 1,
+   "total_r": -1.63
+  },
+  {
+   "ticker": "MSEX",
+   "trades": 6,
+   "total_r": -1.66
+  },
+  {
+   "ticker": "BELFA",
+   "trades": 5,
+   "total_r": -1.67
+  },
+  {
+   "ticker": "CHDN",
+   "trades": 3,
+   "total_r": -1.68
+  },
+  {
+   "ticker": "MANH",
+   "trades": 5,
+   "total_r": -1.71
+  },
+  {
+   "ticker": "ABUS",
+   "trades": 2,
+   "total_r": -1.72
+  },
+  {
+   "ticker": "VRTX",
+   "trades": 8,
+   "total_r": -1.72
+  },
+  {
+   "ticker": "TRS",
+   "trades": 10,
+   "total_r": -1.72
+  },
+  {
+   "ticker": "SMPL",
+   "trades": 2,
+   "total_r": -1.73
+  },
+  {
+   "ticker": "OABI",
+   "trades": 2,
+   "total_r": -1.73
+  },
+  {
+   "ticker": "MMSI",
+   "trades": 8,
+   "total_r": -1.74
+  },
+  {
+   "ticker": "CMCO",
+   "trades": 5,
+   "total_r": -1.74
+  },
+  {
+   "ticker": "FDUS",
+   "trades": 3,
+   "total_r": -1.74
+  },
+  {
+   "ticker": "NSSC",
+   "trades": 8,
+   "total_r": -1.74
+  },
+  {
+   "ticker": "NTNX",
+   "trades": 10,
+   "total_r": -1.76
+  },
+  {
+   "ticker": "ASTI",
+   "trades": 3,
+   "total_r": -1.77
+  },
+  {
+   "ticker": "NMRK",
+   "trades": 4,
+   "total_r": -1.77
+  },
+  {
+   "ticker": "NTAP",
+   "trades": 8,
+   "total_r": -1.78
+  },
+  {
+   "ticker": "STEP",
+   "trades": 9,
+   "total_r": -1.78
+  },
+  {
+   "ticker": "DSP",
+   "trades": 4,
+   "total_r": -1.8
+  },
+  {
+   "ticker": "GSBC",
+   "trades": 3,
+   "total_r": -1.82
+  },
+  {
+   "ticker": "LEGN",
+   "trades": 3,
+   "total_r": -1.83
+  },
+  {
+   "ticker": "STLD",
+   "trades": 12,
+   "total_r": -1.86
+  },
+  {
+   "ticker": "CG",
+   "trades": 5,
+   "total_r": -1.87
+  },
+  {
+   "ticker": "CENTA",
+   "trades": 7,
+   "total_r": -1.87
+  },
+  {
+   "ticker": "PRE",
+   "trades": 3,
+   "total_r": -1.87
+  },
+  {
+   "ticker": "WMG",
+   "trades": 6,
+   "total_r": -1.87
+  },
+  {
+   "ticker": "ZBIO",
+   "trades": 4,
+   "total_r": -1.89
+  },
+  {
+   "ticker": "GRPN",
+   "trades": 3,
+   "total_r": -1.9
+  },
+  {
+   "ticker": "VIVO",
+   "trades": 5,
+   "total_r": -1.91
+  },
+  {
+   "ticker": "SBUX",
+   "trades": 5,
+   "total_r": -1.92
+  },
+  {
+   "ticker": "FLXS",
+   "trades": 2,
+   "total_r": -1.93
+  },
+  {
+   "ticker": "LUMN",
+   "trades": 6,
+   "total_r": -1.94
+  },
+  {
+   "ticker": "PAYX",
+   "trades": 8,
+   "total_r": -1.95
+  },
+  {
+   "ticker": "TSAT",
+   "trades": 6,
+   "total_r": -1.95
+  },
+  {
+   "ticker": "FOX",
+   "trades": 11,
+   "total_r": -1.97
+  },
+  {
+   "ticker": "PTGX",
+   "trades": 15,
+   "total_r": -2.0
+  },
+  {
+   "ticker": "REYN",
+   "trades": 7,
+   "total_r": -2.0
+  },
+  {
+   "ticker": "BNC",
+   "trades": 2,
+   "total_r": -2.01
+  },
+  {
+   "ticker": "TOWN",
+   "trades": 14,
+   "total_r": -2.01
+  },
+  {
+   "ticker": "PURR",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "RR",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "TXRH",
+   "trades": 7,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "AIRJ",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "PGY",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "LONA",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "MSBI",
+   "trades": 4,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "ALT",
+   "trades": 2,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "NBIS",
+   "trades": 10,
+   "total_r": -2.02
+  },
+  {
+   "ticker": "CROX",
+   "trades": 2,
+   "total_r": -2.03
+  },
+  {
+   "ticker": "ELE",
+   "trades": 2,
+   "total_r": -2.03
+  },
+  {
+   "ticker": "NEXN",
+   "trades": 2,
+   "total_r": -2.03
+  },
+  {
+   "ticker": "MRTN",
+   "trades": 2,
+   "total_r": -2.04
+  },
+  {
+   "ticker": "LBRX",
+   "trades": 2,
+   "total_r": -2.04
+  },
+  {
+   "ticker": "GNTX",
+   "trades": 2,
+   "total_r": -2.05
+  },
+  {
+   "ticker": "FFIN",
+   "trades": 2,
+   "total_r": -2.05
+  },
+  {
+   "ticker": "CMCSA",
+   "trades": 2,
+   "total_r": -2.05
+  },
+  {
+   "ticker": "STRK",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "PTON",
+   "trades": 4,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "ITRN",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "CRTO",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "ERII",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "NRIM",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "OTEX",
+   "trades": 2,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "WULF",
+   "trades": 8,
+   "total_r": -2.06
+  },
+  {
+   "ticker": "LIF",
+   "trades": 2,
+   "total_r": -2.07
+  },
+  {
+   "ticker": "EXPO",
+   "trades": 5,
+   "total_r": -2.07
+  },
+  {
+   "ticker": "SHBI",
+   "trades": 3,
+   "total_r": -2.08
+  },
+  {
+   "ticker": "STRF",
+   "trades": 2,
+   "total_r": -2.09
+  },
+  {
+   "ticker": "TARA",
+   "trades": 5,
+   "total_r": -2.09
+  },
+  {
+   "ticker": "VREX",
+   "trades": 2,
+   "total_r": -2.11
+  },
+  {
+   "ticker": "TMDX",
+   "trades": 8,
+   "total_r": -2.11
+  },
+  {
+   "ticker": "EEFT",
+   "trades": 5,
+   "total_r": -2.11
+  },
+  {
+   "ticker": "FRPT",
+   "trades": 8,
+   "total_r": -2.12
+  },
+  {
+   "ticker": "SFD",
+   "trades": 5,
+   "total_r": -2.12
+  },
+  {
+   "ticker": "BKNG",
+   "trades": 5,
+   "total_r": -2.13
+  },
+  {
+   "ticker": "ON",
+   "trades": 2,
+   "total_r": -2.14
+  },
+  {
+   "ticker": "SLM",
+   "trades": 7,
+   "total_r": -2.15
+  },
+  {
+   "ticker": "BHF",
+   "trades": 9,
+   "total_r": -2.16
+  },
+  {
+   "ticker": "FWRG",
+   "trades": 5,
+   "total_r": -2.16
+  },
+  {
+   "ticker": "FDMT",
+   "trades": 9,
+   "total_r": -2.17
+  },
+  {
+   "ticker": "KOD",
+   "trades": 6,
+   "total_r": -2.19
+  },
+  {
+   "ticker": "CARG",
+   "trades": 7,
+   "total_r": -2.19
+  },
+  {
+   "ticker": "SFNC",
+   "trades": 8,
+   "total_r": -2.2
+  },
+  {
+   "ticker": "LMAT",
+   "trades": 4,
+   "total_r": -2.2
+  },
+  {
+   "ticker": "ADV",
+   "trades": 3,
+   "total_r": -2.23
+  },
+  {
+   "ticker": "FAST",
+   "trades": 11,
+   "total_r": -2.24
+  },
+  {
+   "ticker": "BCRX",
+   "trades": 11,
+   "total_r": -2.25
+  },
+  {
+   "ticker": "SNY",
+   "trades": 2,
+   "total_r": -2.26
+  },
+  {
+   "ticker": "AXON",
+   "trades": 5,
+   "total_r": -2.26
+  },
+  {
+   "ticker": "DSGN",
+   "trades": 3,
+   "total_r": -2.28
+  },
+  {
+   "ticker": "Z",
+   "trades": 6,
+   "total_r": -2.28
+  },
+  {
+   "ticker": "GRAL",
+   "trades": 7,
+   "total_r": -2.29
+  },
+  {
+   "ticker": "BLLN",
+   "trades": 2,
+   "total_r": -2.3
+  },
+  {
+   "ticker": "INSM",
+   "trades": 4,
+   "total_r": -2.3
+  },
+  {
+   "ticker": "OMDA",
+   "trades": 3,
+   "total_r": -2.33
+  },
+  {
+   "ticker": "LRMR",
+   "trades": 2,
+   "total_r": -2.37
+  },
+  {
+   "ticker": "SLDB",
+   "trades": 13,
+   "total_r": -2.4
+  },
+  {
+   "ticker": "BANR",
+   "trades": 12,
+   "total_r": -2.41
+  },
+  {
+   "ticker": "ALKS",
+   "trades": 9,
+   "total_r": -2.42
+  },
+  {
+   "ticker": "ZG",
+   "trades": 6,
+   "total_r": -2.43
+  },
+  {
+   "ticker": "HROW",
+   "trades": 8,
+   "total_r": -2.43
+  },
+  {
+   "ticker": "BOKF",
+   "trades": 9,
+   "total_r": -2.46
+  },
+  {
+   "ticker": "CLPT",
+   "trades": 4,
+   "total_r": -2.5
+  },
+  {
+   "ticker": "TARS",
+   "trades": 8,
+   "total_r": -2.5
+  },
+  {
+   "ticker": "JACK",
+   "trades": 3,
+   "total_r": -2.53
+  },
+  {
+   "ticker": "AVXL",
+   "trades": 4,
+   "total_r": -2.53
+  },
+  {
+   "ticker": "SERV",
+   "trades": 4,
+   "total_r": -2.53
+  },
+  {
+   "ticker": "PATK",
+   "trades": 6,
+   "total_r": -2.54
+  },
+  {
+   "ticker": "GGAL",
+   "trades": 8,
+   "total_r": -2.54
+  },
+  {
+   "ticker": "OSIS",
+   "trades": 13,
+   "total_r": -2.57
+  },
+  {
+   "ticker": "ODFL",
+   "trades": 5,
+   "total_r": -2.61
+  },
+  {
+   "ticker": "WYNN",
+   "trades": 4,
+   "total_r": -2.61
+  },
+  {
+   "ticker": "JD",
+   "trades": 8,
+   "total_r": -2.64
+  },
+  {
+   "ticker": "BHRB",
+   "trades": 7,
+   "total_r": -2.64
+  },
+  {
+   "ticker": "TBBK",
+   "trades": 11,
+   "total_r": -2.66
+  },
+  {
+   "ticker": "TREE",
+   "trades": 3,
+   "total_r": -2.67
+  },
+  {
+   "ticker": "IEP",
+   "trades": 7,
+   "total_r": -2.67
+  },
+  {
+   "ticker": "FRME",
+   "trades": 12,
+   "total_r": -2.67
+  },
+  {
+   "ticker": "WDAY",
+   "trades": 4,
+   "total_r": -2.69
+  },
+  {
+   "ticker": "CIGI",
+   "trades": 4,
+   "total_r": -2.72
+  },
+  {
+   "ticker": "CBRL",
+   "trades": 6,
+   "total_r": -2.73
+  },
+  {
+   "ticker": "OCUL",
+   "trades": 5,
+   "total_r": -2.74
+  },
+  {
+   "ticker": "NB",
+   "trades": 3,
+   "total_r": -2.74
+  },
+  {
+   "ticker": "MLKN",
+   "trades": 5,
+   "total_r": -2.76
+  },
+  {
+   "ticker": "BL",
+   "trades": 5,
+   "total_r": -2.78
+  },
+  {
+   "ticker": "SHLS",
+   "trades": 8,
+   "total_r": -2.84
+  },
+  {
+   "ticker": "PRDO",
+   "trades": 8,
+   "total_r": -2.85
+  },
+  {
+   "ticker": "TCMD",
+   "trades": 7,
+   "total_r": -2.88
+  },
+  {
+   "ticker": "AVT",
+   "trades": 10,
+   "total_r": -2.89
+  },
+  {
+   "ticker": "CDNA",
+   "trades": 5,
+   "total_r": -2.9
+  },
+  {
+   "ticker": "CHTR",
+   "trades": 4,
+   "total_r": -2.91
+  },
+  {
+   "ticker": "VOR",
+   "trades": 3,
+   "total_r": -2.92
+  },
+  {
+   "ticker": "KE",
+   "trades": 5,
+   "total_r": -2.97
+  },
+  {
+   "ticker": "ALKT",
+   "trades": 3,
+   "total_r": -2.97
+  },
+  {
+   "ticker": "TTAN",
+   "trades": 1,
+   "total_r": -2.97
+  },
+  {
+   "ticker": "HALO",
+   "trades": 8,
+   "total_r": -2.97
+  },
+  {
+   "ticker": "FUTU",
+   "trades": 7,
+   "total_r": -3.02
+  },
+  {
+   "ticker": "SHMD",
+   "trades": 3,
+   "total_r": -3.03
+  },
+  {
+   "ticker": "STRO",
+   "trades": 3,
+   "total_r": -3.03
+  },
+  {
+   "ticker": "DPZ",
+   "trades": 3,
+   "total_r": -3.05
+  },
+  {
+   "ticker": "PGC",
+   "trades": 3,
+   "total_r": -3.05
+  },
+  {
+   "ticker": "WING",
+   "trades": 3,
+   "total_r": -3.05
+  },
+  {
+   "ticker": "EOLS",
+   "trades": 3,
+   "total_r": -3.05
+  },
+  {
+   "ticker": "ILPT",
+   "trades": 2,
+   "total_r": -3.06
+  },
+  {
+   "ticker": "SWKS",
+   "trades": 6,
+   "total_r": -3.06
+  },
+  {
+   "ticker": "AAL",
+   "trades": 6,
+   "total_r": -3.07
+  },
+  {
+   "ticker": "JJSF",
+   "trades": 3,
+   "total_r": -3.08
+  },
+  {
+   "ticker": "FOXF",
+   "trades": 4,
+   "total_r": -3.09
+  },
+  {
+   "ticker": "PBAM",
+   "trades": 3,
+   "total_r": -3.09
+  },
+  {
+   "ticker": "CPRT",
+   "trades": 3,
+   "total_r": -3.11
+  },
+  {
+   "ticker": "GBDC",
+   "trades": 7,
+   "total_r": -3.13
+  },
+  {
+   "ticker": "AGNT",
+   "trades": 5,
+   "total_r": -3.13
+  },
+  {
+   "ticker": "KYIV",
+   "trades": 9,
+   "total_r": -3.13
+  },
+  {
+   "ticker": "SBCF",
+   "trades": 12,
+   "total_r": -3.17
+  },
+  {
+   "ticker": "NRIX",
+   "trades": 8,
+   "total_r": -3.21
+  },
+  {
+   "ticker": "SENS",
+   "trades": 4,
+   "total_r": -3.21
+  },
+  {
+   "ticker": "REG",
+   "trades": 9,
+   "total_r": -3.22
+  },
+  {
+   "ticker": "ONC",
+   "trades": 12,
+   "total_r": -3.24
+  },
+  {
+   "ticker": "ALOY",
+   "trades": 4,
+   "total_r": -3.26
+  },
+  {
+   "ticker": "GRAB",
+   "trades": 9,
+   "total_r": -3.26
+  },
+  {
+   "ticker": "MDGL",
+   "trades": 12,
+   "total_r": -3.29
+  },
+  {
+   "ticker": "WEST",
+   "trades": 3,
+   "total_r": -3.31
+  },
+  {
+   "ticker": "CYTK",
+   "trades": 8,
+   "total_r": -3.32
+  },
+  {
+   "ticker": "ADUR",
+   "trades": 4,
+   "total_r": -3.32
+  },
+  {
+   "ticker": "DLTR",
+   "trades": 5,
+   "total_r": -3.32
+  },
+  {
+   "ticker": "IMNM",
+   "trades": 7,
+   "total_r": -3.37
+  },
+  {
+   "ticker": "RUN",
+   "trades": 7,
+   "total_r": -3.39
+  },
+  {
+   "ticker": "ENTG",
+   "trades": 9,
+   "total_r": -3.4
+  },
+  {
+   "ticker": "INMD",
+   "trades": 4,
+   "total_r": -3.5
+  },
+  {
+   "ticker": "REPL",
+   "trades": 8,
+   "total_r": -3.53
+  },
+  {
+   "ticker": "GOSS",
+   "trades": 5,
+   "total_r": -3.56
+  },
+  {
+   "ticker": "CIFR",
+   "trades": 13,
+   "total_r": -3.56
+  },
+  {
+   "ticker": "FISI",
+   "trades": 5,
+   "total_r": -3.6
+  },
+  {
+   "ticker": "IDCC",
+   "trades": 9,
+   "total_r": -3.63
+  },
+  {
+   "ticker": "SION",
+   "trades": 8,
+   "total_r": -3.63
+  },
+  {
+   "ticker": "BULL",
+   "trades": 6,
+   "total_r": -3.64
+  },
+  {
+   "ticker": "NBN",
+   "trades": 11,
+   "total_r": -3.67
+  },
+  {
+   "ticker": "SATA",
+   "trades": 3,
+   "total_r": -3.74
+  },
+  {
+   "ticker": "HYMC",
+   "trades": 4,
+   "total_r": -3.75
+  },
+  {
+   "ticker": "GLBE",
+   "trades": 5,
+   "total_r": -3.81
+  },
+  {
+   "ticker": "TBLA",
+   "trades": 3,
+   "total_r": -3.82
+  },
+  {
+   "ticker": "ABNB",
+   "trades": 8,
+   "total_r": -3.84
+  },
+  {
+   "ticker": "HTHT",
+   "trades": 9,
+   "total_r": -3.86
+  },
+  {
+   "ticker": "FCNCA",
+   "trades": 9,
+   "total_r": -3.88
+  },
+  {
+   "ticker": "GEHC",
+   "trades": 4,
+   "total_r": -3.89
+  },
+  {
+   "ticker": "STRA",
+   "trades": 5,
+   "total_r": -4.0
+  },
+  {
+   "ticker": "ACIW",
+   "trades": 8,
+   "total_r": -4.01
+  },
+  {
+   "ticker": "JANX",
+   "trades": 6,
+   "total_r": -4.04
+  },
+  {
+   "ticker": "PI",
+   "trades": 4,
+   "total_r": -4.06
+  },
+  {
+   "ticker": "ASTH",
+   "trades": 4,
+   "total_r": -4.07
+  },
+  {
+   "ticker": "ZUMZ",
+   "trades": 4,
+   "total_r": -4.07
+  },
+  {
+   "ticker": "TECX",
+   "trades": 12,
+   "total_r": -4.08
+  },
+  {
+   "ticker": "ARLP",
+   "trades": 10,
+   "total_r": -4.12
+  },
+  {
+   "ticker": "EH",
+   "trades": 4,
+   "total_r": -4.17
+  },
+  {
+   "ticker": "EQIX",
+   "trades": 10,
+   "total_r": -4.18
+  },
+  {
+   "ticker": "TSSI",
+   "trades": 4,
+   "total_r": -4.19
+  },
+  {
+   "ticker": "OCC",
+   "trades": 5,
+   "total_r": -4.2
+  },
+  {
+   "ticker": "QDEL",
+   "trades": 4,
+   "total_r": -4.24
+  },
+  {
+   "ticker": "MLAB",
+   "trades": 9,
+   "total_r": -4.25
+  },
+  {
+   "ticker": "ADSK",
+   "trades": 8,
+   "total_r": -4.25
+  },
+  {
+   "ticker": "AQST",
+   "trades": 6,
+   "total_r": -4.27
+  },
+  {
+   "ticker": "LECO",
+   "trades": 9,
+   "total_r": -4.4
+  },
+  {
+   "ticker": "APPF",
+   "trades": 8,
+   "total_r": -4.41
+  },
+  {
+   "ticker": "NTES",
+   "trades": 9,
+   "total_r": -4.49
+  },
+  {
+   "ticker": "ALGN",
+   "trades": 6,
+   "total_r": -4.52
+  },
+  {
+   "ticker": "CRAI",
+   "trades": 8,
+   "total_r": -4.56
+  },
+  {
+   "ticker": "LKFN",
+   "trades": 5,
+   "total_r": -4.66
+  },
+  {
+   "ticker": "AVO",
+   "trades": 8,
+   "total_r": -4.75
+  },
+  {
+   "ticker": "TSCO",
+   "trades": 6,
+   "total_r": -4.78
+  },
+  {
+   "ticker": "CHRW",
+   "trades": 7,
+   "total_r": -4.82
+  },
+  {
+   "ticker": "ODD",
+   "trades": 6,
+   "total_r": -4.83
+  },
+  {
+   "ticker": "BGC",
+   "trades": 12,
+   "total_r": -4.85
+  },
+  {
+   "ticker": "SSYS",
+   "trades": 6,
+   "total_r": -4.87
+  },
+  {
+   "ticker": "COLM",
+   "trades": 7,
+   "total_r": -4.89
+  },
+  {
+   "ticker": "GLPI",
+   "trades": 6,
+   "total_r": -4.95
+  },
+  {
+   "ticker": "TMC",
+   "trades": 7,
+   "total_r": -5.02
+  },
+  {
+   "ticker": "CRMD",
+   "trades": 8,
+   "total_r": -5.05
+  },
+  {
+   "ticker": "NWL",
+   "trades": 6,
+   "total_r": -5.07
+  },
+  {
+   "ticker": "NVCR",
+   "trades": 5,
+   "total_r": -5.08
+  },
+  {
+   "ticker": "ALMU",
+   "trades": 11,
+   "total_r": -5.14
+  },
+  {
+   "ticker": "NFLX",
+   "trades": 5,
+   "total_r": -5.23
+  },
+  {
+   "ticker": "ASTE",
+   "trades": 10,
+   "total_r": -5.27
+  },
+  {
+   "ticker": "MXL",
+   "trades": 12,
+   "total_r": -5.31
+  },
+  {
+   "ticker": "CHKP",
+   "trades": 4,
+   "total_r": -5.32
+  },
+  {
+   "ticker": "RIVN",
+   "trades": 12,
+   "total_r": -5.34
+  },
+  {
+   "ticker": "KRT",
+   "trades": 1,
+   "total_r": -5.46
+  },
+  {
+   "ticker": "OCFC",
+   "trades": 8,
+   "total_r": -5.48
+  },
+  {
+   "ticker": "ANNX",
+   "trades": 7,
+   "total_r": -5.5
+  },
+  {
+   "ticker": "CLSK",
+   "trades": 8,
+   "total_r": -5.6
+  },
+  {
+   "ticker": "DYN",
+   "trades": 6,
+   "total_r": -5.6
+  },
+  {
+   "ticker": "KRRO",
+   "trades": 2,
+   "total_r": -5.98
+  },
+  {
+   "ticker": "ONDS",
+   "trades": 13,
+   "total_r": -6.02
+  },
+  {
+   "ticker": "RGNX",
+   "trades": 5,
+   "total_r": -6.04
+  },
+  {
+   "ticker": "AAON",
+   "trades": 7,
+   "total_r": -6.16
+  },
+  {
+   "ticker": "FSUN",
+   "trades": 8,
+   "total_r": -6.3
+  },
+  {
+   "ticker": "ABVX",
+   "trades": 9,
+   "total_r": -6.31
+  },
+  {
+   "ticker": "LFMD",
+   "trades": 3,
+   "total_r": -6.31
+  },
+  {
+   "ticker": "CACC",
+   "trades": 8,
+   "total_r": -6.42
+  },
+  {
+   "ticker": "CWST",
+   "trades": 8,
+   "total_r": -6.5
+  },
+  {
+   "ticker": "SNPS",
+   "trades": 2,
+   "total_r": -6.54
+  },
+  {
+   "ticker": "ZM",
+   "trades": 12,
+   "total_r": -6.57
+  },
+  {
+   "ticker": "RARE",
+   "trades": 2,
+   "total_r": -6.62
+  },
+  {
+   "ticker": "NMIH",
+   "trades": 8,
+   "total_r": -6.87
+  },
+  {
+   "ticker": "MAT",
+   "trades": 7,
+   "total_r": -7.39
+  },
+  {
+   "ticker": "LMB",
+   "trades": 7,
+   "total_r": -7.54
+  },
+  {
+   "ticker": "HIFS",
+   "trades": 17,
+   "total_r": -8.29
+  },
+  {
+   "ticker": "HIMX",
+   "trades": 7,
+   "total_r": -8.37
+  },
+  {
+   "ticker": "BNTX",
+   "trades": 9,
+   "total_r": -8.51
+  }
+ ],
+ "rules": [
+  {
+   "rule": "golden_alignment",
+   "desc": "SMA50 מעל SMA200 (מגמה עולה ארוכת טווח)",
+   "points": 20,
+   "n_hit": 13459,
+   "r_hit": 0.19,
+   "win_hit": 45.8,
+   "n_miss": 1,
+   "r_miss": -1.01,
+   "lift": 1.2,
+   "verdict": "מעט נתונים"
+  },
+  {
+   "rule": "price_above_both",
+   "desc": "מחיר > SMA50 > SMA200",
+   "points": 15,
+   "n_hit": 9283,
+   "r_hit": 0.28,
+   "win_hit": 46.5,
+   "n_miss": 4177,
+   "r_miss": -0.02,
+   "lift": 0.3,
+   "verdict": "מנבא היטב"
+  },
+  {
+   "rule": "sma50_rising",
+   "desc": "SMA50 בשיפוע עולה (מול 10 ימים אחורה)",
+   "points": 15,
+   "n_hit": 12266,
+   "r_hit": 0.21,
+   "win_hit": 47.2,
+   "n_miss": 1194,
+   "r_miss": -0.02,
+   "lift": 0.23,
+   "verdict": "מנבא היטב"
+  },
+  {
+   "rule": "fresh_golden_cross",
+   "desc": "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)",
+   "points": 5,
+   "n_hit": 2270,
+   "r_hit": 0.26,
+   "win_hit": 47.3,
+   "n_miss": 11190,
+   "r_miss": 0.17,
+   "lift": 0.09,
+   "verdict": "מנבא חלש"
+  },
+  {
+   "rule": "rsi_healthy",
+   "desc": "RSI(14) בטווח בריא 45-68",
+   "points": 0,
+   "n_hit": 0,
+   "r_hit": null,
+   "win_hit": null,
+   "n_miss": 13460,
+   "r_miss": 0.19,
+   "lift": null,
+   "verdict": "מעט נתונים"
+  },
+  {
+   "rule": "relative_strength",
+   "desc": "תשואת 3 חודשים חזקה מ-QQQ",
+   "points": 15,
+   "n_hit": 11480,
+   "r_hit": 0.19,
+   "win_hit": 46.5,
+   "n_miss": 1980,
+   "r_miss": 0.19,
+   "lift": -0.0,
+   "verdict": "ללא ערך"
+  },
+  {
+   "rule": "weak_market",
+   "desc": "QQQ מתחת ל-SMA200 (שוק חלש)",
+   "points": -5,
+   "n_hit": 0,
+   "r_hit": null,
+   "win_hit": null,
+   "n_miss": 13460,
+   "r_miss": 0.19,
+   "lift": null,
+   "verdict": "מעט נתונים"
+  },
+  {
+   "rule": "macd_bullish",
+   "desc": "MACD מעל קו הסיגנל",
+   "points": 5,
+   "n_hit": 5054,
+   "r_hit": 0.16,
+   "win_hit": 41.3,
+   "n_miss": 8406,
+   "r_miss": 0.2,
+   "lift": -0.04,
+   "verdict": "ללא ערך"
+  },
+  {
+   "rule": "sma200_rising",
+   "desc": "SMA200 בשיפוע עולה (מול 20 ימים אחורה)",
+   "points": 15,
+   "n_hit": 12401,
+   "r_hit": 0.19,
+   "win_hit": 46.0,
+   "n_miss": 1059,
+   "r_miss": 0.23,
+   "lift": -0.05,
+   "verdict": "ללא ערך"
+  },
+  {
+   "rule": "volume_confirm",
+   "desc": "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר",
+   "points": 5,
+   "n_hit": 1963,
+   "r_hit": 0.14,
+   "win_hit": 40.9,
+   "n_miss": 11497,
+   "r_miss": 0.2,
+   "lift": -0.05,
+   "verdict": "ללא ערך"
+  },
+  {
+   "rule": "entry_zone",
+   "desc": "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו",
+   "points": 5,
+   "n_hit": 5290,
+   "r_hit": 0.12,
+   "win_hit": 40.0,
+   "n_miss": 8170,
+   "r_miss": 0.23,
+   "lift": -0.12,
+   "verdict": "פוגע"
+  },
+  {
+   "rule": "overextended",
+   "desc": "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50",
+   "points": 0,
+   "n_hit": 2087,
+   "r_hit": 0.42,
+   "win_hit": 55.4,
+   "n_miss": 11373,
+   "r_miss": 0.15,
+   "lift": 0.27,
+   "verdict": "פוגע"
+  },
+  {
+   "rule": "rsi_overbought",
+   "desc": "RSI מעל 75 (קנוי יתר)",
+   "points": -10,
+   "n_hit": 124,
+   "r_hit": 0.47,
+   "win_hit": 54.0,
+   "n_miss": 13336,
+   "r_miss": 0.19,
+   "lift": 0.29,
+   "verdict": "פוגע"
+  }
+ ],
+ "cost_pct": 0.1,
+ "benchmark": {
+  "qqq": {
+   "start": "2024-11-04",
+   "end": "2026-12-18",
+   "return_pct": 40.9,
+   "max_dd_pct": 22.8
+  },
+  "strategy_1pct": {
+   "return_pct": 92.9,
+   "max_dd_pct": 27.8,
+   "taken": 529,
+   "skipped": 8840,
+   "max_pos": 10
+  },
+  "strategy_2pct": {
+   "return_pct": 191.0,
+   "max_dd_pct": 50.6,
+   "taken": 529,
+   "skipped": 8840,
+   "max_pos": 10
+  }
+ },
+ "periods": {
+  "cutoff": "2025-11-25",
+  "before": {
+   "trades": 4155,
+   "win_rate": 46.2,
+   "avg_r": 0.27,
+   "total_r": 1103.8,
+   "avg_pct": 1.67,
+   "avg_days": 7.6,
+   "max_dd_r": 279.6,
+   "profit_factor": 1.55,
+   "avg_r_gross": 0.29
+  },
+  "last_year": {
+   "trades": 5214,
+   "win_rate": 45.3,
+   "avg_r": 0.24,
+   "total_r": 1240.7,
+   "avg_pct": 1.35,
+   "avg_days": 7.7,
+   "max_dd_r": 145.2,
+   "profit_factor": 1.48,
+   "avg_r_gross": 0.26
+  }
+ },
+ "trades": [
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-25",
+   "exit_date": "2026-11-27",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 16.76,
+   "stop": 15.56,
+   "exit": 19.16,
+   "r": 1.99,
+   "pct": 14.22,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "CMCO"
+  },
+  {
+   "r_gross": 2.01,
+   "entry_date": "2026-11-25",
+   "exit_date": "2026-11-30",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 23.13,
+   "stop": 21.64,
+   "exit": 26.13,
+   "r": 2.0,
+   "pct": 12.87,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "EXTR"
+  },
+  {
+   "r_gross": 2.15,
+   "entry_date": "2026-11-25",
+   "exit_date": "2026-11-30",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 95.92,
+   "stop": 87.51,
+   "exit": 113.97,
+   "r": 2.13,
+   "pct": 18.72,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "FROG"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-25",
+   "exit_date": "2026-11-27",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 56.93,
+   "stop": 53.47,
+   "exit": 63.85,
+   "r": 1.98,
+   "pct": 12.06,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "GCT"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-25",
+   "exit_date": "2026-11-30",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 14.12,
+   "stop": 13.56,
+   "exit": 15.24,
+   "r": 1.97,
+   "pct": 7.83,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "SWBI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-24",
+   "exit_date": "2026-11-24",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 37.15,
+   "stop": 35.93,
+   "exit": 35.93,
+   "r": -1.03,
+   "pct": -3.38,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "CENTA"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-24",
+   "exit_date": "2026-12-01",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 101.9,
+   "stop": 93.38,
+   "exit": 118.94,
+   "r": 1.99,
+   "pct": 16.62,
+   "days": 4,
+   "reason": "יעד 2R",
+   "ticker": "XMTR"
+  },
+  {
+   "r_gross": -0.32,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-12-10",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 344.99,
+   "stop": 334.03,
+   "exit": 341.43,
+   "r": -0.36,
+   "pct": -1.13,
+   "days": 13,
+   "reason": "מתחת SMA50",
+   "ticker": "AAPL"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-12-01",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 111.66,
+   "stop": 106.95,
+   "exit": 121.08,
+   "r": 1.98,
+   "pct": 8.34,
+   "days": 6,
+   "reason": "יעד 2R",
+   "ticker": "AGYS"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-12-03",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 62.74,
+   "stop": 59.87,
+   "exit": 68.48,
+   "r": 1.98,
+   "pct": 9.05,
+   "days": 8,
+   "reason": "יעד 2R",
+   "ticker": "BTSG"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-24",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 30.25,
+   "stop": 29.14,
+   "exit": 32.47,
+   "r": 1.97,
+   "pct": 7.24,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "CHYM"
+  },
+  {
+   "r_gross": -0.51,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-24",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 115.55,
+   "stop": 111.41,
+   "exit": 113.44,
+   "r": -0.54,
+   "pct": -1.92,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "EBAY"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-20",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 6.24,
+   "stop": 5.81,
+   "exit": 5.81,
+   "r": -1.01,
+   "pct": -6.99,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "FNKO"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-25",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 41.31,
+   "stop": 39.1,
+   "exit": 45.73,
+   "r": 1.98,
+   "pct": 10.6,
+   "days": 3,
+   "reason": "יעד 2R",
+   "ticker": "INTA"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-30",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 24.88,
+   "stop": 23.51,
+   "exit": 27.62,
+   "r": 1.98,
+   "pct": 10.91,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "MGNI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 118.22,
+   "stop": 113.77,
+   "exit": 113.77,
+   "r": -1.03,
+   "pct": -3.86,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "MGRC"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-23",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 18.47,
+   "stop": 17.56,
+   "exit": 20.29,
+   "r": 1.98,
+   "pct": 9.75,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "PTRN"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-11-30",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 14.6,
+   "stop": 13.66,
+   "exit": 16.48,
+   "r": 1.98,
+   "pct": 12.78,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "TBCH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-20",
+   "exit_date": "2026-12-03",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 13.57,
+   "stop": 13.12,
+   "exit": 13.12,
+   "r": -1.03,
+   "pct": -3.42,
+   "days": 8,
+   "reason": "סטופ",
+   "ticker": "VLY"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-24",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 4.3,
+   "stop": 4.09,
+   "exit": 4.09,
+   "r": -1.02,
+   "pct": -4.98,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "ACB"
+  },
+  {
+   "r_gross": -0.83,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 33.17,
+   "stop": 32.04,
+   "exit": 32.23,
+   "r": -0.86,
+   "pct": -2.93,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "ALRS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 62.92,
+   "stop": 60.92,
+   "exit": 60.92,
+   "r": -1.03,
+   "pct": -3.28,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "CATY"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-25",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 29.27,
+   "stop": 27.32,
+   "exit": 33.17,
+   "r": 1.98,
+   "pct": 13.22,
+   "days": 4,
+   "reason": "יעד 2R",
+   "ticker": "CNXC"
+  },
+  {
+   "r_gross": -0.38,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 148.97,
+   "stop": 138.71,
+   "exit": 145.02,
+   "r": -0.4,
+   "pct": -2.75,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "DUOL"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-04",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 20.82,
+   "stop": 19.77,
+   "exit": 22.92,
+   "r": 1.98,
+   "pct": 9.99,
+   "days": 10,
+   "reason": "יעד 2R",
+   "ticker": "FA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 2214.46,
+   "stop": 2141.87,
+   "exit": 2141.87,
+   "r": -1.03,
+   "pct": -3.38,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "FCNCA"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-02",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 233.94,
+   "stop": 225.59,
+   "exit": 250.64,
+   "r": 1.97,
+   "pct": 7.04,
+   "days": 8,
+   "reason": "יעד 2R",
+   "ticker": "JAZZ"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-04",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 103.5,
+   "stop": 99.84,
+   "exit": 110.82,
+   "r": 1.97,
+   "pct": 6.97,
+   "days": 10,
+   "reason": "יעד 2R",
+   "ticker": "KMB"
+  },
+  {
+   "r_gross": 2.8,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-23",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 119.09,
+   "stop": 112.33,
+   "exit": 138.0,
+   "r": 2.78,
+   "pct": 15.78,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "KYMR"
+  },
+  {
+   "r_gross": 0.09,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-11",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 153.04,
+   "stop": 148.19,
+   "exit": 153.47,
+   "r": 0.06,
+   "pct": 0.18,
+   "days": 15,
+   "reason": "מתחת SMA50",
+   "ticker": "LAMR"
+  },
+  {
+   "r_gross": -1.46,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-03",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 60.31,
+   "stop": 58.36,
+   "exit": 57.47,
+   "r": -1.49,
+   "pct": -4.81,
+   "days": 9,
+   "reason": "סטופ",
+   "ticker": "LKFN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-01",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 48.82,
+   "stop": 47.28,
+   "exit": 47.28,
+   "r": -1.03,
+   "pct": -3.25,
+   "days": 7,
+   "reason": "סטופ",
+   "ticker": "OZK"
+  },
+  {
+   "r_gross": -1.68,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 56.53,
+   "stop": 54.64,
+   "exit": 53.36,
+   "r": -1.71,
+   "pct": -5.71,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "PYPL"
+  },
+  {
+   "r_gross": 0.03,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-07",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 55.61,
+   "stop": 53.72,
+   "exit": 55.67,
+   "r": 0.0,
+   "pct": 0.01,
+   "days": 11,
+   "reason": "מתחת SMA50",
+   "ticker": "RCBC"
+  },
+  {
+   "r_gross": -0.1,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-01",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 56.78,
+   "stop": 54.39,
+   "exit": 56.54,
+   "r": -0.12,
+   "pct": -0.52,
+   "days": 7,
+   "reason": "מתחת SMA50",
+   "ticker": "RUSHB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 9.34,
+   "stop": 8.38,
+   "exit": 8.38,
+   "r": -1.01,
+   "pct": -10.38,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "SENS"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-12-07",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 36.58,
+   "stop": 35.24,
+   "exit": 39.26,
+   "r": 1.97,
+   "pct": 7.23,
+   "days": 11,
+   "reason": "יעד 2R",
+   "ticker": "TTEK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-19",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 286.23,
+   "stop": 273.24,
+   "exit": 273.24,
+   "r": -1.02,
+   "pct": -4.64,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "TXN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 53.49,
+   "stop": 51.7,
+   "exit": 51.7,
+   "r": -1.03,
+   "pct": -3.45,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ACIW"
+  },
+  {
+   "r_gross": -0.4,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-12-01",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 120.55,
+   "stop": 116.3,
+   "exit": 118.84,
+   "r": -0.43,
+   "pct": -1.52,
+   "days": 8,
+   "reason": "מתחת SMA50",
+   "ticker": "ADUS"
+  },
+  {
+   "r_gross": 0.18,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-12-03",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 102.38,
+   "stop": 98.72,
+   "exit": 103.05,
+   "r": 0.15,
+   "pct": 0.55,
+   "days": 10,
+   "reason": "מתחת SMA50",
+   "ticker": "CFFI"
+  },
+  {
+   "r_gross": -0.84,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 20.17,
+   "stop": 19.54,
+   "exit": 19.64,
+   "r": -0.87,
+   "pct": -2.73,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "HBNC"
+  },
+  {
+   "r_gross": -0.85,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 97.82,
+   "stop": 94.19,
+   "exit": 94.75,
+   "r": -0.87,
+   "pct": -3.24,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "HQY"
+  },
+  {
+   "r_gross": 0.06,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-19",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 62.7,
+   "stop": 59.7,
+   "exit": 62.88,
+   "r": 0.04,
+   "pct": 0.18,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "MEOH"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-30",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 202.54,
+   "stop": 181.79,
+   "exit": 244.04,
+   "r": 1.99,
+   "pct": 20.39,
+   "days": 7,
+   "reason": "יעד 2R",
+   "ticker": "MRNA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-19",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 84.86,
+   "stop": 80.66,
+   "exit": 80.66,
+   "r": -1.02,
+   "pct": -5.05,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "SWKS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-18",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 46.27,
+   "stop": 44.72,
+   "exit": 44.72,
+   "r": -1.03,
+   "pct": -3.45,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "TRMK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 216.37,
+   "stop": 206.44,
+   "exit": 206.44,
+   "r": -1.02,
+   "pct": -4.69,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "APPF"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-24",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 935.67,
+   "stop": 912.55,
+   "exit": 981.92,
+   "r": 1.96,
+   "pct": 4.84,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "ARGX"
+  },
+  {
+   "r_gross": -0.11,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 74.89,
+   "stop": 72.0,
+   "exit": 74.56,
+   "r": -0.14,
+   "pct": -0.54,
+   "days": 3,
+   "reason": "מתחת SMA50",
+   "ticker": "DOCU"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-12-04",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 129.46,
+   "stop": 124.54,
+   "exit": 139.3,
+   "r": 1.97,
+   "pct": 7.5,
+   "days": 12,
+   "reason": "יעד 2R",
+   "ticker": "DORM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-19",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 22.06,
+   "stop": 21.36,
+   "exit": 21.36,
+   "r": -1.03,
+   "pct": -3.27,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "EBC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-12-15",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 102.73,
+   "stop": 97.01,
+   "exit": 97.01,
+   "r": -1.02,
+   "pct": -5.67,
+   "days": 19,
+   "reason": "סטופ",
+   "ticker": "ECPG"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-25",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 42.0,
+   "stop": 39.11,
+   "exit": 47.78,
+   "r": 1.99,
+   "pct": 13.66,
+   "days": 6,
+   "reason": "יעד 2R",
+   "ticker": "EWTX"
+  },
+  {
+   "r_gross": -1.02,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-12-03",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 73.03,
+   "stop": 70.64,
+   "exit": 70.6,
+   "r": -1.05,
+   "pct": -3.43,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "FBIZ"
+  },
+  {
+   "r_gross": -1.03,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 32.66,
+   "stop": 30.83,
+   "exit": 30.77,
+   "r": -1.05,
+   "pct": -5.89,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "LIND"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 17.72,
+   "stop": 17.12,
+   "exit": 17.12,
+   "r": -1.03,
+   "pct": -3.49,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "MQ"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-12-03",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 94.02,
+   "stop": 89.81,
+   "exit": 102.44,
+   "r": 1.98,
+   "pct": 8.86,
+   "days": 11,
+   "reason": "יעד 2R",
+   "ticker": "PLUS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-18",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 42.68,
+   "stop": 41.02,
+   "exit": 41.02,
+   "r": -1.03,
+   "pct": -3.99,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "PRGS"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 13.54,
+   "stop": 12.29,
+   "exit": 16.04,
+   "r": 1.99,
+   "pct": 18.36,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "RPD"
+  },
+  {
+   "r_gross": 0.68,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-18",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 25.76,
+   "stop": 23.64,
+   "exit": 27.2,
+   "r": 0.67,
+   "pct": 5.49,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "SDGR"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-12-02",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 17.19,
+   "stop": 16.36,
+   "exit": 18.85,
+   "r": 1.98,
+   "pct": 9.56,
+   "days": 10,
+   "reason": "יעד 2R",
+   "ticker": "SONO"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-19",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 92.97,
+   "stop": 87.82,
+   "exit": 103.27,
+   "r": 1.98,
+   "pct": 10.98,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "SYRE"
+  },
+  {
+   "r_gross": -0.64,
+   "entry_date": "2026-11-17",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 105.59,
+   "stop": 102.23,
+   "exit": 103.43,
+   "r": -0.67,
+   "pct": -2.14,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "TROW"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 84.58,
+   "stop": 81.54,
+   "exit": 81.54,
+   "r": -1.03,
+   "pct": -3.69,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "GM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 12.28,
+   "stop": 11.79,
+   "exit": 11.79,
+   "r": -1.03,
+   "pct": -4.09,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "GO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 27.8,
+   "stop": 25.94,
+   "exit": 25.94,
+   "r": -1.01,
+   "pct": -6.79,
+   "days": 4,
+   "reason": "סטופ",
+   "ticker": "KMTS"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-11-30",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 146.48,
+   "stop": 136.89,
+   "exit": 165.66,
+   "r": 1.98,
+   "pct": 12.99,
+   "days": 9,
+   "reason": "יעד 2R",
+   "ticker": "PVLA"
+  },
+  {
+   "r_gross": -0.49,
+   "entry_date": "2026-11-16",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 298.43,
+   "stop": 283.04,
+   "exit": 290.85,
+   "r": -0.51,
+   "pct": -2.64,
+   "days": 4,
+   "reason": "מתחת SMA50",
+   "ticker": "UFPT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-16",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 399.5,
+   "stop": 380.62,
+   "exit": 380.62,
+   "r": -1.02,
+   "pct": -4.83,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ADI"
+  },
+  {
+   "r_gross": -0.24,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 203.28,
+   "stop": 194.86,
+   "exit": 201.28,
+   "r": -0.26,
+   "pct": -1.08,
+   "days": 5,
+   "reason": "מתחת SMA50",
+   "ticker": "COKE"
+  },
+  {
+   "r_gross": 0.63,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-12-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 34.5,
+   "stop": 31.74,
+   "exit": 36.25,
+   "r": 0.62,
+   "pct": 4.97,
+   "days": 24,
+   "reason": "פתוחה",
+   "ticker": "CSTL"
+  },
+  {
+   "r_gross": -0.45,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-16",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 151.04,
+   "stop": 143.06,
+   "exit": 147.48,
+   "r": -0.47,
+   "pct": -2.46,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "CVLT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 114.23,
+   "stop": 103.6,
+   "exit": 103.6,
+   "r": -1.01,
+   "pct": -9.41,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "GRAL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-13",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 52.77,
+   "stop": 49.44,
+   "exit": 49.44,
+   "r": -1.02,
+   "pct": -6.41,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "HTFL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 41.23,
+   "stop": 38.7,
+   "exit": 38.7,
+   "r": -1.02,
+   "pct": -6.24,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "LBRX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 18.01,
+   "stop": 17.04,
+   "exit": 17.04,
+   "r": -1.02,
+   "pct": -5.49,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "MITK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 7.53,
+   "stop": 6.98,
+   "exit": 6.98,
+   "r": -1.01,
+   "pct": -7.4,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "MRVI"
+  },
+  {
+   "r_gross": -1.41,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "NOW",
+   "entry": 120.79,
+   "stop": 114.04,
+   "exit": 111.25,
+   "r": -1.43,
+   "pct": -8.0,
+   "days": 4,
+   "reason": "סטופ",
+   "ticker": "NTES"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 86.9,
+   "stop": 82.36,
+   "exit": 82.36,
+   "r": -1.02,
+   "pct": -5.32,
+   "days": 4,
+   "reason": "סטופ",
+   "ticker": "PBAM"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-19",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 31.08,
+   "stop": 29.24,
+   "exit": 34.76,
+   "r": 1.98,
+   "pct": 11.74,
+   "days": 4,
+   "reason": "יעד 2R",
+   "ticker": "RDWR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-16",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 235.59,
+   "stop": 227.59,
+   "exit": 227.59,
+   "r": -1.03,
+   "pct": -3.5,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ROST"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-12-01",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 41.07,
+   "stop": 37.85,
+   "exit": 47.51,
+   "r": 1.99,
+   "pct": 15.58,
+   "days": 11,
+   "reason": "יעד 2R",
+   "ticker": "SEPN"
+  },
+  {
+   "r_gross": -0.69,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 10.09,
+   "stop": 9.41,
+   "exit": 9.62,
+   "r": -0.71,
+   "pct": -4.76,
+   "days": 4,
+   "reason": "מתחת SMA50",
+   "ticker": "SGMT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 452.32,
+   "stop": 434.0,
+   "exit": 434.0,
+   "r": -1.02,
+   "pct": -4.15,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "SNPS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 7.87,
+   "stop": 7.23,
+   "exit": 7.23,
+   "r": -1.01,
+   "pct": -8.23,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "SOPH"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-18",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 39.05,
+   "stop": 36.19,
+   "exit": 44.77,
+   "r": 1.99,
+   "pct": 14.55,
+   "days": 3,
+   "reason": "יעד 2R",
+   "ticker": "TENB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-13",
+   "exit_date": "2026-11-13",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 25.17,
+   "stop": 23.68,
+   "exit": 23.68,
+   "r": -1.02,
+   "pct": -6.02,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "ZLAB"
+  },
+  {
+   "r_gross": -1.09,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 95,
+   "type": "NOW",
+   "entry": 569.28,
+   "stop": 508.67,
+   "exit": 503.45,
+   "r": -1.1,
+   "pct": -11.66,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "AMD"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 30.41,
+   "stop": 28.81,
+   "exit": 28.81,
+   "r": -1.02,
+   "pct": -5.36,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "AMLX"
+  },
+  {
+   "r_gross": -1.48,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-11",
+   "score": 85,
+   "type": "NOW",
+   "entry": 47.18,
+   "stop": 43.0,
+   "exit": 40.99,
+   "r": -1.49,
+   "pct": -13.22,
+   "days": 20,
+   "reason": "סטופ",
+   "ticker": "APA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 25.17,
+   "stop": 23.91,
+   "exit": 23.91,
+   "r": -1.02,
+   "pct": -5.11,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "ARLP"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-14",
+   "score": 85,
+   "type": "NOW",
+   "entry": 28.24,
+   "stop": 26.11,
+   "exit": 32.5,
+   "r": 1.99,
+   "pct": 14.98,
+   "days": 21,
+   "reason": "יעד 2R",
+   "ticker": "ARQT"
+  },
+  {
+   "r_gross": -1.25,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-03",
+   "score": 90,
+   "type": "NOW",
+   "entry": 32.48,
+   "stop": 30.49,
+   "exit": 29.99,
+   "r": -1.27,
+   "pct": -7.76,
+   "days": 14,
+   "reason": "סטופ",
+   "ticker": "BFST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 90,
+   "type": "NOW",
+   "entry": 107.25,
+   "stop": 101.41,
+   "exit": 101.41,
+   "r": -1.02,
+   "pct": -5.55,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "BLLN"
+  },
+  {
+   "r_gross": -0.4,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "NOW",
+   "entry": 110.78,
+   "stop": 103.74,
+   "exit": 107.95,
+   "r": -0.42,
+   "pct": -2.65,
+   "days": 6,
+   "reason": "מתחת SMA50",
+   "ticker": "CAKE"
+  },
+  {
+   "r_gross": 5.64,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 69.49,
+   "stop": 65.5,
+   "exit": 92.0,
+   "r": 5.62,
+   "pct": 32.29,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "CGON"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-14",
+   "score": 85,
+   "type": "NOW",
+   "entry": 11.07,
+   "stop": 9.73,
+   "exit": 13.75,
+   "r": 1.99,
+   "pct": 24.1,
+   "days": 21,
+   "reason": "יעד 2R",
+   "ticker": "CHA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "NOW",
+   "entry": 142.98,
+   "stop": 139.43,
+   "exit": 139.43,
+   "r": -1.04,
+   "pct": -2.58,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "CHCO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 11.34,
+   "stop": 10.68,
+   "exit": 10.68,
+   "r": -1.02,
+   "pct": -5.92,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "CLBK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 90,
+   "type": "NOW",
+   "entry": 30.38,
+   "stop": 28.98,
+   "exit": 28.98,
+   "r": -1.02,
+   "pct": -4.72,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "COLB"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 5.57,
+   "stop": 5.25,
+   "exit": 6.21,
+   "r": 1.98,
+   "pct": 11.39,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "CTKB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 64.7,
+   "stop": 59.94,
+   "exit": 59.94,
+   "r": -1.01,
+   "pct": -7.46,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "CTSH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "NOW",
+   "entry": 22.67,
+   "stop": 22.04,
+   "exit": 22.04,
+   "r": -1.04,
+   "pct": -2.88,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "CVBF"
+  },
+  {
+   "r_gross": 0.1,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-13",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 146.62,
+   "stop": 138.45,
+   "exit": 147.41,
+   "r": 0.08,
+   "pct": 0.44,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "ENTG"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 7.77,
+   "stop": 7.24,
+   "exit": 7.24,
+   "r": -1.01,
+   "pct": -6.92,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "EPRX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 39.7,
+   "stop": 38.17,
+   "exit": 38.17,
+   "r": -1.03,
+   "pct": -3.95,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "FSUN"
+  },
+  {
+   "r_gross": -1.03,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 12.37,
+   "stop": 11.99,
+   "exit": 11.98,
+   "r": -1.06,
+   "pct": -3.24,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "GBDC"
+  },
+  {
+   "r_gross": 0.67,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-18",
+   "score": 95,
+   "type": "NOW",
+   "entry": 85.83,
+   "stop": 83.03,
+   "exit": 87.7,
+   "r": 0.64,
+   "pct": 2.08,
+   "days": 25,
+   "reason": "פתוחה",
+   "ticker": "GSAT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 80,
+   "type": "NOW",
+   "entry": 5.04,
+   "stop": 4.69,
+   "exit": 4.69,
+   "r": -1.01,
+   "pct": -7.04,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "HNST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 17.2,
+   "stop": 16.44,
+   "exit": 16.44,
+   "r": -1.02,
+   "pct": -4.52,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "KRNT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "NOW",
+   "entry": 624.87,
+   "stop": 578.03,
+   "exit": 578.03,
+   "r": -1.01,
+   "pct": -7.6,
+   "days": 6,
+   "reason": "סטופ",
+   "ticker": "META"
+  },
+  {
+   "r_gross": -0.57,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-20",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 131.15,
+   "stop": 125.23,
+   "exit": 127.78,
+   "r": -0.59,
+   "pct": -2.67,
+   "days": 6,
+   "reason": "מתחת SMA50",
+   "ticker": "MLAB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 80,
+   "type": "NOW",
+   "entry": 72.49,
+   "stop": 67.86,
+   "exit": 67.86,
+   "r": -1.02,
+   "pct": -6.48,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "MRX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "NOW",
+   "entry": 520.1,
+   "stop": 496.07,
+   "exit": 496.07,
+   "r": -1.02,
+   "pct": -4.72,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "MSFT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-13",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 5.85,
+   "stop": 5.35,
+   "exit": 5.35,
+   "r": -1.01,
+   "pct": -8.65,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "NLST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 85,
+   "type": "NOW",
+   "entry": 167.74,
+   "stop": 155.88,
+   "exit": 155.88,
+   "r": -1.01,
+   "pct": -7.17,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "NSIT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 5.68,
+   "stop": 5.35,
+   "exit": 5.35,
+   "r": -1.02,
+   "pct": -5.91,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "NWL"
+  },
+  {
+   "r_gross": -0.28,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 4.76,
+   "stop": 4.4,
+   "exit": 4.66,
+   "r": -0.29,
+   "pct": -2.2,
+   "days": 6,
+   "reason": "מתחת SMA50",
+   "ticker": "OABI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-12",
+   "score": 75,
+   "type": "NOW",
+   "entry": 19.2,
+   "stop": 18.29,
+   "exit": 18.29,
+   "r": -1.02,
+   "pct": -4.84,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "ODD"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-12-02",
+   "score": 90,
+   "type": "NOW",
+   "entry": 7.15,
+   "stop": 7.1,
+   "exit": 7.25,
+   "r": 1.86,
+   "pct": 1.3,
+   "days": 13,
+   "reason": "יעד 2R",
+   "ticker": "PAYO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 90,
+   "type": "NOW",
+   "entry": 114.56,
+   "stop": 108.24,
+   "exit": 108.24,
+   "r": -1.02,
+   "pct": -5.61,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "PFG"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-13",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 17.83,
+   "stop": 16.73,
+   "exit": 20.03,
+   "r": 1.98,
+   "pct": 12.24,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "PUBM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 174.14,
+   "stop": 161.55,
+   "exit": 161.55,
+   "r": -1.01,
+   "pct": -7.33,
+   "days": 4,
+   "reason": "סטופ",
+   "ticker": "QCOM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-13",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 18.77,
+   "stop": 17.62,
+   "exit": 17.62,
+   "r": -1.02,
+   "pct": -6.23,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "RLAY"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 20.37,
+   "stop": 19.13,
+   "exit": 22.85,
+   "r": 1.98,
+   "pct": 12.07,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "SAIL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 61.03,
+   "stop": 57.99,
+   "exit": 57.99,
+   "r": -1.02,
+   "pct": -5.08,
+   "days": 5,
+   "reason": "סטופ",
+   "ticker": "SFST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-12",
+   "score": 80,
+   "type": "NOW",
+   "entry": 16.38,
+   "stop": 15.31,
+   "exit": 15.31,
+   "r": -1.02,
+   "pct": -6.62,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "SMMT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 85,
+   "type": "NOW",
+   "entry": 11.37,
+   "stop": 10.5,
+   "exit": 10.5,
+   "r": -1.01,
+   "pct": -7.75,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "SPT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 73.87,
+   "stop": 67.16,
+   "exit": 67.16,
+   "r": -1.01,
+   "pct": -9.18,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "TEM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-12",
+   "score": 80,
+   "type": "NOW",
+   "entry": 84.85,
+   "stop": 82.28,
+   "exit": 82.28,
+   "r": -1.03,
+   "pct": -3.13,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "TIGO"
+  },
+  {
+   "r_gross": -1.06,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 90,
+   "type": "NOW",
+   "entry": 24.25,
+   "stop": 22.32,
+   "exit": 22.2,
+   "r": -1.07,
+   "pct": -8.55,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "TITN"
+  },
+  {
+   "r_gross": -0.91,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 23.89,
+   "stop": 21.93,
+   "exit": 22.11,
+   "r": -0.92,
+   "pct": -7.55,
+   "days": 3,
+   "reason": "מתחת SMA50",
+   "ticker": "TNGX"
+  },
+  {
+   "r_gross": -1.08,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-16",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 71.64,
+   "stop": 65.6,
+   "exit": 65.14,
+   "r": -1.09,
+   "pct": -9.17,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "VSAT"
+  },
+  {
+   "r_gross": -1.2,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-13",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 11.3,
+   "stop": 10.75,
+   "exit": 10.64,
+   "r": -1.22,
+   "pct": -5.94,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ZVRA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-12",
+   "exit_date": "2026-11-12",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 27.95,
+   "stop": 26.81,
+   "exit": 26.81,
+   "r": -1.02,
+   "pct": -4.18,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "ZYME"
+  },
+  {
+   "r_gross": 0.6,
+   "entry_date": "2026-11-11",
+   "exit_date": "2026-11-12",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 73.24,
+   "stop": 70.04,
+   "exit": 75.15,
+   "r": 0.57,
+   "pct": 2.51,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "VEON"
+  },
+  {
+   "r_gross": 0.09,
+   "entry_date": "2026-11-10",
+   "exit_date": "2026-11-12",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 55.79,
+   "stop": 53.63,
+   "exit": 55.98,
+   "r": 0.06,
+   "pct": 0.24,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "ATRC"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-09",
+   "exit_date": "2026-11-10",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 198.99,
+   "stop": 191.5,
+   "exit": 213.97,
+   "r": 1.97,
+   "pct": 7.43,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "COKE"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-09",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 24.33,
+   "stop": 23.47,
+   "exit": 23.47,
+   "r": -1.03,
+   "pct": -3.63,
+   "days": 6,
+   "reason": "סטופ",
+   "ticker": "OTEX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-09",
+   "exit_date": "2026-11-09",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 14.1,
+   "stop": 13.25,
+   "exit": 13.25,
+   "r": -1.02,
+   "pct": -6.13,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "PAYS"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-09",
+   "exit_date": "2026-11-09",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 56.65,
+   "stop": 54.21,
+   "exit": 61.53,
+   "r": 1.98,
+   "pct": 8.51,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "TGTX"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-11",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 338.47,
+   "stop": 330.33,
+   "exit": 354.76,
+   "r": 1.96,
+   "pct": 4.71,
+   "days": 3,
+   "reason": "יעד 2R",
+   "ticker": "AAPL"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-16",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 9.45,
+   "stop": 8.85,
+   "exit": 10.65,
+   "r": 1.98,
+   "pct": 12.6,
+   "days": 6,
+   "reason": "יעד 2R",
+   "ticker": "BLMN"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-23",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 25.64,
+   "stop": 23.96,
+   "exit": 29.0,
+   "r": 1.98,
+   "pct": 13.0,
+   "days": 11,
+   "reason": "יעד 2R",
+   "ticker": "CBLL"
+  },
+  {
+   "r_gross": -0.48,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-20",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 49.68,
+   "stop": 48.18,
+   "exit": 48.97,
+   "r": -0.51,
+   "pct": -1.54,
+   "days": 10,
+   "reason": "מתחת SMA50",
+   "ticker": "CSX"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 5.32,
+   "stop": 5.04,
+   "exit": 5.88,
+   "r": 1.98,
+   "pct": 10.43,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "CTKB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 113.36,
+   "stop": 109.48,
+   "exit": 109.48,
+   "r": -1.03,
+   "pct": -3.52,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "HALO"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-10",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 51.28,
+   "stop": 48.38,
+   "exit": 57.08,
+   "r": 1.98,
+   "pct": 11.21,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "HTFL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-09",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 168.03,
+   "stop": 161.45,
+   "exit": 161.45,
+   "r": -1.03,
+   "pct": -4.02,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "HURN"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-09",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 151.48,
+   "stop": 147.07,
+   "exit": 160.3,
+   "r": 1.97,
+   "pct": 5.72,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "LAMR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-10",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 188.8,
+   "stop": 178.42,
+   "exit": 178.42,
+   "r": -1.02,
+   "pct": -5.6,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "QLYS"
+  },
+  {
+   "r_gross": 2.68,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-11",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 29.67,
+   "stop": 28.28,
+   "exit": 33.4,
+   "r": 2.66,
+   "pct": 12.47,
+   "days": 3,
+   "reason": "יעד 2R",
+   "ticker": "RDWR"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 23.42,
+   "stop": 22.57,
+   "exit": 25.12,
+   "r": 1.97,
+   "pct": 7.16,
+   "days": 7,
+   "reason": "יעד 2R",
+   "ticker": "SLDE"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 14.13,
+   "stop": 13.36,
+   "exit": 15.67,
+   "r": 1.98,
+   "pct": 10.8,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "TBCH"
+  },
+  {
+   "r_gross": 0.55,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-12",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 8.03,
+   "stop": 7.29,
+   "exit": 8.44,
+   "r": 0.54,
+   "pct": 5.01,
+   "days": 4,
+   "reason": "מתחת SMA50",
+   "ticker": "VSTM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-06",
+   "exit_date": "2026-11-10",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 201.16,
+   "stop": 189.43,
+   "exit": 189.43,
+   "r": -1.02,
+   "pct": -5.93,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "ZS"
+  },
+  {
+   "r_gross": -0.58,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-12",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 9.66,
+   "stop": 8.76,
+   "exit": 9.14,
+   "r": -0.59,
+   "pct": -5.53,
+   "days": 5,
+   "reason": "מתחת SMA50",
+   "ticker": "ABSI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 386.03,
+   "stop": 378.24,
+   "exit": 378.24,
+   "r": -1.05,
+   "pct": -2.12,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "ADI"
+  },
+  {
+   "r_gross": 1.23,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-18",
+   "score": 90,
+   "type": "NOW",
+   "entry": 28.11,
+   "stop": 24.57,
+   "exit": 32.48,
+   "r": 1.23,
+   "pct": 15.45,
+   "days": 30,
+   "reason": "פתוחה",
+   "ticker": "ADPT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 258.97,
+   "stop": 249.6,
+   "exit": 249.6,
+   "r": -1.03,
+   "pct": -3.72,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "AMZN"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 134.03,
+   "stop": 128.82,
+   "exit": 144.45,
+   "r": 1.97,
+   "pct": 7.67,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "ARCB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 27.19,
+   "stop": 25.88,
+   "exit": 25.88,
+   "r": -1.02,
+   "pct": -4.92,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "ARQT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 101.4,
+   "stop": 101.04,
+   "exit": 101.04,
+   "r": -1.28,
+   "pct": -0.46,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "BLLN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-20",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 60.11,
+   "stop": 56.4,
+   "exit": 56.4,
+   "r": -1.02,
+   "pct": -6.27,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "BRKR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 27.18,
+   "stop": 26.41,
+   "exit": 26.41,
+   "r": -1.04,
+   "pct": -2.93,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "CAI"
+  },
+  {
+   "r_gross": -2.53,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "NOW",
+   "entry": 13.0,
+   "stop": 12.25,
+   "exit": 11.1,
+   "r": -2.55,
+   "pct": -14.72,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "CRSR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 23.51,
+   "stop": 22.28,
+   "exit": 22.28,
+   "r": -1.02,
+   "pct": -5.31,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "CSWC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "NOW",
+   "entry": 27.2,
+   "stop": 24.29,
+   "exit": 24.29,
+   "r": -1.01,
+   "pct": -10.8,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "CYPH"
+  },
+  {
+   "r_gross": -1.15,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-09",
+   "score": 85,
+   "type": "NOW",
+   "entry": 36.55,
+   "stop": 34.17,
+   "exit": 33.81,
+   "r": -1.17,
+   "pct": -7.6,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "DBX"
+  },
+  {
+   "r_gross": -0.42,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-16",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 647.74,
+   "stop": 623.49,
+   "exit": 637.65,
+   "r": -0.44,
+   "pct": -1.66,
+   "days": 7,
+   "reason": "מתחת SMA50",
+   "ticker": "DJCO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "NOW",
+   "entry": 89.58,
+   "stop": 81.4,
+   "exit": 81.4,
+   "r": -1.01,
+   "pct": -9.23,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "DXCM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "NOW",
+   "entry": 1040.66,
+   "stop": 964.93,
+   "exit": 964.93,
+   "r": -1.01,
+   "pct": -7.38,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "EQIX"
+  },
+  {
+   "r_gross": -1.01,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-03",
+   "score": 75,
+   "type": "NOW",
+   "entry": 40.59,
+   "stop": 37.62,
+   "exit": 37.6,
+   "r": -1.02,
+   "pct": -7.45,
+   "days": 19,
+   "reason": "סטופ",
+   "ticker": "FISI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-09",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 174.68,
+   "stop": 168.1,
+   "exit": 168.1,
+   "r": -1.03,
+   "pct": -3.87,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "FRHC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-01",
+   "score": 75,
+   "type": "NOW",
+   "entry": 51.18,
+   "stop": 47.46,
+   "exit": 47.46,
+   "r": -1.01,
+   "pct": -7.37,
+   "days": 17,
+   "reason": "סטופ",
+   "ticker": "GABC"
+  },
+  {
+   "r_gross": -0.49,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 49.34,
+   "stop": 46.78,
+   "exit": 48.09,
+   "r": -0.51,
+   "pct": -2.63,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "GTLB"
+  },
+  {
+   "r_gross": -0.59,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-18",
+   "score": 80,
+   "type": "NOW",
+   "entry": 89.68,
+   "stop": 82.07,
+   "exit": 85.19,
+   "r": -0.6,
+   "pct": -5.11,
+   "days": 30,
+   "reason": "פתוחה",
+   "ticker": "HSIC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 30.83,
+   "stop": 29.81,
+   "exit": 29.81,
+   "r": -1.03,
+   "pct": -3.41,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "HSTM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "NOW",
+   "entry": 8.78,
+   "stop": 8.22,
+   "exit": 8.22,
+   "r": -1.02,
+   "pct": -6.48,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "IBRX"
+  },
+  {
+   "r_gross": -0.61,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-18",
+   "score": 80,
+   "type": "NOW",
+   "entry": 123.96,
+   "stop": 113.07,
+   "exit": 117.35,
+   "r": -0.62,
+   "pct": -5.43,
+   "days": 30,
+   "reason": "פתוחה",
+   "ticker": "INCY"
+  },
+  {
+   "r_gross": -5.44,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 51.03,
+   "stop": 49.26,
+   "exit": 41.41,
+   "r": -5.46,
+   "pct": -18.95,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "KRT"
+  },
+  {
+   "r_gross": -0.53,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 272.77,
+   "stop": 263.19,
+   "exit": 267.69,
+   "r": -0.56,
+   "pct": -1.96,
+   "days": 9,
+   "reason": "מתחת SMA50",
+   "ticker": "LECO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-16",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 21.45,
+   "stop": 20.53,
+   "exit": 20.53,
+   "r": -1.02,
+   "pct": -4.39,
+   "days": 7,
+   "reason": "סטופ",
+   "ticker": "MLKN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-12-02",
+   "score": 85,
+   "type": "NOW",
+   "entry": 91.18,
+   "stop": 83.38,
+   "exit": 83.38,
+   "r": -1.01,
+   "pct": -8.65,
+   "days": 18,
+   "reason": "סטופ",
+   "ticker": "MMSI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 5.8,
+   "stop": 5.34,
+   "exit": 5.34,
+   "r": -1.01,
+   "pct": -8.03,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "NLST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 179.08,
+   "stop": 167.16,
+   "exit": 167.16,
+   "r": -1.02,
+   "pct": -6.76,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "NTRS"
+  },
+  {
+   "r_gross": -1.82,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "NOW",
+   "entry": 202.58,
+   "stop": 186.58,
+   "exit": 173.43,
+   "r": -1.83,
+   "pct": -14.49,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "NUTX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "NOW",
+   "entry": 87.43,
+   "stop": 84.01,
+   "exit": 84.01,
+   "r": -1.03,
+   "pct": -4.01,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "PBAM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "NOW",
+   "entry": 209.05,
+   "stop": 183.72,
+   "exit": 183.72,
+   "r": -1.01,
+   "pct": -12.22,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "RVMD"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-16",
+   "score": 85,
+   "type": "NOW",
+   "entry": 96.28,
+   "stop": 93.18,
+   "exit": 93.18,
+   "r": -1.03,
+   "pct": -3.32,
+   "days": 7,
+   "reason": "סטופ",
+   "ticker": "SATA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "NOW",
+   "entry": 151.85,
+   "stop": 140.79,
+   "exit": 140.79,
+   "r": -1.01,
+   "pct": -7.38,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "SHOP"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "NOW",
+   "entry": 17.1,
+   "stop": 15.43,
+   "exit": 15.43,
+   "r": -1.01,
+   "pct": -9.87,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "SONO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "NOW",
+   "entry": 25.51,
+   "stop": 23.29,
+   "exit": 23.29,
+   "r": -1.01,
+   "pct": -8.8,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "STRZ"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 72.35,
+   "stop": 66.31,
+   "exit": 66.31,
+   "r": -1.01,
+   "pct": -8.45,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "TEM"
+  },
+  {
+   "r_gross": -0.69,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 34.15,
+   "stop": 32.67,
+   "exit": 33.12,
+   "r": -0.72,
+   "pct": -3.1,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "TRMD"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 278.17,
+   "stop": 268.06,
+   "exit": 298.39,
+   "r": 1.97,
+   "pct": 7.17,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "TXN"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-05",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 297.06,
+   "stop": 284.14,
+   "exit": 322.9,
+   "r": 1.98,
+   "pct": 8.6,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "UFPT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 75,
+   "type": "NOW",
+   "entry": 81.0,
+   "stop": 74.08,
+   "exit": 74.08,
+   "r": -1.01,
+   "pct": -8.64,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "WIX"
+  },
+  {
+   "r_gross": -1.14,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 85,
+   "type": "NOW",
+   "entry": 56.99,
+   "stop": 52.21,
+   "exit": 51.55,
+   "r": -1.15,
+   "pct": -9.65,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ZD"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-05",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 45.36,
+   "stop": 43.6,
+   "exit": 43.6,
+   "r": -1.03,
+   "pct": -3.98,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "BUG"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-20",
+   "score": 90,
+   "type": "NOW",
+   "entry": 51.01,
+   "stop": 46.9,
+   "exit": 46.9,
+   "r": -1.01,
+   "pct": -8.16,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "AMAL"
+  },
+  {
+   "r_gross": -0.85,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 44.87,
+   "stop": 43.24,
+   "exit": 43.48,
+   "r": -0.88,
+   "pct": -3.2,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "APA"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-12-09",
+   "score": 75,
+   "type": "NOW",
+   "entry": 51.7,
+   "stop": 49.07,
+   "exit": 56.96,
+   "r": 1.98,
+   "pct": 10.07,
+   "days": 24,
+   "reason": "יעד 2R",
+   "ticker": "BATRK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 33.09,
+   "stop": 30.34,
+   "exit": 30.34,
+   "r": -1.01,
+   "pct": -8.42,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "CNOB"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 28.51,
+   "stop": 26.64,
+   "exit": 32.25,
+   "r": 1.98,
+   "pct": 13.02,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "CNXC"
+  },
+  {
+   "r_gross": -1.04,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-10",
+   "score": 85,
+   "type": "NOW",
+   "entry": 13.07,
+   "stop": 12.07,
+   "exit": 12.03,
+   "r": -1.05,
+   "pct": -8.06,
+   "days": 4,
+   "reason": "סטופ",
+   "ticker": "DSP"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-04",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 12.86,
+   "stop": 12.77,
+   "exit": 12.77,
+   "r": -1.14,
+   "pct": -0.84,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "FRSH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "NOW",
+   "entry": 24.44,
+   "stop": 22.62,
+   "exit": 22.62,
+   "r": -1.01,
+   "pct": -7.55,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "FULT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "NOW",
+   "entry": 85.91,
+   "stop": 79.62,
+   "exit": 79.62,
+   "r": -1.01,
+   "pct": -7.42,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "INDB"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-13",
+   "score": 75,
+   "type": "NOW",
+   "entry": 13.54,
+   "stop": 12.48,
+   "exit": 12.48,
+   "r": -1.01,
+   "pct": -7.93,
+   "days": 7,
+   "reason": "סטופ",
+   "ticker": "KYIV"
+  },
+  {
+   "r_gross": 2.16,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-09",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 31.51,
+   "stop": 30.05,
+   "exit": 34.67,
+   "r": 2.14,
+   "pct": 9.93,
+   "days": 3,
+   "reason": "יעד 2R",
+   "ticker": "LIND"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-04",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 17.07,
+   "stop": 16.46,
+   "exit": 18.29,
+   "r": 1.97,
+   "pct": 7.05,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "MQ"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-05",
+   "score": 90,
+   "type": "NOW",
+   "entry": 7.73,
+   "stop": 6.85,
+   "exit": 6.85,
+   "r": -1.01,
+   "pct": -11.48,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "MRVI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-05",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 370.66,
+   "stop": 354.27,
+   "exit": 354.27,
+   "r": -1.02,
+   "pct": -4.52,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "NTRA"
+  },
+  {
+   "r_gross": 0.16,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-10",
+   "score": 75,
+   "type": "NOW",
+   "entry": 10.01,
+   "stop": 8.83,
+   "exit": 10.2,
+   "r": 0.15,
+   "pct": 1.8,
+   "days": 4,
+   "reason": "מתחת SMA50",
+   "ticker": "NVAX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 47.46,
+   "stop": 43.79,
+   "exit": 43.79,
+   "r": -1.01,
+   "pct": -7.83,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "PGC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 35.06,
+   "stop": 32.0,
+   "exit": 32.0,
+   "r": -1.01,
+   "pct": -8.83,
+   "days": 9,
+   "reason": "סטופ",
+   "ticker": "PHVS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-12",
+   "score": 90,
+   "type": "NOW",
+   "entry": 183.4,
+   "stop": 164.01,
+   "exit": 164.01,
+   "r": -1.01,
+   "pct": -10.67,
+   "days": 6,
+   "reason": "סטופ",
+   "ticker": "RGEN"
+  },
+  {
+   "r_gross": 1.29,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-12-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 20.21,
+   "stop": 18.91,
+   "exit": 21.89,
+   "r": 1.28,
+   "pct": 8.21,
+   "days": 31,
+   "reason": "פתוחה",
+   "ticker": "SBRA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-19",
+   "score": 90,
+   "type": "NOW",
+   "entry": 23.9,
+   "stop": 21.94,
+   "exit": 21.94,
+   "r": -1.01,
+   "pct": -8.31,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "SFNC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "NOW",
+   "entry": 10.25,
+   "stop": 9.15,
+   "exit": 9.15,
+   "r": -1.01,
+   "pct": -10.83,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "SGMT"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-11-04",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 11.04,
+   "stop": 10.47,
+   "exit": 12.18,
+   "r": 1.98,
+   "pct": 10.23,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "SPT"
+  },
+  {
+   "r_gross": -1.13,
+   "entry_date": "2026-11-04",
+   "exit_date": "2026-12-03",
+   "score": 90,
+   "type": "NOW",
+   "entry": 52.39,
+   "stop": 48.21,
+   "exit": 47.66,
+   "r": -1.14,
+   "pct": -9.12,
+   "days": 20,
+   "reason": "סטופ",
+   "ticker": "STBA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-13",
+   "score": 75,
+   "type": "NOW",
+   "entry": 47.89,
+   "stop": 45.07,
+   "exit": 45.07,
+   "r": -1.02,
+   "pct": -6.0,
+   "days": 8,
+   "reason": "סטופ",
+   "ticker": "ACT"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 32.95,
+   "stop": 31.9,
+   "exit": 35.05,
+   "r": 1.97,
+   "pct": 6.27,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "ALRS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-20",
+   "score": 80,
+   "type": "NOW",
+   "entry": 151.44,
+   "stop": 140.63,
+   "exit": 140.63,
+   "r": -1.01,
+   "pct": -7.24,
+   "days": 13,
+   "reason": "סטופ",
+   "ticker": "BFC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "NOW",
+   "entry": 71.49,
+   "stop": 67.73,
+   "exit": 67.73,
+   "r": -1.02,
+   "pct": -5.36,
+   "days": 13,
+   "reason": "סטופ",
+   "ticker": "BHRB"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 85,
+   "type": "NOW",
+   "entry": 149.4,
+   "stop": 140.53,
+   "exit": 167.14,
+   "r": 1.98,
+   "pct": 11.77,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "CDW"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 8.55,
+   "stop": 8.06,
+   "exit": 8.06,
+   "r": -1.02,
+   "pct": -5.87,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "CFFN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 62.78,
+   "stop": 59.54,
+   "exit": 59.54,
+   "r": -1.02,
+   "pct": -5.27,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "EFSC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 18.88,
+   "stop": 18.05,
+   "exit": 18.05,
+   "r": -1.02,
+   "pct": -4.5,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "FDUS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "NOW",
+   "entry": 32.74,
+   "stop": 31.15,
+   "exit": 31.15,
+   "r": -1.02,
+   "pct": -4.94,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "FFBC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 51.36,
+   "stop": 48.39,
+   "exit": 48.39,
+   "r": -1.02,
+   "pct": -5.88,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "FMBH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 41.01,
+   "stop": 39.08,
+   "exit": 39.08,
+   "r": -1.02,
+   "pct": -4.8,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "FRME"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 45.46,
+   "stop": 42.69,
+   "exit": 42.69,
+   "r": -1.02,
+   "pct": -6.19,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "FSBC"
+  },
+  {
+   "r_gross": -0.34,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-20",
+   "score": 75,
+   "type": "NOW",
+   "entry": 12.8,
+   "stop": 11.91,
+   "exit": 12.5,
+   "r": -0.36,
+   "pct": -2.5,
+   "days": 13,
+   "reason": "מתחת SMA50",
+   "ticker": "GCMG"
+  },
+  {
+   "r_gross": 4.38,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 54.1,
+   "stop": 51.63,
+   "exit": 64.92,
+   "r": 4.36,
+   "pct": 19.9,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "GCT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 28.96,
+   "stop": 27.44,
+   "exit": 27.44,
+   "r": -1.02,
+   "pct": -5.34,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "HFWA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-12-16",
+   "score": 80,
+   "type": "NOW",
+   "entry": 60.45,
+   "stop": 56.31,
+   "exit": 56.31,
+   "r": -1.01,
+   "pct": -6.96,
+   "days": 30,
+   "reason": "סטופ",
+   "ticker": "HTO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "NOW",
+   "entry": 37.03,
+   "stop": 35.12,
+   "exit": 35.12,
+   "r": -1.02,
+   "pct": -5.26,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "IBCP"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 43.18,
+   "stop": 41.7,
+   "exit": 46.14,
+   "r": 1.97,
+   "pct": 6.76,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "IBEX"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 103.39,
+   "stop": 100.08,
+   "exit": 110.01,
+   "r": 1.97,
+   "pct": 6.3,
+   "days": 2,
+   "reason": "יעד 2R",
+   "ticker": "KMB"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-11",
+   "score": 75,
+   "type": "NOW",
+   "entry": 8.67,
+   "stop": 7.89,
+   "exit": 10.23,
+   "r": 1.99,
+   "pct": 17.89,
+   "days": 6,
+   "reason": "יעד 2R",
+   "ticker": "LILAK"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-30",
+   "score": 75,
+   "type": "NOW",
+   "entry": 52.76,
+   "stop": 48.37,
+   "exit": 48.37,
+   "r": -1.01,
+   "pct": -8.42,
+   "days": 18,
+   "reason": "סטופ",
+   "ticker": "MBIN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-06",
+   "score": 90,
+   "type": "NOW",
+   "entry": 33.09,
+   "stop": 31.17,
+   "exit": 31.17,
+   "r": -1.02,
+   "pct": -5.91,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "MSBI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 130.49,
+   "stop": 121.92,
+   "exit": 121.92,
+   "r": -1.02,
+   "pct": -6.67,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "NBN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-16",
+   "score": 75,
+   "type": "NOW",
+   "entry": 16.65,
+   "stop": 15.57,
+   "exit": 15.57,
+   "r": -1.02,
+   "pct": -6.59,
+   "days": 9,
+   "reason": "סטופ",
+   "ticker": "NEO"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-03",
+   "score": 95,
+   "type": "LIMIT",
+   "entry": 107.74,
+   "stop": 106.69,
+   "exit": 106.69,
+   "r": -1.1,
+   "pct": -1.07,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "NICE"
+  },
+  {
+   "r_gross": -1.25,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-06",
+   "score": 75,
+   "type": "NOW",
+   "entry": 43.43,
+   "stop": 40.69,
+   "exit": 40.01,
+   "r": -1.26,
+   "pct": -7.97,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "NMIH"
+  },
+  {
+   "r_gross": -5.28,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 80,
+   "type": "NOW",
+   "entry": 25.72,
+   "stop": 24.1,
+   "exit": 17.16,
+   "r": -5.3,
+   "pct": -33.38,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "NRIX"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 162.8,
+   "stop": 156.52,
+   "exit": 175.36,
+   "r": 1.97,
+   "pct": 7.61,
+   "days": 1,
+   "reason": "יעד 2R",
+   "ticker": "NSIT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 80,
+   "type": "NOW",
+   "entry": 15.44,
+   "stop": 14.71,
+   "exit": 14.71,
+   "r": -1.02,
+   "pct": -4.84,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "NWBI"
+  },
+  {
+   "r_gross": -0.91,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-05",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 5.71,
+   "stop": 5.4,
+   "exit": 5.43,
+   "r": -0.93,
+   "pct": -5.06,
+   "days": 2,
+   "reason": "מתחת SMA50",
+   "ticker": "NWL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 12.02,
+   "stop": 11.47,
+   "exit": 11.47,
+   "r": -1.02,
+   "pct": -4.67,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "OCSL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 25.55,
+   "stop": 24.22,
+   "exit": 24.22,
+   "r": -1.02,
+   "pct": -5.3,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "ONB"
+  },
+  {
+   "r_gross": -1.3,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-12-03",
+   "score": 75,
+   "type": "NOW",
+   "entry": 25.07,
+   "stop": 23.67,
+   "exit": 23.25,
+   "r": -1.32,
+   "pct": -7.36,
+   "days": 21,
+   "reason": "סטופ",
+   "ticker": "OSBC"
+  },
+  {
+   "r_gross": -0.48,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-12-11",
+   "score": 75,
+   "type": "NOW",
+   "entry": 113.44,
+   "stop": 107.57,
+   "exit": 110.62,
+   "r": -0.5,
+   "pct": -2.59,
+   "days": 27,
+   "reason": "מתחת SMA50",
+   "ticker": "PAYX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-17",
+   "score": 75,
+   "type": "NOW",
+   "entry": 39.53,
+   "stop": 37.55,
+   "exit": 37.55,
+   "r": -1.02,
+   "pct": -5.11,
+   "days": 10,
+   "reason": "סטופ",
+   "ticker": "PEBO"
+  },
+  {
+   "r_gross": -0.23,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-06",
+   "score": 80,
+   "type": "NOW",
+   "entry": 111.3,
+   "stop": 105.75,
+   "exit": 110.05,
+   "r": -0.25,
+   "pct": -1.22,
+   "days": 3,
+   "reason": "מתחת SMA50",
+   "ticker": "PFG"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-05",
+   "score": 80,
+   "type": "NOW",
+   "entry": 9.98,
+   "stop": 8.7,
+   "exit": 8.7,
+   "r": -1.01,
+   "pct": -12.93,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "PURR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 103.51,
+   "stop": 97.7,
+   "exit": 97.7,
+   "r": -1.02,
+   "pct": -5.71,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "QCRH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 48.65,
+   "stop": 46.86,
+   "exit": 46.86,
+   "r": -1.03,
+   "pct": -3.78,
+   "days": 2,
+   "reason": "סטופ",
+   "ticker": "RIGL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 80,
+   "type": "NOW",
+   "entry": 33.76,
+   "stop": 31.78,
+   "exit": 31.78,
+   "r": -1.02,
+   "pct": -5.95,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "SBCF"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-03",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 19.5,
+   "stop": 18.75,
+   "exit": 21.0,
+   "r": 1.97,
+   "pct": 7.59,
+   "days": 0,
+   "reason": "יעד 2R",
+   "ticker": "SIBN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 81.26,
+   "stop": 76.4,
+   "exit": 76.4,
+   "r": -1.02,
+   "pct": -6.08,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "SYBT"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-18",
+   "score": 80,
+   "type": "NOW",
+   "entry": 78.48,
+   "stop": 74.27,
+   "exit": 74.27,
+   "r": -1.02,
+   "pct": -5.46,
+   "days": 11,
+   "reason": "סטופ",
+   "ticker": "THFF"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 37.12,
+   "stop": 35.39,
+   "exit": 35.39,
+   "r": -1.02,
+   "pct": -4.76,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "TOWN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-13",
+   "score": 95,
+   "type": "NOW",
+   "entry": 40.13,
+   "stop": 37.1,
+   "exit": 37.1,
+   "r": -1.01,
+   "pct": -7.65,
+   "days": 8,
+   "reason": "סטופ",
+   "ticker": "TRS"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-04",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 43.64,
+   "stop": 42.28,
+   "exit": 42.28,
+   "r": -1.03,
+   "pct": -3.22,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "VNOM"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-03",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 80.28,
+   "stop": 76.46,
+   "exit": 76.46,
+   "r": -1.02,
+   "pct": -4.85,
+   "days": 12,
+   "reason": "סטופ",
+   "ticker": "WSFS"
+  },
+  {
+   "r_gross": -1.31,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 85,
+   "type": "NOW",
+   "entry": 342.41,
+   "stop": 329.35,
+   "exit": 325.33,
+   "r": -1.33,
+   "pct": -5.09,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "AAPL"
+  },
+  {
+   "r_gross": 1.07,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 252.55,
+   "stop": 235.58,
+   "exit": 270.75,
+   "r": 1.06,
+   "pct": 7.11,
+   "days": 33,
+   "reason": "פתוחה",
+   "ticker": "ASND"
+  },
+  {
+   "r_gross": 2.02,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-09",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 35.5,
+   "stop": 33.39,
+   "exit": 39.77,
+   "r": 2.01,
+   "pct": 11.93,
+   "days": 5,
+   "reason": "יעד 2R",
+   "ticker": "AZTA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-11",
+   "score": 75,
+   "type": "NOW",
+   "entry": 69.09,
+   "stop": 65.07,
+   "exit": 65.07,
+   "r": -1.02,
+   "pct": -5.91,
+   "days": 28,
+   "reason": "סטופ",
+   "ticker": "BANR"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-05",
+   "score": 85,
+   "type": "NOW",
+   "entry": 87.31,
+   "stop": 81.9,
+   "exit": 81.9,
+   "r": -1.02,
+   "pct": -6.3,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "CNXN"
+  },
+  {
+   "r_gross": -0.36,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-05",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 34.82,
+   "stop": 33.12,
+   "exit": 34.2,
+   "r": -0.39,
+   "pct": -1.88,
+   "days": 3,
+   "reason": "מתחת SMA50",
+   "ticker": "CSTL"
+  },
+  {
+   "r_gross": 0.51,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 23.84,
+   "stop": 19.63,
+   "exit": 26.0,
+   "r": 0.51,
+   "pct": 8.96,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "CYPH"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-02",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 17.0,
+   "stop": 16.29,
+   "exit": 16.29,
+   "r": -1.02,
+   "pct": -4.28,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "CYRX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 131.18,
+   "stop": 123.78,
+   "exit": 123.78,
+   "r": -1.02,
+   "pct": -5.74,
+   "days": 13,
+   "reason": "סטופ",
+   "ticker": "EWBC"
+  },
+  {
+   "r_gross": -1.27,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-03",
+   "score": 75,
+   "type": "NOW",
+   "entry": 64.09,
+   "stop": 59.77,
+   "exit": 58.6,
+   "r": -1.29,
+   "pct": -8.67,
+   "days": 22,
+   "reason": "סטופ",
+   "ticker": "FBNC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-02",
+   "score": 75,
+   "type": "NOW",
+   "entry": 37.88,
+   "stop": 35.31,
+   "exit": 35.31,
+   "r": -1.01,
+   "pct": -6.9,
+   "days": 21,
+   "reason": "סטופ",
+   "ticker": "FIBK"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-06",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 19.76,
+   "stop": 18.65,
+   "exit": 21.98,
+   "r": 1.98,
+   "pct": 11.13,
+   "days": 4,
+   "reason": "יעד 2R",
+   "ticker": "FTRE"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-20",
+   "score": 90,
+   "type": "NOW",
+   "entry": 81.73,
+   "stop": 77.15,
+   "exit": 77.15,
+   "r": -1.02,
+   "pct": -5.7,
+   "days": 14,
+   "reason": "סטופ",
+   "ticker": "GSBC"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-20",
+   "score": 90,
+   "type": "NOW",
+   "entry": 32.57,
+   "stop": 30.69,
+   "exit": 30.69,
+   "r": -1.02,
+   "pct": -5.87,
+   "days": 14,
+   "reason": "סטופ",
+   "ticker": "HAFC"
+  },
+  {
+   "r_gross": -0.6,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 9.0,
+   "stop": 8.38,
+   "exit": 8.63,
+   "r": -0.61,
+   "pct": -4.21,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "HPK"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-23",
+   "score": 75,
+   "type": "NOW",
+   "entry": 100.5,
+   "stop": 99.54,
+   "exit": 102.42,
+   "r": 1.9,
+   "pct": 1.81,
+   "days": 15,
+   "reason": "יעד 2R",
+   "ticker": "LNTH"
+  },
+  {
+   "r_gross": -0.03,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-18",
+   "score": 75,
+   "type": "NOW",
+   "entry": 56.13,
+   "stop": 53.28,
+   "exit": 56.03,
+   "r": -0.05,
+   "pct": -0.27,
+   "days": 33,
+   "reason": "מתחת SMA50",
+   "ticker": "MSEX"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-10",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 25.35,
+   "stop": 24.27,
+   "exit": 24.27,
+   "r": -1.02,
+   "pct": -4.36,
+   "days": 6,
+   "reason": "סטופ",
+   "ticker": "NAVN"
+  },
+  {
+   "r_gross": -1.39,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-03",
+   "score": 75,
+   "type": "NOW",
+   "entry": 52.39,
+   "stop": 49.75,
+   "exit": 48.72,
+   "r": -1.41,
+   "pct": -7.11,
+   "days": 22,
+   "reason": "סטופ",
+   "ticker": "NBTB"
+  },
+  {
+   "r_gross": 0.19,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 187.52,
+   "stop": 176.11,
+   "exit": 189.68,
+   "r": 0.17,
+   "pct": 1.05,
+   "days": 1,
+   "reason": "מתחת SMA50",
+   "ticker": "OKTA"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 75,
+   "type": "NOW",
+   "entry": 89.87,
+   "stop": 87.24,
+   "exit": 87.24,
+   "r": -1.03,
+   "pct": -3.03,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "OTTR"
+  },
+  {
+   "r_gross": -1.04,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-03",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 20.0,
+   "stop": 18.85,
+   "exit": 18.81,
+   "r": -1.06,
+   "pct": -6.07,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "SAIL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-05",
+   "score": 90,
+   "type": "NOW",
+   "entry": 24.06,
+   "stop": 21.95,
+   "exit": 21.95,
+   "r": -1.01,
+   "pct": -8.87,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "TITN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-12-09",
+   "score": 75,
+   "type": "NOW",
+   "entry": 56.38,
+   "stop": 52.77,
+   "exit": 52.77,
+   "r": -1.02,
+   "pct": -6.51,
+   "days": 26,
+   "reason": "סטופ",
+   "ticker": "TRST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-19",
+   "score": 75,
+   "type": "NOW",
+   "entry": 48.18,
+   "stop": 45.66,
+   "exit": 45.66,
+   "r": -1.02,
+   "pct": -5.32,
+   "days": 13,
+   "reason": "סטופ",
+   "ticker": "UBSI"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-11-02",
+   "exit_date": "2026-11-10",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 13.88,
+   "stop": 9.25,
+   "exit": 9.25,
+   "r": -1.0,
+   "pct": -33.46,
+   "days": 6,
+   "reason": "סטופ",
+   "ticker": "XRPN"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-10-30",
+   "exit_date": "2026-11-02",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 12.44,
+   "stop": 11.63,
+   "exit": 11.63,
+   "r": -1.02,
+   "pct": -6.61,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "ABCL"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-10-30",
+   "exit_date": "2026-10-30",
+   "score": 80,
+   "type": "NOW",
+   "entry": 49.11,
+   "stop": 48.59,
+   "exit": 48.59,
+   "r": -1.09,
+   "pct": -1.16,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "BAND"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-10-30",
+   "exit_date": "2026-11-10",
+   "score": 75,
+   "type": "LIMIT",
+   "entry": 4.91,
+   "stop": 4.49,
+   "exit": 4.49,
+   "r": -1.01,
+   "pct": -8.65,
+   "days": 7,
+   "reason": "סטופ",
+   "ticker": "BNC"
+  }
+ ]
+}
