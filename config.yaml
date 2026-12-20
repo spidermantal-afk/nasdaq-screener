@@ -87,6 +87,9 @@ notify:
 portfolio:
   max_open: 10
   max_per_sector: 3
+  
+regime:
+  block_buys_in_weak_market: true
 
 earnings:
   block_days: 5
