@@ -33,12 +33,15 @@ jobs:
       - name: Phone alerts (Telegram)
         run: python notify.py
         continue-on-error: true
+      - name: SEC filings (insider buys, 8-K, 13D)
+        run: python sec_watch.py
+        continue-on-error: true
       - name: Save tracking history
         continue-on-error: true
         run: |
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
-          git add docs/tracking.json
+          for f in docs/tracking.json docs/sec_state.json; do [ -f "$f" ] && git add "$f" || true; done
           git commit -m "tracking $(date -u +%F-%H%M)" || exit 0
           git pull --rebase -X theirs || true
           git push
