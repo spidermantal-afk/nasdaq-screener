@@ -34,6 +34,12 @@ DXCM ON CDW WBD BIIB MCHP GFS SHOP""".split()
 def load_universe(cfg, override=None, tickers=None):
     if tickers:
         return tickers
+    base = _base_universe(cfg, override)
+    extra = [str(t).upper().strip() for t in (cfg["universe"].get("extra") or [])]
+    return base + [t for t in extra if t and t not in base]
+
+
+def _base_universe(cfg, override=None):
     src = override or cfg["universe"]["source"]
     if src == "custom":
         return cfg["universe"]["custom"]
