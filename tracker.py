@@ -148,8 +148,22 @@ def summary(pos):
                 open_r=round(sum(p.get("open_r", 0) for p in pos if p["status"] == "OPEN"), 2))
 
 
+def sector_of(ticker, cache):
+    if ticker not in cache:
+        try:
+            import yfinance as yf
+            cache[ticker] = yf.Ticker(ticker).info.get("sector") or "Unknown"
+        except Exception:
+            cache[ticker] = "Unknown"
+    return cache[ticker]
+
+
 def main():
+    import yaml
+    pcfg = (yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("portfolio") or {})
+    max_open, max_sector = int(pcfg.get("max_open", 10)), int(pcfg.get("max_per_sector", 3))
     data = load()
+    sectors = data.setdefault("sectors", {})
     pos = data["positions"]
     res = json.load(open(RESULTS, encoding="utf-8"))
     active = {p["ticker"] for p in pos if p["status"] in ACTIVE}
@@ -158,11 +172,20 @@ def main():
         d = max(p["signal_date"], p.get("exit_date") or "")
         last_day[p["ticker"]] = max(last_day.get(p["ticker"], ""), d)
 
-    # 1. new signals
-    new = []
-    for r in res["results"]:
-        if r["signal"] != "BUY" or r["ticker"] in active or not r.get("plan") \
-                or last_day.get(r["ticker"], "") >= r["date"]:
+    # 1. new signals – highest score first, within the portfolio limits
+    new, skipped = [], []
+    cands = sorted([r for r in res["results"] if r["signal"] == "BUY" and r["ticker"] not in active
+                    and r.get("plan") and last_day.get(r["ticker"], "") < r["date"]],
+                   key=lambda r: -r["buy_score"])
+    act = [p for p in pos if p["status"] in ACTIVE]
+    for r in cands:
+        sec = sector_of(r["ticker"], sectors)
+        n_sec = sum(1 for p in act if sectors.get(p["ticker"]) == sec) if sec != "Unknown" else 0
+        if len(act) >= max_open:
+            skipped.append(dict(ticker=r["ticker"], reason=f"התיק מלא ({len(act)}/{max_open} עסקאות פתוחות או ממתינות)"))
+            continue
+        if sec != "Unknown" and n_sec >= max_sector:
+            skipped.append(dict(ticker=r["ticker"], reason=f"כבר יש {n_sec} עסקאות בסקטור {sec} (מקסימום {max_sector})"))
             continue
         pl = r["plan"]
         rec = dict(id=f'{r["ticker"]}-{r["date"]}-{len(pos)}', ticker=r["ticker"], signal_time=now(),
@@ -170,7 +193,9 @@ def main():
                    entry=pl["entry"], stop=pl["stop"], targets=pl["targets"], status="PENDING")
         if pl["entry_type"] == "NOW":
             rec.update(status="OPEN", fill=pl["entry"], fill_date=r["date"])
+        rec["sector"] = sec
         pos.append(rec)
+        act.append(rec)
         new.append(rec["ticker"])
 
     # 2. update active positions
@@ -183,9 +208,13 @@ def main():
             if ev in ("win", "loss", "exit", "filled", "expired", "near_stop", "plus1r", "near_target"):
                 events.append((ev, p))
 
-    data.update(updated=now(), summary=summary(pos), positions=pos)
+    for p in pos:  # fill in a sector for older records too (one call per stock, then cached)
+        if p["status"] in ACTIVE and p["ticker"] not in sectors:
+            sector_of(p["ticker"], sectors)
+    data.update(updated=now(), summary=summary(pos), positions=pos, skipped_now=skipped)
     TRACK.parent.mkdir(parents=True, exist_ok=True)
     json.dump(data, open(TRACK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"skipped: {[(s['ticker'], s['reason']) for s in skipped]}")
     print(f"new: {new} · events: {[(e, p['ticker']) for e, p in events]} · {data['summary']}")
     alert(events)
 
