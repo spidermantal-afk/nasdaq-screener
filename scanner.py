@@ -156,10 +156,27 @@ def enrich(results, cfg):
         time.sleep(0.3)
 
 
+FULL_WATCH = BASE / "docs" / "full_watch.json"
+
+
 def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     out_path = Path(out_path)
     cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8"))
+    full = universe == "full"
     syms = load_universe(cfg, universe, tickers)
+    promoted = set()
+    if full:
+        # daily full scan: higher liquidity bar (lower slippage), no hourly live prices/earnings (saves time)
+        cfg["universe"]["min_dollar_volume_m"] = cfg["universe"].get("full_min_dollar_volume_m", 20)
+        cfg["data"]["live_prices"] = False
+    elif not tickers and FULL_WATCH.exists():
+        # hourly scan: NASDAQ-100 + candidates the daily full scan found
+        try:
+            fw = json.load(open(FULL_WATCH, encoding="utf-8"))
+            promoted = {t for t in fw.get("tickers", []) if t not in syms}
+            syms = syms + sorted(promoted)
+        except Exception as e:
+            print("full_watch read failed:", e, file=sys.stderr)
     bench_sym = cfg["universe"]["benchmark"]
     data = download(list(dict.fromkeys(syms + [bench_sym])), cfg)
     if cfg["data"].get("live_prices", True):
@@ -176,8 +193,12 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
             except Exception as e:  # one bad ticker doesn't stop the scan
                 print(f"{t}: {e}", file=sys.stderr)
 
+    for r in results:
+        if r["ticker"] in promoted:
+            r["from_full"] = True
     try:
-        enrich(results, cfg)
+        if not full:
+            enrich(results, cfg)
     except Exception as e:
         print("enrich failed:", e, file=sys.stderr)
 
@@ -187,6 +208,14 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                "scanned": len(syms), "analyzed": len(results),
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if full:
+        min_score = cfg["thresholds"]["watch"] - 10   # also near the threshold – could cross it during the day
+        base = set(load_universe(cfg, "ndx100"))
+        cands = [r["ticker"] for r in results if r["buy_score"] >= min_score and r["ticker"] not in base]
+        cands = sorted(cands, key=lambda t: -next(r["buy_score"] for r in results if r["ticker"] == t))[:150]
+        json.dump({"generated": payload["generated"], "scanned": len(syms), "analyzed": len(results),
+                   "tickers": cands}, open(FULL_WATCH, "w", encoding="utf-8"), ensure_ascii=False)
+        print(f"full scan: {len(results)} analyzed · {len(cands)} candidates → {FULL_WATCH.name}")
     return payload
 
 

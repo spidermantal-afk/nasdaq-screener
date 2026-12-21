@@ -150,7 +150,7 @@ function render(){
     const p=r.plan||{};
     const entry=p.entry?`${p.entry}${p.entry_type==="LIMIT"?" <small style='color:var(--watch)'>(לימיט)</small>":""}`:"—";
     let h=`<tr class="row" onclick="open=open==='${r.ticker}'?null:'${r.ticker}';render()">
-      <td><b>${esc(r.ticker)}</b></td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
+      <td><b>${esc(r.ticker)}</b>${r.from_full?' <small style="color:var(--mut)" title="נמצאה בסריקה היומית של כל הנאסד&quot;ק">●</small>':""}</td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
       <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
       <td>${r.price}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
       <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?p.targets[0]:"—"}</td>
