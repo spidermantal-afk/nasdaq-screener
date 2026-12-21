@@ -165,9 +165,12 @@ def load_names():
     import re as _re
     try:
         txt = urllib.request.urlopen("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", timeout=30).read().decode()
-        df = pd.read_csv(io.StringIO(txt), sep="|")
+        # dtype=str + keep_default_na=False: in pandas 3 astype(str) keeps NaN as float, and the symbol "NA" is a real symbol
+        df = pd.read_csv(io.StringIO(txt), sep="|", dtype=str, keep_default_na=False)
         out = {}
-        for sym, name in zip(df["Symbol"].astype(str), df["Security Name"].astype(str)):
+        for sym, name in zip(df["Symbol"], df["Security Name"]):
+            if not isinstance(sym, str) or not isinstance(name, str) or not sym or sym.startswith("File Creation"):
+                continue
             name = name.split(" - ")[0]
             name = _re.sub(r"\s+(Common Stock|Ordinary Shares|Class [A-Z].*)$", "", name).strip()
             out[sym.upper()] = name
