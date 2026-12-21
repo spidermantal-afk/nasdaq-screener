@@ -157,6 +157,55 @@ def parse_form4(xml_bytes):
     return owner, " / ".join(roles), t("issuer/issuerTradingSymbol").upper(), buys
 
 
+# ------------------------------------------------------------------ filing summary
+def _text(html_bytes):
+    import html as _h
+    t = html_bytes.decode("utf-8", "replace")
+    t = re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", " ", t)
+    t = re.sub(r"(?i)<br\s*/?>|</p>|</div>|</tr>", "\n", t)
+    t = _h.unescape(re.sub(r"<[^>]+>", " ", t)).replace("\xa0", " ")
+    t = re.sub(r"[ \t]+", " ", t)
+    return re.sub(r"\n\s*\n+", "\n", t).strip()
+
+
+def _sentences(t, max_chars=320):
+    t = re.sub(r"\s+", " ", t).strip()
+    out = ""
+    for s in re.split(r"(?<=[.!?])\s+(?=[A-Z])", t):
+        if len(out) + len(s) > max_chars:
+            break
+        out += (" " if out else "") + s
+    return out or t[:max_chars].rsplit(" ", 1)[0] + "…"
+
+
+def summarize_8k(item, items, agent):
+    """Short summary from the filing itself: the important item's text, or the headline/opening of the press release
+    (EX-99.1) when the item only says 'see the attached release'."""
+    acc = item["acc"].replace("-", "")
+    base = f"https://www.sec.gov/Archives/edgar/data/{item['cik']}/{acc}/"
+    files = json.loads(get(base + "index.json", agent)).get("directory", {}).get("item", [])
+    htm = [f["name"] for f in files if f["name"].lower().endswith((".htm", ".html")) and "index" not in f["name"].lower()]
+    ex99 = [n for n in htm if re.search(r"ex-?99", n, re.I)]
+    main = [n for n in htm if n not in ex99]
+    snippet = ""
+    if main:
+        body = _text(get(base + main[0], agent)[:600000])
+        for code in items:
+            m = re.search(rf"Item\s*{re.escape(code)}\.?\s*[^\n]{{0,120}}\n?(.{{40,1500}}?)(?=Item\s*\d\.\d\d|SIGNATURE|$)", body, re.S | re.I)
+            if m:
+                snippet = _sentences(m.group(1))
+                break
+    if ex99 and (not snippet or re.search(r"Exhibit\s*99|press release", snippet, re.I)):
+        pr = _text(get(base + ex99[0], agent)[:600000])
+        lines = [l.strip() for l in pr.split("\n") if len(l.split()) >= 4
+                 and not re.search(r"^(Exhibit|FOR IMMEDIATE|Contact|Media|Investor|\(?Nasdaq)", l.strip(), re.I)]
+        if lines:
+            head = lines[0] if len(lines[0]) <= 160 else ""
+            body2 = _sentences(" ".join(lines[1:] if head else lines), 260)
+            snippet = (head + " — " if head else "") + body2
+    return snippet
+
+
 # ------------------------------------------------------------------ main
 def money(v):
     return f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:.0f}K"
@@ -241,19 +290,31 @@ def main():
         tk = cik2tk[it["cik"]]
         if first or not important or tk in ignore_8k:
             continue
+        try:
+            summ = summarize_8k(it, important, agent)
+        except Exception as e:
+            print(f"summary {tk}: {e}", file=sys.stderr)
+            summ = ""
+        import html as _h
         msgs.append(f"📄 <b>דיווח מהותי (8-K): {tk}</b>\n" + "\n".join(f"• {ITEMS_8K[i]} (Item {i})" for i in important)
+                    + (f"\n📝 <b>מה כתוב בדיווח:</b> <i>{_h.escape(summ)}</i>" if summ else "")
                     + f"\n{score_line(tk, res)}\n📄 <a href=\"{it['link']}\">הדיווח ב־SEC</a>")
 
     # ---- 13D: activist above 5%
     for form in ("SCHEDULE 13D", "SC 13D"):
-        for it in recent(form, agent, since, max_pages=3):
+        feed = recent(form, agent, since, max_pages=3)
+        filers = {x["acc"]: x["name"] for x in feed if x["role"].lower().startswith("filed")}
+        for it in feed:
             if it["role"] != "Subject" or it["cik"] not in cik2tk or not it["acc"] or it["acc"] in seen:
                 continue
             seen.add(it["acc"])
             if first:
                 continue
             tk = cik2tk[it["cik"]]
-            msgs.append(f"🦈 <b>משקיע אקטיביסטי עבר 5%: {tk}</b> ({it['form']})\n{score_line(tk, res)}"
+            who = filers.get(it["acc"])
+            msgs.append(f"🦈 <b>משקיע אקטיביסטי עבר 5%: {tk}</b> ({it['form']})"
+                        + (f"\nהמשקיע: <b>{who}</b>" if who else "")
+                        + f"\n{score_line(tk, res)}"
                         f"\n📄 <a href=\"{it['link']}\">הדיווח ב־SEC</a>")
 
     # ---- save state
