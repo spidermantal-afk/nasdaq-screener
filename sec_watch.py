@@ -178,6 +178,9 @@ def main():
     scfg = cfg.get("sec") or {}
     agent = ua(cfg)
     min_buy = float(scfg.get("min_insider_buy_usd", 100000))
+    # companies whose 8-Ks are routine (e.g. Strategy's weekly bitcoin purchases) – no 8-K alert,
+    # insider buys and 13D still alert. Change in config.yaml under sec: ignore_8k
+    ignore_8k = {str(t).upper() for t in scfg.get("ignore_8k", ["MSTR"])}
 
     from scanner import load_universe
     universe = set(load_universe(cfg))
@@ -235,9 +238,9 @@ def main():
         seen.add(it["acc"])
         items = sorted(set(re.findall(r"Item (\d\.\d\d)", it["summary"])))
         important = [i for i in items if i in ITEMS_8K]
-        if first or not important:
-            continue
         tk = cik2tk[it["cik"]]
+        if first or not important or tk in ignore_8k:
+            continue
         msgs.append(f"📄 <b>דיווח מהותי (8-K): {tk}</b>\n" + "\n".join(f"• {ITEMS_8K[i]} (Item {i})" for i in important)
                     + f"\n{score_line(tk, res)}\n📄 <a href=\"{it['link']}\">הדיווח ב־SEC</a>")
 
