@@ -157,6 +157,24 @@ def enrich(results, cfg):
 
 
 FULL_WATCH = BASE / "docs" / "full_watch.json"
+NAMES = BASE / "docs" / "names.json"
+
+
+def load_names():
+    """Company names from NASDAQ's official list (one file, no extra API)."""
+    import re as _re
+    try:
+        txt = urllib.request.urlopen("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", timeout=30).read().decode()
+        df = pd.read_csv(io.StringIO(txt), sep="|")
+        out = {}
+        for sym, name in zip(df["Symbol"].astype(str), df["Security Name"].astype(str)):
+            name = name.split(" - ")[0]
+            name = _re.sub(r"\s+(Common Stock|Ordinary Shares|Class [A-Z].*)$", "", name).strip()
+            out[sym.upper()] = name
+        return out
+    except Exception as e:
+        print("names download failed:", e, file=sys.stderr)
+        return {}
 
 
 def run(universe=None, tickers=None, out_path=BASE / "results.json"):
@@ -193,9 +211,16 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
             except Exception as e:  # one bad ticker doesn't stop the scan
                 print(f"{t}: {e}", file=sys.stderr)
 
+    names = load_names()
     for r in results:
         if r["ticker"] in promoted:
             r["from_full"] = True
+        if names.get(r["ticker"]):
+            r["name"] = names[r["ticker"]]
+    if not full and names:
+        NAMES.parent.mkdir(parents=True, exist_ok=True)
+        json.dump({r["ticker"]: r["name"] for r in results if r.get("name")} | {"QQQ": names.get("QQQ", "Invesco QQQ Trust")},
+                  open(NAMES, "w", encoding="utf-8"), ensure_ascii=False)
     try:
         if not full:
             enrich(results, cfg)

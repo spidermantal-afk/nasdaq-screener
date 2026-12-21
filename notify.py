@@ -45,9 +45,34 @@ def extra_chat_ids():
         return []
 
 
+_NAMES = None
+
+
+def label(text):
+    """Adds under the first line: the company name + an ℹ️ link to the stock's page (when the line has a known ticker)."""
+    global _NAMES
+    if _NAMES is None:
+        try:
+            _NAMES = json.load(open(BASE / "docs" / "names.json", encoding="utf-8"))
+        except Exception:
+            _NAMES = {}
+    if "ℹ️" in text:
+        return text
+    first, nl, rest = text.partition("\n")
+    found = [t for t in re.findall(r"(?<![A-Za-z])([A-Z]{1,5}(?:\.[A-Z])?)(?![A-Za-z0-9])", re.sub(r"<[^>]+>", " ", first))
+             if t in _NAMES]
+    found = list(dict.fromkeys(found))
+    if len(found) != 1:          # no ticker, or a list of several – leave as is
+        return text
+    t = found[0]
+    info = f'<i>{html.escape(_NAMES[t])}</i>  <a href="https://finance.yahoo.com/quote/{t}">ℹ️</a>'
+    return first + "\n" + info + (nl + rest if rest else "")
+
+
 def send(text, token, chat, _expand=True):
     if token == "ntfy":
         return send_ntfy(text, chat, os.getenv("PAGES_URL", ""))
+    text = label(text)
     ids = [c.strip() for c in str(chat).split(",") if c.strip()]
     if _expand:
         ids += [x for x in extra_chat_ids() if x not in ids]
