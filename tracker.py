@@ -158,6 +158,60 @@ def sector_of(ticker, cache):
     return cache[ticker]
 
 
+def cross_alerts(data, res):
+    """🌟 Golden cross (SMA50 crosses above SMA200) in every scanned stock, and golden/death cross in QQQ.
+    Based on a state change between runs; a stock that 'flaps' around the cross is alerted at most once per 10 days."""
+    st = data.setdefault("cross", {"state": {}, "alerted": {}})
+    first = not st["state"]
+    today = datetime.now(TZ).strftime("%Y-%m-%d")
+    cutoff = (datetime.now(TZ) - pd.Timedelta(days=10)).strftime("%Y-%m-%d")
+    msgs = []
+
+    def check(tk, s50, s200):
+        if s50 is None or s200 is None or s50 != s50 or s200 != s200:
+            return None
+        new = "up" if s50 > s200 else "down"
+        old = st["state"].get(tk)
+        st["state"][tk] = new
+        if first or old is None or old == new or st["alerted"].get(tk, "") >= cutoff:
+            return None
+        st["alerted"][tk] = today
+        return new
+
+    # QQQ – the whole market
+    try:
+        import yfinance as yf
+        q = yf.download("QQQ", period="2y", interval="1d", auto_adjust=True, progress=False)
+        if isinstance(q.columns, pd.MultiIndex):
+            q.columns = q.columns.get_level_values(0)
+        c = q["Close"].dropna()
+        s50, s200 = float(c.rolling(50).mean().iloc[-1]), float(c.rolling(200).mean().iloc[-1])
+        ev = check("QQQ", s50, s200)
+        if ev == "up":
+            msgs.append(f"🌟🌟 <b>צלב זהב ב־QQQ, כל השוק</b>\nSMA50 ({s50:.2f}) חצה מעל SMA200 ({s200:.2f}). "
+                        f"זה סימן לשינוי מגמה בשוק כולו.\nמסנן השוק הדובי יוסר כשהמחיר עצמו יעלה מעל SMA200, ואז הקניות יחזרו.")
+        elif ev == "down":
+            msgs.append(f"💀 <b>צלב מוות ב־QQQ, כל השוק</b>\nSMA50 ({s50:.2f}) ירד מתחת ל־SMA200 ({s200:.2f}). "
+                        f"השוק עובר למגמה יורדת, וזה זמן לזהירות.")
+    except Exception as e:
+        print("QQQ cross check failed:", e, file=sys.stderr)
+
+    # every stock in the scan
+    lab = {"BUY": "קנייה", "WATCH": "מעקב", "SELL": "מכירה", "NONE": "ללא איתות"}
+    for r in res.get("results", []):
+        if check(r["ticker"], r.get("sma50"), r.get("sma200")) == "up":
+            line = (f"🌟 <b>צלב זהב: {r['ticker']}</b>\nSMA50 ({r['sma50']}) חצה מעל SMA200 ({r['sma200']}) · מחיר {r['price']}"
+                    f"\n📊 ציון {r['buy_score']} · {lab.get(r['signal'], r['signal'])}")
+            if r.get("blocked"):
+                line += f"\n⏸️ {r['blocked']}"
+            if r.get("plan") and r["signal"] == "BUY":
+                line += f"\nכניסה {r['plan']['entry']} · סטופ {r['plan']['stop']}"
+            msgs.append(line)
+    if first:
+        print(f"cross: first run – saved the state of {len(st['state'])} stocks, no alerts")
+    return msgs
+
+
 def main():
     import yaml
     pcfg = (yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("portfolio") or {})
@@ -211,12 +265,34 @@ def main():
     for p in pos:  # fill in a sector for older records too (one call per stock, then cached)
         if p["status"] in ACTIVE and p["ticker"] not in sectors:
             sector_of(p["ticker"], sectors)
+    cmsgs = cross_alerts(data, res)
     data.update(updated=now(), summary=summary(pos), positions=pos, skipped_now=skipped)
     TRACK.parent.mkdir(parents=True, exist_ok=True)
     json.dump(data, open(TRACK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"skipped: {[(s['ticker'], s['reason']) for s in skipped]}")
     print(f"new: {new} · events: {[(e, p['ticker']) for e, p in events]} · {data['summary']}")
     alert(events)
+    send_plain(cmsgs)
+
+
+def send_plain(msgs):
+    if not msgs:
+        return
+    try:
+        import notify
+        token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
+        if token and not chat:
+            chat = notify.discover_chat_id(token)
+        if not token or not chat:
+            return
+        if len(msgs) > 6:  # many at once → one summary message
+            names = [m.split("צלב זהב: ")[1].split("</b>")[0] for m in msgs if "צלב זהב: " in m]
+            others = [m for m in msgs if "צלב זהב: " not in m]
+            msgs = others + [f"🌟 <b>צלב זהב ב־{len(names)} מניות</b>\n" + ", ".join(names) + "\nפרטים בדשבורד"]
+        for m in msgs:
+            notify.send(m, token, chat)
+    except Exception as e:
+        print("cross alert failed:", e, file=sys.stderr)
 
 
 def alert(events):
