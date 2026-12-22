@@ -6,7 +6,7 @@
 universe:
   source: ndx100          # ndx100 | full | custom
   custom: [AAPL, MSFT, NVDA]
-  extra: [BUG]            # extra stocks/ETFs beyond the NASDAQ-100
+  extra: [BUG, NET]            # extra stocks/ETFs beyond the NASDAQ-100
   min_price: 5            # ignore stocks below $5
   min_dollar_volume_m: 5  # minimum average daily turnover ($M, 50 days)
   benchmark: QQQ
