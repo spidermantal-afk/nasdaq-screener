@@ -29,7 +29,11 @@ def stooq(t, days=760):
 
 
 def nasdaq(t, days=760):
-    num = lambda s: float(str(s).replace("$", "").replace(",", "") or "nan")
+    def num(s):
+        try:
+            return float(str(s).replace("$", "").replace(",", ""))
+        except ValueError:
+            return float("nan")
     for ac in ("stocks", "etf"):
         frm = (date.today() - timedelta(days=days)).isoformat()
         j = json.loads(_get(f"https://api.nasdaq.com/api/quote/{t}/historical?assetclass={ac}"
