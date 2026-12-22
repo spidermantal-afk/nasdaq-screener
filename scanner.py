@@ -232,8 +232,17 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
 
     order = {"BUY": 0, "WATCH": 1, "SELL": 2, "NONE": 3}
     results.sort(key=lambda r: (order[r["signal"]], -r["buy_score"], -r["sell_score"]))
+    market = None
+    try:
+        bc = bench["Close"].dropna()
+        px, m200, m50 = float(bc.iloc[-1]), float(bc.rolling(200).mean().iloc[-1]), float(bc.rolling(50).mean().iloc[-1])
+        market = dict(symbol=bench_sym, price=round(px, 2), sma200=round(m200, 2), sma50=round(m50, 2),
+                      pct_vs_sma200=round((px / m200 - 1) * 100, 2), weak=px < m200, golden=m50 > m200,
+                      live_ts=bench.attrs.get("live_ts"))
+    except Exception as e:
+        print("market status failed:", e, file=sys.stderr)
     payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
-               "scanned": len(syms), "analyzed": len(results),
+               "scanned": len(syms), "analyzed": len(results), "market": market,
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if full:

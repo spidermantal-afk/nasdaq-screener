@@ -136,6 +136,18 @@ def previous(pages_url):
         return None
 
 
+def market_line(m):
+    """Market status line: QQQ vs SMA200 – how far from lifting the weak-market filter."""
+    if not m:
+        return ""
+    if m["weak"]:
+        need = (m["sma200"] / m["price"] - 1) * 100
+        return (f"🐻 <b>שוק חלש</b>: {m['symbol']} {m['price']} · SMA200 {m['sma200']} · "
+                f"חסרים <b>{need:.1f}%</b> להסרת המסנן")
+    return (f"🐂 <b>שוק תקין</b>: {m['symbol']} {m['price']} · SMA200 {m['sma200']} · "
+            f"{m['pct_vs_sma200']:+.1f}% מעל הממוצע" + (" · צלב זהב ✓" if m.get("golden") else ""))
+
+
 def skipped_note(ticker):
     """Note from the tracker when a stock was not entered because of portfolio limits."""
     try:
@@ -193,8 +205,17 @@ def main(test=False):
         buys = ", ".join(r["ticker"] for r in cur["results"] if r["signal"] == "BUY") or "אין"
         send(f"✅ <b>סורק NASDAQ: סריקה ידנית הושלמה</b>\n"
              f"קנייה: {cnt['BUY']} · מעקב: {cnt['WATCH']} · מכירה: {cnt['SELL']}\n"
-             f"מניות בקנייה: {buys}\n" + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat)
+             f"מניות בקנייה: {buys}\n" + (market_line(cur.get("market")) + "\n" if cur.get("market") else "")
+             + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat)
     prev = previous(url)
+    m_new, m_old = cur.get("market"), (prev or {}).get("market")
+    if m_new and m_old and m_new["weak"] != m_old["weak"]:
+        if m_new["weak"]:
+            send("🐻 <b>מסנן השוק הופעל</b>\nQQQ ירד מתחת לממוצע 200 הימים. לא נכנסים לעסקאות חדשות עד שהמגמה תתהפך.\n"
+                 + market_line(m_new), token, chat)
+        else:
+            send("🐂 <b>מסנן השוק הוסר!</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי קנייה חוזרים לפעול.\n"
+                 + market_line(m_new), token, chat)
     if prev is None:
         print("first run – not sending alerts, to avoid a flood")
         return
