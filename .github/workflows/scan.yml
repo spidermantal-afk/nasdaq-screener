@@ -61,6 +61,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with: {path: docs}
       - id: deploy
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retrying deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - id: deploy2
+        name: Retry deploy (GitHub Pages sometimes fails briefly)
+        if: steps.deploy.outcome == 'failure'
         uses: actions/deploy-pages@v4
       - name: Alert on failure
         if: failure()
