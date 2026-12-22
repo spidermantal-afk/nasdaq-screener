@@ -212,11 +212,14 @@ def money(v):
 
 
 WATCH_NOTE = "\n<i>ℹ️ מידע לרשימת מעקב, לא איתות קנייה</i>"
+ALWAYS = set()   # stocks that always get filing alerts (config sec: always), filled in main()
 
 
 def score_line(tk, res):
     r = res.get(tk)
     if not r:
+        if tk in ALWAYS:
+            return "📊 מניה חדשה: עדיין אין מספיק היסטוריה לציון (צריך 220 ימי מסחר)" + WATCH_NOTE
         return "📊 לא בסריקה" + WATCH_NOTE
     s = f'📊 ציון במערכת: {r["buy_score"]} · {dict(BUY="קנייה", WATCH="מעקב", SELL="מכירה").get(r["signal"], "ללא איתות")}'
     if r.get("plan"):
@@ -236,13 +239,16 @@ def main():
     # filing alerts only for stocks with a score of at least min_score (default 55) – stocks you hold always get them
     min_score = int(scfg.get("min_score", 55))
     held = {str(t).upper() for t in ((cfg.get("notify") or {}).get("holdings") or [])}
+    # always get filing alerts, whatever the score – e.g. new listings with no score yet. config.yaml → sec: always
+    ALWAYS.update(str(t).upper() for t in scfg.get("always", ["ANT"]))
+    held |= ALWAYS
 
     def relevant(tk):
         r = res_all.get(tk)
         return tk in held or (r is not None and r.get("buy_score", 0) >= min_score)
 
     from scanner import load_universe
-    universe = set(load_universe(cfg))
+    universe = set(load_universe(cfg)) | ALWAYS
     res = {}
     if RESULTS.exists():
         res = {r["ticker"]: r for r in json.load(open(RESULTS, encoding="utf-8"))["results"]}

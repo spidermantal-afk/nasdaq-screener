@@ -174,23 +174,23 @@ NAMES = BASE / "docs" / "names.json"
 
 
 def load_names():
-    """Company names from NASDAQ's official list (one file, no extra API)."""
+    """Company names from the official NASDAQ Trader lists: NASDAQ stocks + other exchanges (NYSE etc.)."""
     import re as _re
-    try:
-        txt = urllib.request.urlopen("https://www.nasdaqtrader.com/dynamic/SymDir/nasdaqlisted.txt", timeout=30).read().decode()
-        # dtype=str + keep_default_na=False: in pandas 3 astype(str) keeps NaN as float, and the symbol "NA" is a real symbol
-        df = pd.read_csv(io.StringIO(txt), sep="|", dtype=str, keep_default_na=False)
-        out = {}
-        for sym, name in zip(df["Symbol"], df["Security Name"]):
-            if not isinstance(sym, str) or not isinstance(name, str) or not sym or sym.startswith("File Creation"):
-                continue
-            name = name.split(" - ")[0]
-            name = _re.sub(r"\s+(Common Stock|Ordinary Shares|Class [A-Z].*)$", "", name).strip()
-            out[sym.upper()] = name
-        return out
-    except Exception as e:
-        print("names download failed:", e, file=sys.stderr)
-        return {}
+    out = {}
+    for fname, col in (("otherlisted.txt", "ACT Symbol"), ("nasdaqlisted.txt", "Symbol")):
+        try:
+            txt = urllib.request.urlopen(f"https://www.nasdaqtrader.com/dynamic/SymDir/{fname}", timeout=30).read().decode()
+            # dtype=str + keep_default_na=False: in pandas 3 astype(str) keeps NaN as float, and the symbol "NA" is a real symbol
+            df = pd.read_csv(io.StringIO(txt), sep="|", dtype=str, keep_default_na=False)
+            for sym, name in zip(df[col], df["Security Name"]):
+                if not isinstance(sym, str) or not isinstance(name, str) or not sym or sym.startswith("File Creation"):
+                    continue
+                name = name.split(" - ")[0]
+                name = _re.sub(r"\s+(Common Stock|Ordinary Shares|Class [A-Z].*)$", "", name).strip()
+                out[sym.upper()] = name
+        except Exception as e:
+            print(f"names download failed ({fname}):", e, file=sys.stderr)
+    return out
 
 
 def write_charts(data, tickers, folder, days=180):
