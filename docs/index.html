@@ -129,10 +129,12 @@
   </div>
 </div>
 <div id="helpView" style="display:none"><div class="help" id="helpBody"></div></div>
-<p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל מסחר לילי). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
+<p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל פרה־מרקט ואפטר־מרקט; התווית ליד המחיר מראה מאיזה סשן הוא). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
 
 <script>
 const LBL={BUY:"קנייה",WATCH:"מעקב",SELL:"מכירה",NONE:"—"};
+const SES={pre:["🌅","פרה־מרקט"],regular:["☀️","מסחר רגיל"],post:["🌙","אפטר־מרקט"],overnight:["🌃","מסחר לילי"]};
+const sesIcon=s=>SES[s]?` <span title="${SES[s][1]}" style="font-size:12px">${SES[s][0]}</span>`:"";
 let data=null, filter="BUY", open=null, q="", firstLoad=true;
 
 function bar(v,c){return `<span class="score"><i style="width:${Math.min(v,100)}%;background:${c}"></i></span>`}
@@ -156,8 +158,9 @@ function render(){
     const need=(m.sma200/m.price-1)*100;
     mk.style.borderColor=m.weak?"var(--sell)":"var(--buy)";
     mk.innerHTML=m.weak
-      ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`
+      ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`+(SES[m.session]?` · ${SES[m.session].join(" ")}`:"")
       :`🐂 <b>שוק תקין, הקניות פעילות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 ${m.sma200} · <bdi dir="ltr">${m.pct_vs_sma200>0?"+":""}${m.pct_vs_sma200}%</bdi> מעל הממוצע${m.golden?" · צלב זהב ✓":""}`;
+    if(SES[m.session]) mk.innerHTML+=` · ${SES[m.session].join(" ")}`;
     mk.innerHTML+=` · <a href="#" onclick="toggleMkt();return false" style="color:var(--acc);white-space:nowrap">📈 ${mktOpen?"הסתר גרף":"גרף QQQ"}</a>`;
   } else mk.style.display="none";
   document.getElementById("kpis").innerHTML=
@@ -177,7 +180,7 @@ function render(){
     let h=`<tr class="row" onclick="toggleRow('${r.ticker}')">
       <td><b>${esc(r.ticker)}</b> <a href="https://finance.yahoo.com/quote/${encodeURIComponent(r.ticker)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none" title="מידע על המניה">ℹ️</a>${r.name?`<br><small style="color:var(--mut);white-space:normal">${esc(r.name)}</small>`:""}${r.from_full?' <small style="color:var(--mut)" title="נמצאה בסריקה היומית של כל הנאסד&quot;ק">●</small>':""}</td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
       <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
-      <td>${r.price}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
+      <td>${r.price}${sesIcon(r.session)}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
       <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?p.targets[0]:"—"}</td>
       <td class="hide-m">${r.pct_above_sma50}%</td><td class="hide-m">${r.rsi}</td></tr>`;
     if(open===r.ticker) h+=detail(r);
@@ -201,7 +204,8 @@ function detail(r){
   return `<tr class="det"><td colspan="11">${bl}${plan}${chartBox(r.ticker,lv)}${ed}${nw}
     <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
     <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
-    <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}</div>
+    <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}${SES[r.session]?" · "+SES[r.session].join(" "):""}</div>
+    ${r.session&&r.session!=="regular"&&r.signal==="BUY"?`<div class="plan" style="border-color:var(--watch);margin-top:8px">${SES[r.session][0]} המחיר הוא מ${SES[r.session][1]}, עם נפח נמוך. כדאי לחכות לפתיחת המסחר הרגיל (16:30 שעון ישראל) לאישור.</div>`:""}
   </td></tr>`;
 }
 
@@ -409,6 +413,7 @@ function renderHelp(){
     <tr><td><b>לימיט</b></td><td>פקודה שמתבצעת רק במחיר שקבעת או נמוך ממנו. משמשת כשהמניה רחוקה מדי מ-SMA50.</td></tr>
     <tr><td><b>Profit Factor</b></td><td>סך הרווחים חלקי סך ההפסדים. מעל 1.5 זה טוב.</td></tr>
     <tr><td><b>בקטסט</b></td><td>הרצת החוקים על 3 שנות עבר. מראה אם השיטה הייתה עובדת, אבל עבר לא מבטיח עתיד.</td></tr>
+    <tr><td><b>🌅 ☀️ 🌙</b></td><td>מאיזה סשן המחיר: פרה־מרקט (11:00–16:30 שעון ישראל), מסחר רגיל (16:30–23:00) או אפטר־מרקט (23:00–03:00). מחוץ למסחר הרגיל הנפח נמוך והמחיר פחות אמין.</td></tr>
     <tr><td><b>מעקב חי</b></td><td>עסקאות מדומות על כל איתות מעכשיו והלאה. המבחן האמין ביותר, אחרי כ-30 עסקאות סגורות.</td></tr>
   </tbody></table>`;
 }

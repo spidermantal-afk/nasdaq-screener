@@ -75,6 +75,18 @@ def download(tickers, cfg):
     return out
 
 
+def session_of(ts_ny):
+    """Which session an hourly bar belongs to (by its start time, New York time)."""
+    m = ts_ny.hour * 60 + ts_ny.minute
+    if 4 * 60 <= m < 9 * 60 + 30:
+        return "pre"
+    if 9 * 60 + 30 <= m < 16 * 60:
+        return "regular"
+    if 16 * 60 <= m < 20 * 60:
+        return "post"
+    return "overnight"
+
+
 def patch_live_prices(data, cfg):
     """Updates the last daily bar with the latest hourly price (including extended/overnight hours).
     If the latest price belongs to a new trading day – adds a new partial bar."""
@@ -113,6 +125,7 @@ def patch_live_prices(data, cfg):
                     d.loc[d.index[-1], "Low"] = min(d["Low"].iloc[-1], px)
                     d.attrs["partial"] = True
                 d.attrs["live_ts"] = ts_ny.strftime("%Y-%m-%d %H:%M ET")
+                d.attrs["session"] = session_of(ts_ny)
                 data[t] = d
             except Exception:
                 pass
@@ -232,6 +245,8 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
             try:
                 r = analyze(t, data[t], bench, cfg)
                 if r:
+                    if data[t].attrs.get("session"):
+                        r["session"] = data[t].attrs["session"]
                     results.append(r)
             except Exception as e:  # one bad ticker doesn't stop the scan
                 print(f"{t}: {e}", file=sys.stderr)
@@ -260,7 +275,7 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
         px, m200, m50 = float(bc.iloc[-1]), float(bc.rolling(200).mean().iloc[-1]), float(bc.rolling(50).mean().iloc[-1])
         market = dict(symbol=bench_sym, price=round(px, 2), sma200=round(m200, 2), sma50=round(m50, 2),
                       pct_vs_sma200=round((px / m200 - 1) * 100, 2), weak=px < m200, golden=m50 > m200,
-                      live_ts=bench.attrs.get("live_ts"))
+                      live_ts=bench.attrs.get("live_ts"), session=bench.attrs.get("session"))
     except Exception as e:
         print("market status failed:", e, file=sys.stderr)
     payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),

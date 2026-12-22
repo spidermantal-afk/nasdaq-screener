@@ -160,6 +160,19 @@ def skipped_note(ticker):
     return ""
 
 
+SESSION = {"pre": "🌅 פרה־מרקט", "regular": "☀️ מסחר רגיל", "post": "🌙 אפטר־מרקט", "overnight": "🌃 מסחר לילי"}
+
+
+def session_note(r):
+    s = r.get("session")
+    if not s:
+        return ""
+    line = f" · {SESSION.get(s, s)}"
+    if s != "regular":
+        line += "\n<i>המחיר מחוץ למסחר הרגיל (נפח נמוך). כדאי לחכות לפתיחת המסחר הרגיל לאישור</i>"
+    return line
+
+
 def buy_msg(r, url):
     p = r["plan"]
     entry = (f"כניסה במחיר שוק: <b>{p['entry']}</b>" if p["entry_type"] == "NOW"
@@ -171,7 +184,7 @@ def buy_msg(r, url):
         warn = "⚠️ " if d <= 7 else "📅 "
         extra += f"{warn}דוח רבעוני: {r['earnings']} (בעוד {d} ימים)" + (" — סיכון לפער מחיר מעבר לסטופ" if d <= 7 else "") + "\n"
     return (f"🟢 <b>{r['ticker']}</b> · איתות קנייה · ציון {r['buy_score']}\n"
-            f"מחיר: {r['price']}\n{entry}\n"
+            f"מחיר: {r['price']}{session_note(r)}\n{entry}\n"
             f"סטופ לוס: <b>{p['stop']}</b> (−{p['risk_pct']}%)\n"
             f"יעדים: {' / '.join(map(str, p['targets']))}\n"
             + "".join(f"• {h}\n" for h in hits)
