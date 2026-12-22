@@ -192,6 +192,30 @@ def buy_msg(r, url):
             + (f'<a href="{url}">לדשבורד</a>' if url else ""))
 
 
+def sizing_line(r):
+    """Shares to buy for the user's own account (Secret ACCOUNT_SIZE). Sent only to the Secret chat, never logged."""
+    try:
+        acct = float(str(os.getenv("ACCOUNT_SIZE", "")).replace(",", "").replace("$", "") or 0)
+    except ValueError:
+        return ""
+    p = r.get("plan") or {}
+    if acct <= 0 or not p.get("entry") or not p.get("stop") or p["entry"] <= p["stop"]:
+        return ""
+    risk_pct = float(os.getenv("RISK_PCT") or 1)
+    max_pos = float(os.getenv("MAX_POSITION_PCT") or 25)
+    per_share = p["entry"] - p["stop"]
+    shares = int(acct * risk_pct / 100 // per_share)
+    capped = False
+    if shares * p["entry"] > acct * max_pos / 100:
+        shares, capped = int(acct * max_pos / 100 // p["entry"]), True
+    if shares < 1:
+        return "\n💰 הסכום בתיק קטן מדי למניה אחת בסיכון הזה"
+    val, risk = shares * p["entry"], shares * per_share
+    return (f"\n💰 <b>כמות: {shares:,} מניות</b> (≈${val:,.0f}, {val / acct * 100:.0f}% מהתיק)"
+            f"\nהפסד עד הסטופ: ${risk:,.0f} ({risk / acct * 100:.1f}% מהתיק)"
+            + (f"\n<i>הוגבל ל־{max_pos:.0f}% מהתיק בפוזיציה אחת</i>" if capped else ""))
+
+
 def main(test=False):
     cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("notify", {})
     token, chat = os.getenv("TELEGRAM_TOKEN"), os.getenv("TELEGRAM_CHAT_ID")
@@ -229,6 +253,10 @@ def main(test=False):
         else:
             send("🐂 <b>מסנן השוק הוסר!</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי קנייה חוזרים לפעול.\n"
                  + market_line(m_new), token, chat)
+    ds_new, ds_old = (cur.get("data_source") or {}).get("backup"), ((prev or {}).get("data_source") or {}).get("backup")
+    if prev is not None and bool(ds_new) != bool(ds_old):
+        send(f"⚠️ <b>Yahoo לא זמין</b>: הנתונים הגיעו ממקור גיבוי ({ds_new}). המחירים הם מחירי סגירה יומיים, בלי פרה ואפטר."
+             if ds_new else "✅ <b>Yahoo חזר לפעול</b>: הנתונים שוב מגיעים מהמקור הרגיל.", token, chat)
     if prev is None:
         print("first run – not sending alerts, to avoid a flood")
         return
@@ -260,8 +288,22 @@ def main(test=False):
         buys = [f"🟢 <b>{len(names)} מניות עברו לקנייה</b>\n{', '.join(names)}\n"
                 f"הרבה מעברים בבת אחת, כנראה בגלל שינוי בהגדרות או תזוזה חדה בשוק.\n"
                 + (f'<a href="{url}">לפרטים בדשבורד</a>' if url else "")]
-    for m in others + buys:
+    personal = [x.strip() for x in str(chat).split(",") if x.strip()]
+    for m in others:
         send(m, token, chat)
+    sized = {r["ticker"]: r for r in cur["results"]}
+    for m in buys:
+        tk = m.split("<b>")[1].split("</b>")[0] if "<b>" in m else ""
+        line = sizing_line(sized[tk]) if tk in sized else ""
+        if not line:
+            send(m, token, chat)
+            continue
+        # with position size → only to you; the same alert without it → to everyone else
+        for c in personal:
+            send(m.replace("\n<a href", line + "\n<a href", 1) if "\n<a href" in m else m + line, token, c, _expand=False)
+        for c in extra_chat_ids():
+            if c not in personal:
+                send(m, token, c, _expand=False)
     print(f"sent {len(others) + len(buys)} alerts")
 
 

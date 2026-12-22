@@ -72,7 +72,31 @@ def download(tickers, cfg):
             except KeyError:
                 pass
         time.sleep(1)
+    out = _backup(tickers, out, cfg)
     return out
+
+
+def _backup(tickers, out, cfg):
+    """If Yahoo returned less than half the stocks (or not the benchmark), fill the gap from a backup source."""
+    bench = cfg["universe"].get("benchmark", "QQQ")
+    missing = [t for t in tickers if t not in out]
+    if not missing or (len(missing) < len(tickers) / 2 and bench in out) or len(missing) > 600:
+        return out
+    print(f"⚠️ Yahoo returned {len(out)}/{len(tickers)} – trying backup source for {len(missing)}", file=sys.stderr)
+    try:
+        import datasrc
+        got, used = datasrc.fetch(missing)
+        for t, df in got.items():
+            df.attrs["source"] = used
+            out[t] = df
+        DATA_SOURCE["backup"] = used
+        DATA_SOURCE["backup_count"] = len(got)
+    except Exception as e:
+        print("backup source failed:", e, file=sys.stderr)
+    return out
+
+
+DATA_SOURCE = {}
 
 
 def session_of(ts_ny):
@@ -294,7 +318,7 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     except Exception as e:
         print("market status failed:", e, file=sys.stderr)
     payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
-               "scanned": len(syms), "analyzed": len(results), "market": market, "young": young,
+               "scanned": len(syms), "analyzed": len(results), "market": market, "young": young, "data_source": DATA_SOURCE or None,
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not full:
