@@ -65,6 +65,7 @@
 </header>
 
 <div id="scanView">
+<div id="mkt" style="margin:14px 24px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;display:none"></div>
 <div class="kpis" id="kpis"></div>
 <div class="bar"><span id="filters" style="display:flex;gap:8px;flex-wrap:wrap"></span>
   <input class="search" id="q" placeholder="🔍 חיפוש מניה (למשל NVDA)" oninput="q=this.value.trim().toUpperCase();render()" autocomplete="off"></div>
@@ -118,7 +119,7 @@
 
 <script>
 const LBL={BUY:"קנייה",WATCH:"מעקב",SELL:"מכירה",NONE:"—"};
-let data=null, filter="BUY", open=null, q="";
+let data=null, filter="BUY", open=null, q="", firstLoad=true;
 
 function bar(v,c){return `<span class="score"><i style="width:${Math.min(v,100)}%;background:${c}"></i></span>`}
 function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]))}
@@ -128,6 +129,7 @@ async function load(){
   document.getElementById("meta").textContent=data.generated
      ?`עודכן ${data.generated} · ${data.analyzed} מניות נותחו`:"אין עדיין תוצאות. הסריקה הראשונה תרוץ הערב";
   if(data.error) document.getElementById("meta").textContent+=" · שגיאה: "+data.error;
+  if(firstLoad){firstLoad=false; if(!(data.results||[]).some(r=>r.signal==="BUY")) filter="WATCH";}
   render();
 }
 
@@ -135,6 +137,14 @@ function render(){
   const res=data.results||[];
   const cnt=s=>res.filter(r=>r.signal===s).length;
   const t=data.thresholds||{};
+  const m=data.market, mk=document.getElementById("mkt");
+  if(m){mk.style.display="";
+    const need=(m.sma200/m.price-1)*100;
+    mk.style.borderColor=m.weak?"var(--sell)":"var(--buy)";
+    mk.innerHTML=m.weak
+      ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`
+      :`🐂 <b>שוק תקין, הקניות פעילות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 ${m.sma200} · <bdi dir="ltr">${m.pct_vs_sma200>0?"+":""}${m.pct_vs_sma200}%</bdi> מעל הממוצע${m.golden?" · צלב זהב ✓":""}`;
+  } else mk.style.display="none";
   document.getElementById("kpis").innerHTML=
     `<div class="kpi"><b style="color:var(--buy)">${cnt("BUY")}</b><span>המלצות קנייה (≥${t.buy??70})</span></div>
      <div class="kpi"><b style="color:var(--watch)">${cnt("WATCH")}</b><span>רשימת מעקב (≥${t.watch??55})</span></div>
