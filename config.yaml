@@ -82,7 +82,7 @@ notify:
   new_buy: true        # alert on a stock that just turned BUY
   new_watch: false     # alert on a stock that just turned WATCH
   holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
-  extra_chat_ids: [210211521]   # more Telegram recipients – replace with your friend's number
+  extra_chat_ids: [210211521, 1240887986, 351243018]   # more Telegram recipients
 
 portfolio:
   max_open: 10
