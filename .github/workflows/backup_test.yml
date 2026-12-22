@@ -7,5 +7,5 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install pandas
-      - run: python datasrc.py AAPL && python datasrc.py QQQ
+      - run: pip install -r requirements.txt
+      - run: python -c "import time,scanner,yaml; t=time.time(); c=yaml.safe_load(open('config.yaml')); o,u=__import__('datasrc').fetch(scanner.NDX100[:40]+['QQQ']); print('took',round(time.time()-t),'s', {k:len(v) for k,v in list(o.items())[:3]})"

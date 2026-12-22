@@ -1,6 +1,6 @@
 """
 Backup price source, used only when Yahoo fails.
-Tries Stooq first, then the NASDAQ.com quote API. Daily bars only (no pre/after-market).
+Tries the NASDAQ.com quote API first, then Stooq. Daily bars only (no pre/after-market).
 """
 import io
 import json
@@ -47,7 +47,7 @@ def nasdaq(t, days=760):
 def fetch(tickers, log=print):
     """Daily bars for tickers from the first source that works. Returns {ticker: DataFrame}."""
     out, used = {}, None
-    for name, fn in (("stooq", stooq), ("nasdaq", nasdaq)):
+    for name, fn in (("nasdaq", nasdaq), ("stooq", stooq)):
         if used and used != name:
             break
         fails = 0
