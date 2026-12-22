@@ -94,9 +94,18 @@ def evaluate(p, df):
         p.update(status="INVALID")
         return "invalid"
     target = fill + 2 * risk
-    bars = df[df.index > pd.Timestamp(p["fill_date"])]
+    bars = df[df.index >= pd.Timestamp(p["fill_date"])]
     armed = p.get("armed", False)
+    fill_day = pd.Timestamp(p["fill_date"])
     for n, (d, b) in enumerate(bars.iterrows()):
+        if d.normalize() == fill_day:
+            # entry day: we can't tell the order of moves inside the bar, so be conservative –
+            # a stop touched on the day of entry counts as a loss; target/SMA50 only from the next day
+            if b["Low"] <= stop:
+                p.update(status="LOSS", exit_date=str(d.date()), exit=round(float(stop), 2), reason="סטופ (ביום הכניסה)")
+                break
+            continue
+        n -= 1 if bars.index[0].normalize() == fill_day else 0
         if b["Low"] <= stop:
             px = min(b["Open"], stop)
             p.update(status="LOSS", exit_date=str(d.date()), exit=round(float(px), 2), reason="סטופ")
