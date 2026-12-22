@@ -91,6 +91,11 @@
   </tr></thead>
   <tbody id="tb"></tbody>
 </table>
+<div class="bt-sec" id="youngSec" style="display:none;margin-bottom:24px">
+  <h3>🆕 מניות חדשות שהוספת (עדיין בלי ציון)</h3>
+  <table><thead><tr><th>מניה</th><th>מחיר</th><th>מאז יום המסחר הראשון</th><th>ימי מסחר</th><th>SMA50 בעוד</th><th>ציון מלא בעוד</th></tr></thead><tbody id="youngTb"></tbody></table>
+  <p class="note">השיטה צריכה 220 ימי מסחר (ממוצע 200 ימים ועוד בדיקת כיוון). עד אז המניה מוצגת כאן עם גרף מחיר בלבד, ומקבלת התראות SEC. ברגע שתהיה מספיק היסטוריה, היא תעבור לטבלה הראשית לבד.</p>
+</div>
 </div>
 <div id="btView" style="display:none">
   <div class="bar" id="btUni"></div>
@@ -184,9 +189,15 @@ function render(){
       <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?p.targets[0]:"—"}</td>
       <td class="hide-m">${r.pct_above_sma50}%</td><td class="hide-m">${r.rsi}</td></tr>`;
     if(open===r.ticker) h+=detail(r);
-    return h;}).join("") || (q
+    return h;}).join("") || (q && (data.young||[]).some(y=>y.ticker.startsWith(q)) ? `<tr><td colspan="11" style="color:var(--mut)">המניה נמצאת למטה, ברשימת המניות החדשות</td></tr>` : q
       ? `<tr><td colspan="11" style="color:var(--mut);white-space:normal">המניה <b>${esc(q)}</b> לא נמצאת בסריקה, שכוללת את מניות ה-NASDAQ-100. כדי להוסיף אותה, ב-config.yaml הוסף אותה לשורה <code>extra: [${esc(q)}]</code> תחת universe. היא תופיע בסריקה הבאה.</td></tr>`
       : `<tr><td colspan="11" style="color:var(--mut)">אין מניות בקטגוריה הזו</td></tr>`);
+  const Y=data.young||[], ys=document.getElementById("youngSec");
+  const yr=q?Y.filter(y=>y.ticker.startsWith(q)):Y;
+  ys.style.display=yr.length?"":"none";
+  document.getElementById("youngTb").innerHTML=yr.map(y=>`<tr class="row" onclick="lvToggle(this,'${esc(y.ticker)}')"><td><b>${esc(y.ticker)}</b> <a href="https://finance.yahoo.com/quote/${encodeURIComponent(y.ticker)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none">ℹ️</a> <small style="color:var(--mut)">📈</small>${y.name?`<br><small style="color:var(--mut)">${esc(y.name)}</small>`:""}</td>
+    <td>${y.price}${sesIcon(y.session)}</td><td>${sg(y.pct_since_first,"%")} <small style="color:var(--mut)">(מ־${y.first_close}, ${esc(y.first_date)})</small></td>
+    <td>${y.bars}</td><td>${y.to_sma50?y.to_sma50+" ימי מסחר":"✓"}</td><td>${y.to_score} ימי מסחר</td></tr>`).join("");
   hydrate();
 }
 
@@ -311,7 +322,8 @@ function toggleMkt(){mktOpen=!mktOpen; const el=document.getElementById("mktChar
 function lvToggle(tr,t,e,st,tg){const n=tr.nextElementSibling;
   if(n&&n.classList.contains("det")){n.remove();return}
   const row=document.createElement("tr"); row.className="det";
-  row.innerHTML=`<td colspan="10">${chartBox(t,[{v:e,c:"#4c8dff",n:"כניסה"},{v:st,c:"#ef5050",n:"סטופ"},{v:tg,c:"#1fbf75",n:"יעד 2R"}])}</td>`;
+  const lv=e==null?[]:[{v:e,c:"#4c8dff",n:"כניסה"},{v:st,c:"#ef5050",n:"סטופ"},{v:tg,c:"#1fbf75",n:"יעד 2R"}];
+  row.innerHTML=`<td colspan="10">${chartBox(t,lv)}</td>`;
   tr.after(row); hydrate();}
 function drawChart(j,lv){
   const W=800,H=290,L=8,R=62,T=12,B=26, N=j.c.length;

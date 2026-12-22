@@ -252,6 +252,21 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                 print(f"{t}: {e}", file=sys.stderr)
 
     names = load_names()
+    # new listings you added (extra) – not enough history for a score yet (needs 220 trading days)
+    young = []
+    if not full:
+        done = {r["ticker"] for r in results}
+        for t in [str(x).upper() for x in (cfg["universe"].get("extra") or [])]:
+            df = data.get(t)
+            if t in done or df is None:
+                continue
+            c = df["Close"].dropna()
+            if 0 < len(c) < 220:
+                young.append(dict(ticker=t, name=names.get(t), price=round(float(c.iloc[-1]), 2),
+                                  first_date=str(c.index[0].date()), first_close=round(float(c.iloc[0]), 2),
+                                  bars=len(c), to_sma50=max(0, 50 - len(c)), to_score=220 - len(c),
+                                  pct_since_first=round((float(c.iloc[-1]) / float(c.iloc[0]) - 1) * 100, 1),
+                                  live_ts=df.attrs.get("live_ts"), session=df.attrs.get("session")))
     for r in results:
         if r["ticker"] in promoted:
             r["from_full"] = True
@@ -279,12 +294,13 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     except Exception as e:
         print("market status failed:", e, file=sys.stderr)
     payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
-               "scanned": len(syms), "analyzed": len(results), "market": market,
+               "scanned": len(syms), "analyzed": len(results), "market": market, "young": young,
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     if not full:
         try:
-            write_charts(data, [r["ticker"] for r in results] + [bench_sym], out_path.parent / "charts")
+            write_charts(data, [r["ticker"] for r in results] + [y["ticker"] for y in young] + [bench_sym],
+                         out_path.parent / "charts")
         except Exception as e:
             print("charts failed:", e, file=sys.stderr)
     if full:
