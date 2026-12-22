@@ -287,7 +287,13 @@ def main():
     json.dump(data, open(TRACK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"skipped: {[(s['ticker'], s['reason']) for s in skipped]}")
     print(f"new: {new} · events: {[(e, p['ticker']) for e, p in events]} · {data['summary']}")
-    alert(events)
+    # config.yaml → notify: tracking_alerts: false  →  paper-trade updates are tracked and shown in the
+    # dashboard / weekly summary, but not sent to Telegram
+    ncfg = (yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("notify") or {})
+    if ncfg.get("tracking_alerts", True):
+        alert(events)
+    elif events:
+        print(f"tracking alerts muted ({len(events)} events)")
     send_plain(cmsgs)
     if wk:
         send_plain([wk])
