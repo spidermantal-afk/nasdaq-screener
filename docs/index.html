@@ -53,19 +53,32 @@
   .pos{color:var(--buy)} .neg{color:var(--sell)}
   .note{color:var(--mut);font-size:13px;line-height:1.7;max-width:900px}
   .disc{color:var(--mut);font-size:12px;padding:0 24px 24px}
+  .chart{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:10px}
+  .chart svg{width:100%;height:auto;display:block;direction:ltr}
+  .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}
+  .lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:4px;border-radius:2px}
+  .help{padding:6px 24px 10px;max-width:980px}
+  .help h3{font-size:16px;margin:24px 0 8px}
+  .help table{width:100%;margin:0}
+  .help td{white-space:normal;vertical-align:top;line-height:1.6}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  .flow div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:13px;color:var(--mut);line-height:1.6}
+  .flow b{display:block;color:var(--txt);font-size:15px;margin-bottom:4px}
+  .chk li{margin:6px 0;line-height:1.6}
   @media(max-width:800px){.rules{grid-template-columns:1fr} .hide-m{display:none}}
 </style>
 </head>
 <body>
 <header>
   <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
-  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button></div>
+  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button><button class="tab" data-v="help" onclick="setView('help')">איך זה עובד</button></div>
   <span class="meta" id="meta">—</span>
   
 </header>
 
 <div id="scanView">
 <div id="mkt" style="margin:14px 24px 0;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-size:14px;display:none"></div>
+<div id="mktChart" style="margin:8px 24px 0;display:none"></div>
 <div class="kpis" id="kpis"></div>
 <div class="bar"><span id="filters" style="display:flex;gap:8px;flex-wrap:wrap"></span>
   <input class="search" id="q" placeholder="🔍 חיפוש מניה (למשל NVDA)" oninput="q=this.value.trim().toUpperCase();render()" autocomplete="off"></div>
@@ -115,6 +128,7 @@
     <p class="note">מעקב חי = כל איתות קנייה מאז הפעלת המעקב, במעקב אוטומטי לפי אותם כללים של הבקטסט (סטופ, יעד 2R, SMA50 אחרי 1R+, מקסימום 60 ימים). אין כאן כסף אמיתי, זו סימולציה על נתוני אמת שהמערכת לא ראתה מראש, ולכן זה המבחן האמין ביותר. אחרי כ-30 עסקאות סגורות אפשר להתחיל להסיק מסקנות.</p>
   </div>
 </div>
+<div id="helpView" style="display:none"><div class="help" id="helpBody"></div></div>
 <p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל מסחר לילי). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
 
 <script>
@@ -144,6 +158,7 @@ function render(){
     mk.innerHTML=m.weak
       ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`
       :`🐂 <b>שוק תקין, הקניות פעילות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 ${m.sma200} · <bdi dir="ltr">${m.pct_vs_sma200>0?"+":""}${m.pct_vs_sma200}%</bdi> מעל הממוצע${m.golden?" · צלב זהב ✓":""}`;
+    mk.innerHTML+=` · <a href="#" onclick="toggleMkt();return false" style="color:var(--acc);white-space:nowrap">📈 ${mktOpen?"הסתר גרף":"גרף QQQ"}</a>`;
   } else mk.style.display="none";
   document.getElementById("kpis").innerHTML=
     `<div class="kpi"><b style="color:var(--buy)">${cnt("BUY")}</b><span>המלצות קנייה (≥${t.buy??70})</span></div>
@@ -159,7 +174,7 @@ function render(){
   document.getElementById("tb").innerHTML=rows.map(r=>{
     const p=r.plan||{};
     const entry=p.entry?`${p.entry}${p.entry_type==="LIMIT"?" <small style='color:var(--watch)'>(לימיט)</small>":""}`:"—";
-    let h=`<tr class="row" onclick="open=open==='${r.ticker}'?null:'${r.ticker}';render()">
+    let h=`<tr class="row" onclick="toggleRow('${r.ticker}')">
       <td><b>${esc(r.ticker)}</b> <a href="https://finance.yahoo.com/quote/${encodeURIComponent(r.ticker)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none" title="מידע על המניה">ℹ️</a>${r.name?`<br><small style="color:var(--mut);white-space:normal">${esc(r.name)}</small>`:""}${r.from_full?' <small style="color:var(--mut)" title="נמצאה בסריקה היומית של כל הנאסד&quot;ק">●</small>':""}</td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
       <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
       <td>${r.price}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
@@ -169,8 +184,10 @@ function render(){
     return h;}).join("") || (q
       ? `<tr><td colspan="11" style="color:var(--mut);white-space:normal">המניה <b>${esc(q)}</b> לא נמצאת בסריקה, שכוללת את מניות ה-NASDAQ-100. כדי להוסיף אותה, ב-config.yaml הוסף אותה לשורה <code>extra: [${esc(q)}]</code> תחת universe. היא תופיע בסריקה הבאה.</td></tr>`
       : `<tr><td colspan="11" style="color:var(--mut)">אין מניות בקטגוריה הזו</td></tr>`);
+  hydrate();
 }
 
+function toggleRow(t){open=open===t?null:t;render()}
 function detail(r){
   const li=x=>`<li class="${x.hit?"hit":""}"><em>${x.hit?(x.points>0?"+":"")+x.points:"·"}</em>${x.hit?"✔":"✘"} ${esc(x.desc)}</li>`;
   const p=r.plan;
@@ -180,7 +197,8 @@ function detail(r){
   const ed=r.earnings?`<div class="plan" style="${r.earnings_days<=7?'border-color:var(--watch)':''}">${r.earnings_days<=7?"⚠️":"📅"} <b>דוח רבעוני:</b> ${esc(r.earnings)} (בעוד ${r.earnings_days} ימים)${r.earnings_days<=7?" · סיכון לפער מחיר מעבר לסטופ":""}</div>`:"";
   const nw=(r.news||[]).length?`<div class="plan"><b>חדשות אחרונות:</b><br>${r.news.map(x=>`📰 ${x.link?`<a href="${esc(x.link)}" target="_blank" style="color:var(--acc)">${esc(x.title)}</a>`:esc(x.title)} <span style="color:var(--mut)">· ${esc(x.source||"")} ${esc(x.date||"")}</span>`).join("<br>")}</div>`:"";
   const bl=r.blocked?`<div class="plan" style="border-color:var(--watch)">⏸️ <b>איתות הקנייה נדחה:</b> ${esc(r.blocked)}</div>`:"";
-  return `<tr class="det"><td colspan="11">${bl}${plan}${ed}${nw}
+  const lv=p?[{v:p.entry,c:"#4c8dff",n:"כניסה"},{v:p.stop,c:"#ef5050",n:"סטופ"},{v:p.targets[0],c:"#1fbf75",n:"יעד 2R"}]:[];
+  return `<tr class="det"><td colspan="11">${bl}${plan}${chartBox(r.ticker,lv)}${ed}${nw}
     <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
     <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
     <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}</div>
@@ -194,6 +212,8 @@ function setView(v){view=v;
   document.getElementById("scanView").style.display=v==="scan"?"":"none";
   document.getElementById("btView").style.display=v==="bt"?"":"none";
   document.getElementById("liveView").style.display=v==="live"?"":"none";
+  document.getElementById("helpView").style.display=v==="help"?"":"none";
+  if(v==="help") renderHelp();
   if(v==="bt"&&!bt) loadBt();
   if(v==="live"&&!lv) loadLive();
 }
@@ -261,14 +281,136 @@ async function loadLive(){
     <div class="kpi"><b>${s.profit_factor??"—"}</b><span>Profit Factor</span></div>`;
   const P=lv.positions||[], tag=x=>`<span class="sig ${ST[x.status]?.[1]||"NONE"}">${ST[x.status]?.[0]||x.status}</span>`;
   const op=P.filter(x=>x.status==="OPEN"||x.status==="PENDING").sort((a,b)=>b.signal_time.localeCompare(a.signal_time));
-  document.getElementById("lvOpen").innerHTML=op.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${tag(x)}</td>
+  document.getElementById("lvOpen").innerHTML=op.map(x=>`<tr class="row" onclick="lvToggle(this,'${esc(x.ticker)}',${x.fill??x.entry},${x.stop},${x.targets[0]},10)"><td><b>${esc(x.ticker)}</b> <small style="color:var(--mut)">📈</small></td><td>${tag(x)}</td>
     <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}${x.status==="PENDING"?" <small style='color:var(--watch)'>(לימיט)</small>":""}</td>
     <td style="color:var(--sell)">${x.stop}</td><td>${x.targets[0]}</td><td>${x.last_price??"—"}</td>
     <td>${x.open_pct!=null?sg(x.open_pct,"%"):"—"}</td><td>${x.open_r!=null?sg(x.open_r):"—"}</td></tr>`).join("")||`<tr><td colspan="10" style="color:var(--mut)">אין עסקאות פתוחות</td></tr>`;
   const cl=P.filter(x=>!["OPEN","PENDING"].includes(x.status)).sort((a,b)=>(b.exit_date||"").localeCompare(a.exit_date||""));
-  document.getElementById("lvClosed").innerHTML=cl.map(x=>`<tr><td><b>${esc(x.ticker)}</b></td><td>${tag(x)}</td>
+  document.getElementById("lvClosed").innerHTML=cl.map(x=>`<tr class="row" onclick="lvToggle(this,'${esc(x.ticker)}',${x.fill??x.entry},${x.stop},${x.targets[0]},10)"><td><b>${esc(x.ticker)}</b> <small style="color:var(--mut)">📈</small></td><td>${tag(x)}</td>
     <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}</td><td>${x.exit??"—"}</td><td>${x.exit_date??"—"}</td>
     <td>${x.pct!=null?sg(x.pct,"%"):"—"}</td><td>${x.r!=null?sg(x.r):"—"}</td><td>${esc(x.reason||"")}</td></tr>`).join("")||`<tr><td colspan="10" style="color:var(--mut)">עדיין אין עסקאות סגורות</td></tr>`;
+}
+/* ---------- price chart ---------- */
+const CH={}, CHLV={};
+let mktOpen=false;
+function chartBox(t,lv){CHLV[t]=lv||[];return `<div class="chart" data-t="${esc(t)}"><span style="color:var(--mut);font-size:13px">טוען גרף…</span></div>`}
+function hydrate(){document.querySelectorAll(".chart[data-t]:not([data-done])").forEach(async el=>{
+  el.dataset.done=1; const t=el.dataset.t;
+  try{ if(!CH[t]){const r=await fetch("charts/"+encodeURIComponent(t)+".json?"+(data?.generated||"")); if(!r.ok) throw 0; CH[t]=await r.json();}
+       el.innerHTML=drawChart(CH[t],CHLV[t]||[]);}
+  catch(e){el.innerHTML='<span style="color:var(--mut);font-size:13px">הגרף יופיע אחרי הסריקה הבאה.</span>'}
+});}
+function toggleMkt(){mktOpen=!mktOpen; const el=document.getElementById("mktChart");
+  el.style.display=mktOpen?"":"none";
+  if(mktOpen&&!el.innerHTML){const m=data.market||{}; el.innerHTML=chartBox(m.symbol||"QQQ",[]); hydrate();}
+  render();}
+function lvToggle(tr,t,e,st,tg){const n=tr.nextElementSibling;
+  if(n&&n.classList.contains("det")){n.remove();return}
+  const row=document.createElement("tr"); row.className="det";
+  row.innerHTML=`<td colspan="10">${chartBox(t,[{v:e,c:"#4c8dff",n:"כניסה"},{v:st,c:"#ef5050",n:"סטופ"},{v:tg,c:"#1fbf75",n:"יעד 2R"}])}</td>`;
+  tr.after(row); hydrate();}
+function drawChart(j,lv){
+  const W=800,H=290,L=8,R=62,T=12,B=26, N=j.c.length;
+  const vals=[...j.c,...j.s50,...j.s200,...lv.map(x=>x.v)].filter(v=>v!=null);
+  let lo=Math.min(...vals), hi=Math.max(...vals); const pad=(hi-lo)*0.04||1; lo-=pad; hi+=pad;
+  const X=i=>L+(W-L-R)*i/(N-1), Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+  const line=(a,col,w)=>{let d="",on=false; a.forEach((v,i)=>{if(v==null){on=false;return} d+=(on?"L":"M")+X(i).toFixed(1)+" "+Y(v).toFixed(1); on=true}); return `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`};
+  let g="";
+  for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4, y=Y(v); g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#26304a"/><text x="${W-R+6}" y="${y+4}" fill="#8b96ad" font-size="12">${v.toFixed(v<20?2:0)}</text>`}
+  let pm="";
+  j.d.forEach((d,i)=>{if(i&&d.slice(5,7)!==j.d[i-1].slice(5,7)){const x=X(i); g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="#1c2438"/><text x="${x+3}" y="${H-8}" fill="#8b96ad" font-size="12">${d.slice(5,7)}/${d.slice(2,4)}</text>`}});
+  let lvs=lv.map(x=>{const y=Y(x.v); return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${x.c}" stroke-dasharray="6 4" stroke-width="1.3"/><rect x="${W-R+2}" y="${y-9}" width="${R-4}" height="18" rx="4" fill="${x.c}"/><text x="${W-R+6}" y="${y+4}" fill="#fff" font-size="12">${x.v}</text>`}).join("");
+  let cross="";
+  for(let i=1;i<N;i++){const a=j.s50[i-1],b=j.s200[i-1],c=j.s50[i],d=j.s200[i]; if([a,b,c,d].includes(null)) continue;
+    if(a<=b&&c>d) cross+=`<circle cx="${X(i)}" cy="${Y(c)}" r="7" fill="#e6b422" stroke="#0f1420" stroke-width="2"><title>צלב זהב ${j.d[i]}</title></circle>`;
+    if(a>=b&&c<d) cross+=`<circle cx="${X(i)}" cy="${Y(c)}" r="7" fill="#ef5050" stroke="#0f1420" stroke-width="2"><title>צלב מוות ${j.d[i]}</title></circle>`;}
+  const last=j.c[N-1], ly=Y(last);
+  const id="c"+Math.random().toString(36).slice(2,8);
+  const svg=`<svg id="${id}" viewBox="0 0 ${W} ${H}" onpointermove="chHover(event,'${id}')" onpointerleave="chHover(null,'${id}')">${g}${lvs}
+    ${line(j.s200,"#f08c3a",2)}${line(j.s50,"#4c8dff",2)}${line(j.c,"#e6eaf2",1.6)}${cross}
+    <rect x="${W-R+2}" y="${ly-9}" width="${R-4}" height="18" rx="4" fill="#e6eaf2"/><text x="${W-R+6}" y="${ly+4}" fill="#0f1420" font-size="12">${last}</text>
+    <g class="hv" style="display:none"><line y1="${T}" y2="${H-B}" stroke="#8b96ad" stroke-dasharray="3 3"/><rect y="${T}" width="200" height="66" rx="6" fill="#0f1420" stroke="#26304a"/><text font-size="12" fill="#e6eaf2"></text></g></svg>`;
+  CH["_"+id]={j,X,W,L,R,N};
+  const fv=a=>a[N-1]!=null?a[N-1]:"—";
+  return svg+`<div class="lg"><span><i style="background:#e6eaf2"></i>מחיר</span><span><i style="background:#4c8dff"></i>SMA50 (${fv(j.s50)})</span><span><i style="background:#f08c3a"></i>SMA200 (${fv(j.s200)})</span>${lv.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join("")}<span>🟡 צלב זהב · 🔴 צלב מוות</span></div>
+  <div class="lg" style="margin-top:2px">מגמה בריאה: המחיר (לבן) מעל הכחול, הכחול מעל הכתום, ושניהם עולים.</div>`;
+}
+function chHover(ev,id){const s=document.getElementById(id); if(!s) return; const k=CH["_"+id], g=s.querySelector(".hv");
+  if(!ev){g.style.display="none";return}
+  const p=s.createSVGPoint(); p.x=ev.clientX; p.y=ev.clientY; const q=p.matrixTransform(s.getScreenCTM().inverse());
+  const i=Math.max(0,Math.min(k.N-1,Math.round((q.x-k.L)/(k.W-k.L-k.R)*(k.N-1)))), x=k.X(i);
+  g.style.display=""; const ln=g.querySelector("line"); ln.setAttribute("x1",x); ln.setAttribute("x2",x);
+  const bx=x>k.W/2?x-210:x+10, r=g.querySelector("rect"), t=g.querySelector("text"); r.setAttribute("x",bx);
+  t.innerHTML=[k.j.d[i],"מחיר "+k.j.c[i],"SMA50 "+(k.j.s50[i]??"—"),"SMA200 "+(k.j.s200[i]??"—")].map((v,n)=>`<tspan x="${bx+10}" y="${30+n*15}">${v}</tspan>`).join("");
+}
+
+/* ---------- how it works ---------- */
+function renderHelp(){
+  const t=data?.thresholds||{}, r0=(data?.results||[])[0];
+  const rules=r0?r0.buy_rules.filter(x=>x.points).map(x=>`<tr><td>${esc(x.desc)}</td><td style="text-align:center">${sg(x.points)}</td></tr>`).join(""):"";
+  const A=(e,w,d)=>`<tr><td style="font-size:18px;text-align:center">${e}</td><td><b>${w}</b></td><td>${d}</td></tr>`;
+  document.getElementById("helpBody").innerHTML=`
+  <h3>המערכת בארבעה שלבים</h3>
+  <div class="flow">
+    <div><b>1. נתונים</b>כל שעה בימי מסחר: מחירים מ-Yahoo למניות ה-NASDAQ-100, ועוד עד 150 מועמדות שהסריקה הלילית של כל הנאסד"ק מצאה.</div>
+    <div><b>2. ציון 0–100</b>כל מניה נבדקת מול חוקים של ממוצעים, מומנטום וחוזק יחסי. כל חוק שמתקיים מוסיף נקודות.</div>
+    <div><b>3. מסננים</b>גם ציון גבוה לא מספיק אם השוק חלש, אם יש דוח רבעוני קרוב או אם התיק מלא.</div>
+    <div><b>4. תוצאה</b>התראה בטלגרם, שורה בדשבורד ועסקה מדומה במעקב החי, שבודק אם השיטה עובדת באמת.</div>
+  </div>
+  <h3>מה הציון אומר</h3>
+  <table><tbody>
+    <tr><td><span class="sig BUY">קנייה</span></td><td>ציון ${t.buy??75} ומעלה, וכל המסננים עברו. יש תוכנית: כניסה, סטופ ויעד.</td></tr>
+    <tr><td><span class="sig WATCH">מעקב</span></td><td>ציון ${t.watch??65} ומעלה, או קנייה שנחסמה על ידי מסנן. מועמדת לעתיד, לא לקנות עכשיו.</td></tr>
+    <tr><td><span class="sig SELL">מכירה</span></td><td>ציון מכירה ${t.sell??60} ומעלה: המגמה נשברה. רלוונטי רק אם המניה אצלך.</td></tr>
+  </tbody></table>
+  ${rules?`<h3>מאיפה מגיעות הנקודות (המשקלים הנוכחיים)</h3><table><thead><tr><th>חוק</th><th>נקודות</th></tr></thead><tbody>${rules}</tbody></table>`:""}
+  <h3>שלושת המסננים</h3>
+  <table><tbody>
+    <tr><td>🐻 <b>שוק חלש</b></td><td>כש-QQQ מתחת לממוצע 200 הימים, אין קניות חדשות. בבקטסט זה הוריד את הירידה המקסימלית בכרבע. הפס בראש מסך הסריקה מראה כמה חסר.</td></tr>
+    <tr><td>📅 <b>דוח רבעוני</b></td><td>אם יש דוח בחמשת הימים הקרובים, הכניסה נדחית. דוח יכול לפתוח פער מחיר מעבר לסטופ.</td></tr>
+    <tr><td>💼 <b>תיק מלא</b></td><td>עד 10 עסקאות פתוחות ועד 3 באותו סקטור, כדי לא לשים את כל הביצים בסל אחד.</td></tr>
+  </tbody></table>
+  <h3>מקרא התראות הטלגרם</h3>
+  <table><thead><tr><th></th><th>התראה</th><th>מה לעשות</th></tr></thead><tbody>
+    ${A("🟢","איתות קנייה","לפתוח את המניה בדשבורד, להסתכל על הגרף ולעבור על הצ'ק ליסט למטה. כניסה רק עם סטופ.")}
+    ${A("🔴","איתות מכירה","רלוונטי רק אם המניה אצלך: המגמה נשברה.")}
+    ${A("🐻 / 🐂","מסנן השוק הופעל / הוסר","🐂 היא ההתראה החשובה: מכאן חוזרים איתותי קנייה.")}
+    ${A("🌟","צלב זהב במניה","מידע לרשימת מעקב, לא איתות קנייה. ממוצע 50 חצה מעל ממוצע 200.")}
+    ${A("🌟🌟 / 💀","צלב זהב / מוות ב-QQQ","שינוי מגמה בכל השוק. רקע, לא פעולה.")}
+    ${A("📥 ⌛","לימיט בוצע / בוטל (מעקב חי)","עסקה מדומה נכנסה, או שהמחיר לא ירד לכניסה תוך 10 ימים.")}
+    ${A("📈","רווח 1R (מעקב חי)","מכאן יוצאים אם המחיר נסגר מתחת ל-SMA50. שקול להזיז סטופ לכניסה.")}
+    ${A("⚠️ 🔔","מתקרבת לסטופ / ליעד","לעקוב מקרוב. לא חובה לעשות כלום.")}
+    ${A("🎯 🛑 ↩️","יעד / סטופ / יציאה","העסקה המדומה נסגרה. התוצאה נכנסת לסטטיסטיקה.")}
+    ${A("💼","העסקאות שלך","התראות על הפוזיציות האמיתיות שהגדרת. נשלחות רק אליך.")}
+    ${A("🔑","קניית מנהלים (SEC)","מנהל קנה מכספו. סימן חיובי, לא איתות. 🔑🔑 = כמה מנהלים יחד.")}
+    ${A("📄","דיווח מהותי 8-K","אירוע בחברה: הסכם, רכישה, החלפת מנכ\"ל. לקרוא את השורה \"מה כתוב בדיווח\".")}
+    ${A("🦈","משקיע אקטיביסטי (13D)","גוף שעבר 5% ורוצה שינוי. לפעמים מקדים עלייה.")}
+    ${A("📅","סיכום שבועי","כל שבת, אחרי סגירת המסחר של שישי: מצב השוק, מה קרה השבוע ותוצאות המעקב החי.")}
+    ${A("❌ ⚠️ ✅","בריאות המערכת","הסריקה נכשלה, הנתונים לא מתעדכנים, או שהכול חזר לתקינות.")}
+  </tbody></table>
+  <h3>צ'ק ליסט לפני קנייה</h3>
+  <ol class="chk">
+    <li>הפס בראש המסך ירוק (🐂)?</li>
+    <li>בגרף: המחיר מעל הקו הכחול, והכחול מעל הכתום?</li>
+    <li>אין דוח רבעוני בשבוע הקרוב? (מופיע בפרטי המניה)</li>
+    <li>הכניסה היא "שוק" או לימיט? בלימיט מחכים שהמחיר ירד למחיר הכניסה.</li>
+    <li>הסטופ מוגדר אצל הברוקר מיד עם הכניסה.</li>
+    <li>גודל העסקה: הפסד עד הסטופ לא יעלה על 1% מהתיק.</li>
+    <li>יש כבר 3 מניות מאותו סקטור? אז לוותר.</li>
+  </ol>
+  <h3>מילון מונחים</h3>
+  <table><tbody>
+    <tr><td><b>SMA50 / SMA200</b></td><td>ממוצע מחירי הסגירה של 50 / 200 הימים האחרונים. כחול וכתום בגרף.</td></tr>
+    <tr><td><b>צלב זהב / מוות</b></td><td>SMA50 חוצה מעל / מתחת ל-SMA200. נקודה צהובה / אדומה בגרף.</td></tr>
+    <tr><td><b>R</b></td><td>יחידת סיכון: המרחק בין הכניסה לסטופ. ‎+2R = רווח פי 2 מהסיכון, ‎−1R = נגיעה בסטופ.</td></tr>
+    <tr><td><b>ATR</b></td><td>התנודה היומית הממוצעת של המניה. הסטופ נקבע לפיו: מניה תנודתית מקבלת סטופ רחוק יותר.</td></tr>
+    <tr><td><b>RSI</b></td><td>מדד 0–100 לכמה המניה "רצה". מעל 75 נחשב חם מדי ומוריד נקודות.</td></tr>
+    <tr><td><b>MACD</b></td><td>מדד מומנטום: האם הקצב של העלייה מתגבר.</td></tr>
+    <tr><td><b>לימיט</b></td><td>פקודה שמתבצעת רק במחיר שקבעת או נמוך ממנו. משמשת כשהמניה רחוקה מדי מ-SMA50.</td></tr>
+    <tr><td><b>Profit Factor</b></td><td>סך הרווחים חלקי סך ההפסדים. מעל 1.5 זה טוב.</td></tr>
+    <tr><td><b>בקטסט</b></td><td>הרצת החוקים על 3 שנות עבר. מראה אם השיטה הייתה עובדת, אבל עבר לא מבטיח עתיד.</td></tr>
+    <tr><td><b>מעקב חי</b></td><td>עסקאות מדומות על כל איתות מעכשיו והלאה. המבחן האמין ביותר, אחרי כ-30 עסקאות סגורות.</td></tr>
+  </tbody></table>`;
 }
 load();
 </script>

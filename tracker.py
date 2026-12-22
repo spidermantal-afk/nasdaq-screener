@@ -268,6 +268,11 @@ def main():
         if p["status"] in ACTIVE and p["ticker"] not in sectors:
             sector_of(p["ticker"], sectors)
     cmsgs = cross_alerts(data, res)
+    wk = None
+    try:
+        wk = weekly(data, res, force=os.getenv("FORCE_WEEKLY") == "1")
+    except Exception as e:
+        print("weekly summary failed:", e, file=sys.stderr)
     data.update(updated=now(), summary=summary(pos), positions=pos, skipped_now=skipped)
     TRACK.parent.mkdir(parents=True, exist_ok=True)
     json.dump(data, open(TRACK, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
@@ -275,6 +280,58 @@ def main():
     print(f"new: {new} · events: {[(e, p['ticker']) for e, p in events]} · {data['summary']}")
     alert(events)
     send_plain(cmsgs)
+    if wk:
+        send_plain([wk])
+
+
+def weekly(data, res, force=False):
+    """Weekly summary message – once a week, on Saturday (or Sunday if Saturday was missed)."""
+    from datetime import timedelta
+    t = datetime.now(TZ)
+    key = "%d-W%02d" % t.isocalendar()[:2]
+    if not force and (t.weekday() not in (5, 6) or data.get("weekly_sent") == key):
+        return None
+    since = (t - timedelta(days=7)).strftime("%Y-%m-%d")
+    pos = data["positions"]
+    try:
+        import notify
+        mline = notify.market_line(res.get("market"))
+    except Exception:
+        mline = ""
+    new = [p for p in pos if p["signal_date"] >= since]
+    closed = [p for p in pos if p["status"] in ("WIN", "LOSS", "EXIT") and (p.get("exit_date") or "") >= since]
+    expired = [p for p in pos if p["status"] == "EXPIRED" and (p.get("exit_date") or "") >= since]
+    op = sorted([p for p in pos if p["status"] == "OPEN" and p.get("open_r") is not None], key=lambda p: -p["open_r"])
+    s = summary(pos)
+    L = [f"📅 <b>סיכום שבועי · סורק NASDAQ</b>\n{since} עד {t.strftime('%Y-%m-%d')}"]
+    if mline:
+        L.append(mline)
+    L.append(f"🆕 איתותי קנייה חדשים השבוע: <b>{len(new)}</b>" + (f" ({', '.join(p['ticker'] for p in new[:12])})" if new else ""))
+    if closed:
+        L.append("✅ נסגרו השבוע:\n" + "\n".join(
+            f"• {p['ticker']} {p['r']:+}R ({p['pct']:+}%) · {p.get('reason', '')}" for p in closed[:12]))
+    else:
+        L.append("✅ לא נסגרו עסקאות השבוע")
+    if expired:
+        L.append(f"⌛ לימיט שבוטל (לא הגיע למחיר): {', '.join(p['ticker'] for p in expired)}")
+    if op:
+        L.append(f"📂 פתוחות עכשיו: <b>{len(op)}</b> · R פתוח {s['open_r']:+}\n"
+                 f"   הכי טובה: {op[0]['ticker']} {op[0]['open_r']:+}R · הכי חלשה: {op[-1]['ticker']} {op[-1]['open_r']:+}R")
+    if s["closed"]:
+        L.append(f"📊 <b>מצטבר מאז {str(data.get('started', ''))[:10]}</b>: {s['closed']} סגורות · הצלחה {s['win_rate']}% · "
+                 f"R ממוצע {s['avg_r']:+} · סה\"כ {s['total_r']:+}R" + (f" · PF {s['profit_factor']}" if s["profit_factor"] else ""))
+        if s["closed"] < 30:
+            L.append(f"<i>עדיין מוקדם לשפוט: יש {s['closed']} עסקאות סגורות, וצריך בערך 30</i>")
+    else:
+        L.append("📊 עדיין אין עסקאות סגורות במעקב החי")
+    watch = sorted([r for r in res.get("results", []) if r["signal"] == "WATCH"], key=lambda r: -r["buy_score"])[:3]
+    if watch:
+        L.append("🟡 הכי קרובות לקנייה: " + ", ".join(f"{r['ticker']} ({r['buy_score']})" for r in watch))
+    url = os.getenv("PAGES_URL", "")
+    if url:
+        L.append(f'🔗 <a href="{url}">לדשבורד</a>')
+    data["weekly_sent"] = key
+    return "\n\n".join(L)
 
 
 def send_plain(msgs):

@@ -180,6 +180,28 @@ def load_names():
         return {}
 
 
+def write_charts(data, tickers, folder, days=180):
+    """Small per-stock price files for the dashboard chart: close, SMA50, SMA200 for the last ~9 months."""
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    n = 0
+    for t in tickers:
+        df = data.get(t)
+        if df is None or "Close" not in df:
+            continue
+        try:
+            c = df["Close"].dropna()
+            s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+            c, s50, s200 = c.iloc[-days:], s50.iloc[-days:], s200.iloc[-days:]
+            r2 = lambda s: [None if pd.isna(v) else round(float(v), 2) for v in s]
+            json.dump({"d": [str(d.date()) for d in c.index], "c": r2(c), "s50": r2(s50), "s200": r2(s200)},
+                      open(folder / f"{t}.json", "w", encoding="utf-8"), separators=(",", ":"))
+            n += 1
+        except Exception as e:
+            print(f"chart {t}: {e}", file=sys.stderr)
+    print(f"charts: {n} files → {folder}")
+
+
 def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     out_path = Path(out_path)
     cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8"))
@@ -245,6 +267,11 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                "scanned": len(syms), "analyzed": len(results), "market": market,
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    if not full:
+        try:
+            write_charts(data, [r["ticker"] for r in results] + [bench_sym], out_path.parent / "charts")
+        except Exception as e:
+            print("charts failed:", e, file=sys.stderr)
     if full:
         min_score = cfg["thresholds"]["watch"] - 10   # also near the threshold – could cross it during the day
         base = set(load_universe(cfg, "ndx100"))
