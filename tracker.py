@@ -206,6 +206,8 @@ def cross_alerts(data, res):
                 line += f"\n⏸️ {r['blocked']}"
             if r.get("plan") and r["signal"] == "BUY":
                 line += f"\nכניסה {r['plan']['entry']} · סטופ {r['plan']['stop']}"
+            else:
+                line += "\n<i>ℹ️ מידע לרשימת מעקב, לא איתות קנייה</i>"
             msgs.append(line)
     if first:
         print(f"cross: first run – saved the state of {len(st['state'])} stocks, no alerts")

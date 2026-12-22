@@ -211,15 +211,18 @@ def money(v):
     return f"${v / 1e6:.1f}M" if v >= 1e6 else f"${v / 1e3:.0f}K"
 
 
+WATCH_NOTE = "\n<i>ℹ️ מידע לרשימת מעקב, לא איתות קנייה</i>"
+
+
 def score_line(tk, res):
     r = res.get(tk)
     if not r:
-        return "📊 לא בסריקה"
+        return "📊 לא בסריקה" + WATCH_NOTE
     s = f'📊 ציון במערכת: {r["buy_score"]} · {dict(BUY="קנייה", WATCH="מעקב", SELL="מכירה").get(r["signal"], "ללא איתות")}'
     if r.get("plan"):
         p = r["plan"]
         s += f' · כניסה {p["entry"]} · סטופ {p["stop"]}'
-    return s
+    return s + WATCH_NOTE
 
 
 def main():
@@ -230,12 +233,20 @@ def main():
     # companies whose 8-Ks are routine (e.g. Strategy's weekly bitcoin purchases) – no 8-K alert,
     # insider buys and 13D still alert. Change in config.yaml under sec: ignore_8k
     ignore_8k = {str(t).upper() for t in scfg.get("ignore_8k", ["MSTR"])}
+    # filing alerts only for stocks with a score of at least min_score (default 55) – stocks you hold always get them
+    min_score = int(scfg.get("min_score", 55))
+    held = {str(t).upper() for t in ((cfg.get("notify") or {}).get("holdings") or [])}
+
+    def relevant(tk):
+        r = res_all.get(tk)
+        return tk in held or (r is not None and r.get("buy_score", 0) >= min_score)
 
     from scanner import load_universe
     universe = set(load_universe(cfg))
     res = {}
     if RESULTS.exists():
         res = {r["ticker"]: r for r in json.load(open(RESULTS, encoding="utf-8"))["results"]}
+    res_all = res
 
     tick_map = json.loads(get("https://www.sec.gov/files/company_tickers.json", agent))
     cik2tk = {str(v["cik_str"]): v["ticker"].upper() for v in tick_map.values() if v["ticker"].upper() in universe}
@@ -268,7 +279,7 @@ def main():
             continue
         state["buys"].append(dict(ticker=tk, owner=owner, role=role, value=round(val),
                                   date=max(d for d, _, _ in buys), acc=it["acc"]))
-        if first or val < min_buy:
+        if first or val < min_buy or not relevant(tk):
             continue
         cutoff = (now - timedelta(days=14)).strftime("%Y-%m-%d")
         recent_buys = [b for b in state["buys"] if b["ticker"] == tk and b["date"] >= cutoff]
@@ -288,7 +299,7 @@ def main():
         items = sorted(set(re.findall(r"Item (\d\.\d\d)", it["summary"])))
         important = [i for i in items if i in ITEMS_8K]
         tk = cik2tk[it["cik"]]
-        if first or not important or tk in ignore_8k:
+        if first or not important or tk in ignore_8k or not relevant(tk):
             continue
         try:
             summ = summarize_8k(it, important, agent)
@@ -308,9 +319,9 @@ def main():
             if it["role"] != "Subject" or it["cik"] not in cik2tk or not it["acc"] or it["acc"] in seen:
                 continue
             seen.add(it["acc"])
-            if first:
-                continue
             tk = cik2tk[it["cik"]]
+            if first or not relevant(tk):
+                continue
             who = filers.get(it["acc"])
             msgs.append(f"🦈 <b>משקיע אקטיביסטי עבר 5%: {tk}</b> ({it['form']})"
                         + (f"\nהמשקיע: <b>{who}</b>" if who else "")
