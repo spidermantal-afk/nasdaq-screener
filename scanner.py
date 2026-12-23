@@ -324,6 +324,7 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
     except Exception as e:
         print("market status failed:", e, file=sys.stderr)
     payload = {"generated": datetime.now(ZoneInfo("Asia/Jerusalem")).strftime("%Y-%m-%d %H:%M"),
+               "generated_utc": datetime.now(ZoneInfo("UTC")).strftime("%Y-%m-%dT%H:%M:%SZ"),
                "scanned": len(syms), "analyzed": len(results), "market": market, "young": young, "data_source": DATA_SOURCE or None,
                "thresholds": cfg["thresholds"], "results": results}
     json.dump(payload, open(out_path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)

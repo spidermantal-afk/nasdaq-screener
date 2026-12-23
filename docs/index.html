@@ -147,8 +147,7 @@ function esc(s){return String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;","
 
 async function load(){
   const r=await fetch("results.json?"+Date.now()); data=await r.json();
-  document.getElementById("meta").textContent=data.generated
-     ?`עודכן ${data.generated} · ${data.analyzed} מניות נותחו`:"אין עדיין תוצאות. הסריקה הראשונה תרוץ הערב";
+  updMeta();
   if(data.error) document.getElementById("meta").textContent+=" · שגיאה: "+data.error;
   if(firstLoad){firstLoad=false; if(!(data.results||[]).some(r=>r.signal==="BUY")) filter="WATCH";}
   render();
@@ -432,6 +431,29 @@ function renderHelp(){
     <tr><td><b>מעקב חי</b></td><td>עסקאות מדומות על כל איתות מעכשיו והלאה. המבחן האמין ביותר, אחרי כ-30 עסקאות סגורות.</td></tr>
   </tbody></table>`;
 }
+/* ---------- freshness: "updated X minutes ago · next scan ~HH:MM" ---------- */
+function nextScan(from){            // cron: "7 * * * 1-5" and "7 0-1 * * 6" (UTC)
+  const d=new Date(from); d.setUTCSeconds(0,0);
+  d.setUTCMinutes(7); if(d<=from) d.setUTCHours(d.getUTCHours()+1);
+  for(let i=0;i<80;i++){const w=d.getUTCDay(),h=d.getUTCHours();
+    if((w>=1&&w<=5)||(w===6&&h<=1)) return d; d.setUTCHours(h+1);}
+  return null;}
+function updMeta(){
+  const el=document.getElementById("meta"); if(!el) return;
+  if(!data||!data.generated){el.textContent="אין עדיין תוצאות. הסריקה הראשונה תרוץ הערב";return}
+  const now=new Date(), g=data.generated_utc?new Date(data.generated_utc):null;
+  let age="", warn=false;
+  if(g){const m=Math.max(0,Math.round((now-g)/60000));
+    age=m<1?"עכשיו":m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.floor(m/60)} שע׳ ו־${m%60} דק׳`:`לפני ${Math.floor(m/1440)} ימים`;
+    const ns=nextScan(g); warn=ns&&now-ns>20*60000;}
+  const ns=nextScan(now), tz={timeZone:"Asia/Jerusalem"};
+  const same=ns&&ns.toLocaleDateString("he-IL",tz)===now.toLocaleDateString("he-IL",tz);
+  const nsTxt=ns?(same?"":ns.toLocaleDateString("he-IL",{...tz,weekday:"long"})+" ")+ns.toLocaleTimeString("he-IL",{...tz,hour:"2-digit",minute:"2-digit"}):"";
+  el.innerHTML=`עודכן ${esc(data.generated)}${age?` <b style="color:${warn?"var(--watch)":"inherit"}">(${age})</b>`:""} · ${data.analyzed} מניות נותחו`
+    +(nsTxt?` · הסריקה הבאה בערך ב־${nsTxt}`:"")
+    +(warn?` · <span style="color:var(--watch)">⚠️ הסריקה מתעכבת</span>`:"");
+}
+setInterval(updMeta,60000);
 load();
 </script>
 </body>
