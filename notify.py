@@ -435,7 +435,7 @@ def main(test=False):
         send(f"✅ <b>סורק NASDAQ: סריקה ידנית הושלמה</b>\n"
              f"קנייה: {cnt['BUY']} · מעקב: {cnt['WATCH']} · מכירה: {cnt['SELL']}\n"
              f"מניות בקנייה: {buys}\n" + (market_line(cur.get("market")) + "\n" if cur.get("market") else "")
-             + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat)
+             + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat, _expand=False)   # only to you
     prev = previous(url)
     flipped_up = False
     m_new, m_old = cur.get("market"), (prev or {}).get("market")
