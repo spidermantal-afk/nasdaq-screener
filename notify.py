@@ -301,6 +301,78 @@ def daily_digest(cur, st, url, force=False):
     return "\n\n".join(L)
 
 
+def _sector(t, cache):
+    if t not in cache:
+        try:
+            import yfinance as yf
+            cache[t] = yf.Ticker(t).info.get("sector") or "Unknown"
+        except Exception:
+            cache[t] = "Unknown"
+    return cache[t]
+
+
+def top_picks(cur, n=10, per_sector=3):
+    """Best BUYs when the market filter lifts: by score, then 3-month strength vs QQQ; max 3 per sector."""
+    try:
+        cache = json.load(open(BASE / "docs" / "tracking.json", encoding="utf-8")).get("sectors", {})
+    except Exception:
+        cache = {}
+    buys = sorted([r for r in cur["results"] if r["signal"] == "BUY" and r.get("plan")],
+                  key=lambda r: (-r["buy_score"], -(r.get("rs_pct") or -999)))
+    picks, per, skipped = [], {}, 0
+    for r in buys:
+        if len(picks) >= n:
+            break
+        sec = _sector(r["ticker"], cache)
+        if sec != "Unknown" and per.get(sec, 0) >= per_sector:
+            skipped += 1
+            continue
+        per[sec] = per.get(sec, 0) + 1
+        picks.append((r, sec))
+    return picks, len(buys), skipped
+
+
+def flip_message(cur, url, personal=False):
+    picks, total, skipped = top_picks(cur)
+    m = cur.get("market") or {}
+    L = [f"🐂 <b>מסנן השוק הוסר: {len(picks)} המועמדות המובילות</b>",
+         f"<b>מה קרה:</b> QQQ עלה מעל ממוצע 200 הימים ({m.get('price')} מול {m.get('sma200')}). "
+         f"מהיום המערכת שוב נותנת איתותי קנייה, ו־<b>{total}</b> מניות עברו לקנייה בבת אחת.",
+         "<b>מה הרשימה הזו:</b> אי אפשר להיכנס לכולן. התיק מוגבל ל־10 עסקאות ול־3 מאותו סקטור, "
+         f"אז אלה {len(picks)} המניות עם הציון הכי גבוה. בציון שווה קודמת המניה שעלתה יותר מ־QQQ ב־3 החודשים האחרונים."]
+    rows, total_val = [], 0.0
+    for i, (r, sec) in enumerate(picks, 1):
+        p = r["plan"]
+        row = (f"{i}. <b>{r['ticker']}</b>{_nm(r)} · ציון {r['buy_score']}"
+               + (f" · {r['rs_pct']:+}% מול QQQ" if r.get("rs_pct") is not None else "")
+               + f"\n   {'כניסה עכשיו' if p.get('entry_type') == 'NOW' else 'לימיט'} {p['entry']} · סטופ {p['stop']} · יעד {p['targets'][0]}"
+               + (f" · {sec}" if sec != "Unknown" else ""))
+        if personal:
+            sz = sizing_line(r)
+            if sz and "כמות" in sz:
+                row += "\n   💰 " + sz.split("<b>כמות: ")[1].split("</b>")[0]
+                total_val += int(sz.split("<b>כמות: ")[1].split(" ")[0].replace(",", "")) * p["entry"]
+        rows.append(row)
+    L.append("\n".join(rows) if rows else "אין כרגע מניות עם תוכנית כניסה.")
+    try:
+        acct = float(str(os.getenv("ACCOUNT_SIZE", "")).replace(",", "").replace("$", "") or 0)
+    except ValueError:
+        acct = 0
+    if personal and acct and total_val > acct:
+        L.append(f"💰 <b>שים לב:</b> הכמויות מחושבות לכל עסקה בנפרד. כל הרשימה יחד = ${total_val:,.0f}, "
+                 f"פי {total_val / acct:.1f} מהתיק. בחר רק חלק מהמניות, לפי הסדר")
+    L.append("<b>איך להשתמש:</b>\n"
+             "• לא חייבים להיכנס לכולן ביום אחד. השוק רק התהפך, וזה יכול להתהפך בחזרה\n"
+             "• לפני כל כניסה: להסתכל על הגרף בדשבורד ולוודא שאין דוח רבעוני השבוע\n"
+             "• \"לימיט\" = לחכות שהמחיר ירד למחיר הכניסה. לא לרדוף אחרי המניה\n"
+             "• סטופ אצל הברוקר מיד עם הכניסה")
+    rest = total - len(picks)
+    if rest > 0:
+        L.append(f"עוד {rest} מניות בקנייה" + (f" (על {skipped} מהן דילגנו בגלל מגבלת הסקטור)" if skipped else "")
+                 + " מופיעות בדשבורד" + (f': <a href="{url}">לדשבורד</a>' if url else ""))
+    return "\n\n".join(L)
+
+
 def sizing_line(r):
     """Shares to buy for the user's own account (Secret ACCOUNT_SIZE). Sent only to the Secret chat, never logged."""
     try:
@@ -354,14 +426,25 @@ def main(test=False):
              f"מניות בקנייה: {buys}\n" + (market_line(cur.get("market")) + "\n" if cur.get("market") else "")
              + (f'<a href="{url}">לדשבורד</a>' if url else ""), token, chat)
     prev = previous(url)
+    flipped_up = False
     m_new, m_old = cur.get("market"), (prev or {}).get("market")
     if m_new and m_old and m_new["weak"] != m_old["weak"]:
         if m_new["weak"]:
             send("🐻 <b>מסנן השוק הופעל</b>\nQQQ ירד מתחת לממוצע 200 הימים. לא נכנסים לעסקאות חדשות עד שהמגמה תתהפך.\n"
                  + market_line(m_new), token, chat)
         else:
-            send("🐂 <b>מסנן השוק הוסר!</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי קנייה חוזרים לפעול.\n"
-                 + market_line(m_new), token, chat)
+            flipped_up = True
+            try:
+                personal_ids = [x.strip() for x in str(chat).split(",") if x.strip()]
+                for c in personal_ids:
+                    send(flip_message(cur, url, personal=True), token, c, _expand=False)
+                for c in extra_chat_ids():
+                    if c not in personal_ids:
+                        send(flip_message(cur, url), token, c, _expand=False)
+            except Exception as e:
+                print("flip message failed:", e, file=sys.stderr)
+                send("🐂 <b>מסנן השוק הוסר!</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי קנייה חוזרים לפעול.\n"
+                     + market_line(m_new), token, chat)
     ds_new, ds_old = (cur.get("data_source") or {}).get("backup"), ((prev or {}).get("data_source") or {}).get("backup")
     if prev is not None and bool(ds_new) != bool(ds_old):
         send(f"⚠️ <b>Yahoo לא זמין</b>: הנתונים הגיעו ממקור גיבוי ({ds_new}). המחירים הם מחירי סגירה יומיים, בלי פרה ואפטר."
@@ -402,6 +485,8 @@ def main(test=False):
             msgs.append(f"⚠️ <b>{r['ticker']}</b> (מוחזקת) נשברה מתחת ל-SMA50 ({r['sma50']}) · מחיר {r['price']}")
 
     buys = [m for m in msgs if m.startswith("🟢")]
+    if flipped_up:
+        buys = []   # already covered by the top-10 message
     others = [m for m in msgs if not m.startswith("🟢")]
     if len(buys) > 5:  # many changes at once (weight change / market move) → one summary message
         names = [m.split("<b>")[1].split("</b>")[0] for m in buys]

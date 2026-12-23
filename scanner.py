@@ -271,6 +271,12 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                 if r:
                     if data[t].attrs.get("session"):
                         r["session"] = data[t].attrs["session"]
+                    try:  # 3-month return minus the benchmark's – used to rank stocks with equal scores
+                        lb = int(cfg["buy_rules"]["relative_strength"].get("lookback", 63))
+                        c, bc = data[t]["Close"].dropna(), bench["Close"].dropna()
+                        r["rs_pct"] = round(float((c.iloc[-1] / c.iloc[-lb - 1] - bc.iloc[-1] / bc.iloc[-lb - 1]) * 100), 1)
+                    except Exception:
+                        pass
                     results.append(r)
             except Exception as e:  # one bad ticker doesn't stop the scan
                 print(f"{t}: {e}", file=sys.stderr)
