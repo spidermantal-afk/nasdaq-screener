@@ -162,7 +162,7 @@ function render(){
     const need=(m.sma200/m.price-1)*100;
     mk.style.borderColor=m.weak?"var(--sell)":"var(--buy)";
     mk.innerHTML=m.weak
-      ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`+(SES[m.session]?` · ${SES[m.session].join(" ")}`:"")
+      ?`🐻 <b>שוק חלש, אין קניות חדשות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 <b>${m.sma200}</b> · חסרים <b style="color:var(--watch)">${need.toFixed(1)}%</b> (בערך ${(m.sma200-m.price).toFixed(2)}$) להסרת המסנן${m.golden?"":" · עדיין אין צלב זהב (SMA50 "+m.sma50+")"}`
       :`🐂 <b>שוק תקין, הקניות פעילות.</b> ${esc(m.symbol)} <b>${m.price}</b> · SMA200 ${m.sma200} · <bdi dir="ltr">${m.pct_vs_sma200>0?"+":""}${m.pct_vs_sma200}%</bdi> מעל הממוצע${m.golden?" · צלב זהב ✓":""}`;
     if(SES[m.session]) mk.innerHTML+=` · ${SES[m.session].join(" ")}`;
     mk.innerHTML+=` · <a href="#" onclick="toggleMkt();return false" style="color:var(--acc);white-space:nowrap">📈 ${mktOpen?"הסתר גרף":"גרף QQQ"}</a>`;
