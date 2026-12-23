@@ -213,9 +213,10 @@ def _nm(r):
     return f" ({r['name']})" if r.get("name") else ""
 
 
-def blocked_alerts(cur, st, url):
+def blocked_alerts(cur, st, url, min_score=85):
     """🚧 stocks that score as BUY but are held back (weak market / earnings). Once per stock per 5 days."""
-    thr = (cur.get("thresholds") or {}).get("buy", 75)
+    # only the strongest – with a weak market there can be 100+ stocks above the buy threshold
+    thr = max((cur.get("thresholds") or {}).get("buy", 75), int(min_score))
     today = datetime.now(TZ_IL).date()
     seen = st.setdefault("blocked_seen", {})
     now_blocked = [r for r in cur["results"] if r.get("blocked") and r["buy_score"] >= thr and r["signal"] != "BUY"]
@@ -353,7 +354,7 @@ def main(test=False):
              if ds_new else "✅ <b>Yahoo חזר לפעול</b>: הנתונים שוב מגיעים מהמקור הרגיל.", token, chat)
     st = load_state()
     try:
-        extra_msgs = blocked_alerts(cur, st, url) if cfg.get("blocked_alerts", True) else []
+        extra_msgs = blocked_alerts(cur, st, url, cfg.get("blocked_min_score", 85)) if cfg.get("blocked_alerts", True) else []
         dg = daily_digest(cur, st, url, force=os.getenv("FORCE_DIGEST") == "1") if cfg.get("daily_digest", True) else None
         if dg:
             extra_msgs.append(dg)

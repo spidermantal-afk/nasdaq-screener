@@ -82,6 +82,7 @@ notify:
   new_buy: true        # alert on a stock that just turned BUY
   new_watch: false     # alert on a stock that just turned WATCH
   blocked_alerts: true     # 🚧 a stock that scores BUY but is held back by the market filter / earnings
+  blocked_min_score: 85    # 🚧 only for scores from here up
   daily_digest: true       # 📋 one summary a day at ~16:00 Israel time, weekdays
   tracking_alerts: false   # live paper-trade updates (fill / near stop / stop / target) – false = dashboard + weekly summary only
   holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
