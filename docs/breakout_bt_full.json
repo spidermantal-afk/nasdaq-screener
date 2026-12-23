@@ -1,0 +1,350 @@
+{
+ "universe": "full",
+ "tickers": 3884,
+ "B52": {
+  "all": {
+   "trades": 5036,
+   "win_rate": 33.2,
+   "avg_r": -0.065,
+   "total_r": -328.2,
+   "profit_factor": 0.91,
+   "max_dd_r": 333.6
+  },
+  "with_market_filter": {
+   "trades": 4592,
+   "win_rate": 32.8,
+   "avg_r": -0.068,
+   "total_r": -313.6,
+   "profit_factor": 0.9,
+   "max_dd_r": 318.6
+  },
+  "only_weak_market": {
+   "trades": 444,
+   "win_rate": 37.6,
+   "avg_r": -0.033,
+   "total_r": -14.6,
+   "profit_factor": 0.95,
+   "max_dd_r": 74.2
+  },
+  "last_12m_filtered": {
+   "trades": 2394,
+   "win_rate": 33.2,
+   "avg_r": -0.073,
+   "total_r": -173.9,
+   "profit_factor": 0.9,
+   "max_dd_r": 249.7
+  },
+  "before_12m_filtered": {
+   "trades": 2198,
+   "win_rate": 32.3,
+   "avg_r": -0.064,
+   "total_r": -139.7,
+   "profit_factor": 0.91,
+   "max_dd_r": 210.8
+  },
+  "signals_per_week": 47.5,
+  "signals_per_week_filtered": 43.3,
+  "exits": {
+   "stop": 2920,
+   "target": 1404,
+   "sma50": 220,
+   "60d": 36,
+   "open": 12
+  },
+  "recent": [
+   {
+    "t": "CULP",
+    "date": "2026-12-17",
+    "r": 0.626,
+    "reason": "open",
+    "weak": true,
+    "days": 2
+   },
+   {
+    "t": "TLS",
+    "date": "2026-12-17",
+    "r": 1.081,
+    "reason": "open",
+    "weak": true,
+    "days": 2
+   },
+   {
+    "t": "AERT",
+    "date": "2026-12-18",
+    "r": -0.679,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "BGIN",
+    "date": "2026-12-18",
+    "r": -1.013,
+    "reason": "stop",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "CRCT",
+    "date": "2026-12-18",
+    "r": -0.202,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "CSCO",
+    "date": "2026-12-18",
+    "r": 0.094,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "DGICB",
+    "date": "2026-12-18",
+    "r": 0.675,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "ETON",
+    "date": "2026-12-18",
+    "r": -0.655,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "GSHRU",
+    "date": "2026-12-18",
+    "r": -1.036,
+    "reason": "stop",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "NTSK",
+    "date": "2026-12-18",
+    "r": -0.006,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PANW",
+    "date": "2026-12-18",
+    "r": -0.169,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PUBM",
+    "date": "2026-12-18",
+    "r": 0.039,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "RPD",
+    "date": "2026-12-18",
+    "r": -0.186,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "WTGUU",
+    "date": "2026-12-18",
+    "r": 0.731,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-18",
+    "r": -0.064,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   }
+  ]
+ },
+ "B20": {
+  "all": {
+   "trades": 10114,
+   "win_rate": 34.1,
+   "avg_r": 0.046,
+   "total_r": 465.1,
+   "profit_factor": 1.06,
+   "max_dd_r": 535.2
+  },
+  "with_market_filter": {
+   "trades": 9109,
+   "win_rate": 34.0,
+   "avg_r": 0.043,
+   "total_r": 388.4,
+   "profit_factor": 1.06,
+   "max_dd_r": 381.5
+  },
+  "only_weak_market": {
+   "trades": 1005,
+   "win_rate": 35.2,
+   "avg_r": 0.076,
+   "total_r": 76.7,
+   "profit_factor": 1.1,
+   "max_dd_r": 153.2
+  },
+  "last_12m_filtered": {
+   "trades": 4266,
+   "win_rate": 34.6,
+   "avg_r": 0.098,
+   "total_r": 417.9,
+   "profit_factor": 1.13,
+   "max_dd_r": 235.3
+  },
+  "before_12m_filtered": {
+   "trades": 4843,
+   "win_rate": 33.5,
+   "avg_r": -0.006,
+   "total_r": -29.5,
+   "profit_factor": 0.99,
+   "max_dd_r": 381.5
+  },
+  "signals_per_week": 95.4,
+  "signals_per_week_filtered": 85.9,
+  "exits": {
+   "stop": 5602,
+   "target": 2911,
+   "sma50": 508,
+   "60d": 63,
+   "open": 25
+  },
+  "recent": [
+   {
+    "t": "PI",
+    "date": "2026-12-18",
+    "r": -0.178,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PLTR",
+    "date": "2026-12-18",
+    "r": 0.034,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PUBM",
+    "date": "2026-12-18",
+    "r": 0.039,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "RPD",
+    "date": "2026-12-18",
+    "r": -0.186,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SGRY",
+    "date": "2026-12-18",
+    "r": 0.079,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SLDE",
+    "date": "2026-12-18",
+    "r": -0.521,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SNPS",
+    "date": "2026-12-18",
+    "r": -0.269,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SSNC",
+    "date": "2026-12-18",
+    "r": -0.285,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SUPN",
+    "date": "2026-12-18",
+    "r": 0.513,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "TKNO",
+    "date": "2026-12-18",
+    "r": -0.205,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "TLN",
+    "date": "2026-12-18",
+    "r": 0.338,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "TWST",
+    "date": "2026-12-18",
+    "r": -0.134,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "WTGUU",
+    "date": "2026-12-18",
+    "r": 0.731,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "YDES",
+    "date": "2026-12-18",
+    "r": 0.328,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-18",
+    "r": -0.064,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   }
+  ]
+ }
+}

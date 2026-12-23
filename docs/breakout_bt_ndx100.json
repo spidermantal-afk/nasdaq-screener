@@ -1,0 +1,286 @@
+{
+ "universe": "ndx100",
+ "tickers": 104,
+ "B52": {
+  "all": {
+   "trades": 216,
+   "win_rate": 35.2,
+   "avg_r": 0.017,
+   "total_r": 3.7,
+   "profit_factor": 1.03,
+   "max_dd_r": 21.5
+  },
+  "with_market_filter": {
+   "trades": 203,
+   "win_rate": 36.0,
+   "avg_r": 0.04,
+   "total_r": 8.0,
+   "profit_factor": 1.06,
+   "max_dd_r": 19.1
+  },
+  "only_weak_market": {
+   "trades": 13,
+   "win_rate": 23.1,
+   "avg_r": -0.332,
+   "total_r": -4.3,
+   "profit_factor": 0.38,
+   "max_dd_r": 4.7
+  },
+  "last_12m_filtered": {
+   "trades": 105,
+   "win_rate": 34.3,
+   "avg_r": 0.016,
+   "total_r": 1.7,
+   "profit_factor": 1.02,
+   "max_dd_r": 18.3
+  },
+  "before_12m_filtered": {
+   "trades": 98,
+   "win_rate": 37.8,
+   "avg_r": 0.064,
+   "total_r": 6.3,
+   "profit_factor": 1.1,
+   "max_dd_r": 19.1
+  },
+  "signals_per_week": 2.0,
+  "signals_per_week_filtered": 1.9,
+  "exits": {
+   "stop": 123,
+   "target": 70,
+   "sma50": 10,
+   "60d": 0,
+   "open": 0
+  },
+  "recent": [
+   {
+    "t": "PANW",
+    "date": "2026-12-03",
+    "r": -1.012,
+    "reason": "stop",
+    "weak": true,
+    "days": 8
+   },
+   {
+    "t": "ZS",
+    "date": "2026-12-03",
+    "r": -1.013,
+    "reason": "stop",
+    "weak": true,
+    "days": 2
+   },
+   {
+    "t": "BIIB",
+    "date": "2026-12-03",
+    "r": -0.491,
+    "reason": "open",
+    "weak": true,
+    "days": 12
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-03",
+    "r": -1.013,
+    "reason": "stop",
+    "weak": true,
+    "days": 8
+   },
+   {
+    "t": "NET",
+    "date": "2026-12-03",
+    "r": -1.012,
+    "reason": "stop",
+    "weak": true,
+    "days": 5
+   },
+   {
+    "t": "CSCO",
+    "date": "2026-12-18",
+    "r": 0.094,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PANW",
+    "date": "2026-12-18",
+    "r": -0.169,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-18",
+    "r": -0.064,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   }
+  ]
+ },
+ "B20": {
+  "all": {
+   "trades": 355,
+   "win_rate": 37.2,
+   "avg_r": 0.075,
+   "total_r": 26.6,
+   "profit_factor": 1.12,
+   "max_dd_r": 24.8
+  },
+  "with_market_filter": {
+   "trades": 327,
+   "win_rate": 36.4,
+   "avg_r": 0.06,
+   "total_r": 19.5,
+   "profit_factor": 1.09,
+   "max_dd_r": 23.8
+  },
+  "only_weak_market": {
+   "trades": 28,
+   "win_rate": 46.4,
+   "avg_r": 0.253,
+   "total_r": 7.1,
+   "profit_factor": 1.62,
+   "max_dd_r": 5.2
+  },
+  "last_12m_filtered": {
+   "trades": 146,
+   "win_rate": 35.6,
+   "avg_r": 0.034,
+   "total_r": 5.0,
+   "profit_factor": 1.05,
+   "max_dd_r": 23.8
+  },
+  "before_12m_filtered": {
+   "trades": 181,
+   "win_rate": 37.0,
+   "avg_r": 0.08,
+   "total_r": 14.5,
+   "profit_factor": 1.13,
+   "max_dd_r": 19.1
+  },
+  "signals_per_week": 3.3,
+  "signals_per_week_filtered": 3.1,
+  "exits": {
+   "stop": 190,
+   "target": 113,
+   "sma50": 24,
+   "60d": 0,
+   "open": 0
+  },
+  "recent": [
+   {
+    "t": "PANW",
+    "date": "2026-11-30",
+    "r": 1.988,
+    "reason": "target",
+    "weak": true,
+    "days": 3
+   },
+   {
+    "t": "ZS",
+    "date": "2026-11-30",
+    "r": 1.988,
+    "reason": "target",
+    "weak": true,
+    "days": 3
+   },
+   {
+    "t": "NET",
+    "date": "2026-11-30",
+    "r": 1.988,
+    "reason": "target",
+    "weak": true,
+    "days": 3
+   },
+   {
+    "t": "CSCO",
+    "date": "2026-12-03",
+    "r": 1.987,
+    "reason": "target",
+    "weak": true,
+    "days": 10
+   },
+   {
+    "t": "CRWD",
+    "date": "2026-12-03",
+    "r": -1.012,
+    "reason": "stop",
+    "weak": true,
+    "days": 2
+   },
+   {
+    "t": "FTNT",
+    "date": "2026-12-03",
+    "r": 1.737,
+    "reason": "open",
+    "weak": true,
+    "days": 12
+   },
+   {
+    "t": "BIIB",
+    "date": "2026-12-03",
+    "r": -0.491,
+    "reason": "open",
+    "weak": true,
+    "days": 12
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-03",
+    "r": -1.013,
+    "reason": "stop",
+    "weak": true,
+    "days": 8
+   },
+   {
+    "t": "SHOP",
+    "date": "2026-12-11",
+    "r": 0.949,
+    "reason": "open",
+    "weak": true,
+    "days": 6
+   },
+   {
+    "t": "CSCO",
+    "date": "2026-12-18",
+    "r": 0.094,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PLTR",
+    "date": "2026-12-18",
+    "r": 0.034,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "PANW",
+    "date": "2026-12-18",
+    "r": -0.169,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "SNPS",
+    "date": "2026-12-18",
+    "r": -0.269,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   },
+   {
+    "t": "BUG",
+    "date": "2026-12-18",
+    "r": -0.064,
+    "reason": "open",
+    "weak": true,
+    "days": 1
+   }
+  ]
+ }
+}

@@ -15,6 +15,8 @@ import html
 import sys
 import urllib.parse
 import urllib.request
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import yaml
@@ -192,6 +194,98 @@ def buy_msg(r, url):
             + (f'<a href="{url}">לדשבורד</a>' if url else ""))
 
 
+STATE = BASE / "docs" / "notify_state.json"
+TZ_IL = ZoneInfo("Asia/Jerusalem")
+
+
+def load_state():
+    try:
+        return json.load(open(STATE, encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def save_state(st):
+    json.dump(st, open(STATE, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
+def _nm(r):
+    return f" ({r['name']})" if r.get("name") else ""
+
+
+def blocked_alerts(cur, st, url):
+    """🚧 stocks that score as BUY but are held back (weak market / earnings). Once per stock per 5 days."""
+    thr = (cur.get("thresholds") or {}).get("buy", 75)
+    today = datetime.now(TZ_IL).date()
+    seen = st.setdefault("blocked_seen", {})
+    now_blocked = [r for r in cur["results"] if r.get("blocked") and r["buy_score"] >= thr and r["signal"] != "BUY"]
+    first = st.get("blocked_init") is None
+    new = [r for r in now_blocked
+           if r["ticker"] not in seen or (today - datetime.fromisoformat(seen[r["ticker"]]).date()).days >= 5]
+    for r in now_blocked:
+        if r in new:
+            seen[r["ticker"]] = today.isoformat()
+    for t in [t for t, d in seen.items() if (today - datetime.fromisoformat(d).date()).days > 30]:
+        seen.pop(t)
+    if first:
+        st["blocked_init"] = today.isoformat()
+        if not now_blocked:
+            return []
+        top = sorted(now_blocked, key=lambda r: -r["buy_score"])
+        return [f"🚧 <b>קניות חסומות כרגע: {len(top)}</b>\nמניות עם ציון קנייה שמחכות שהמסנן יוסר:\n"
+                + "\n".join(f"• {r['ticker']}{_nm(r)} · ציון {r['buy_score']}" for r in top[:15])
+                + "\n<i>מידע לרשימת מעקב, לא איתות קנייה. מעכשיו תקבל התראה רק על מניה חדשה ברשימה</i>"]
+    out = []
+    for r in sorted(new, key=lambda r: -r["buy_score"]):
+        p = r.get("plan") or {}
+        out.append(f"🚧 <b>{r['ticker']}</b> · קנייה חסומה · ציון {r['buy_score']}\n"
+                   f"מחיר {r['price']}" + (f" · כניסה {p['entry']} · סטופ {p['stop']}" if p.get("entry") else "")
+                   + f"\nסיבה: {r['blocked']}\n<i>מידע לרשימת מעקב, לא איתות קנייה</i>")
+    if len(out) > 5:
+        out = [f"🚧 <b>{len(out)} מניות חדשות ברשימת הקניות החסומות</b>\n"
+               + ", ".join(r["ticker"] for r in sorted(new, key=lambda r: -r["buy_score"]))
+               + "\n<i>מידע לרשימת מעקב, לא איתות קנייה</i>" + (f'\n<a href="{url}">לדשבורד</a>' if url else "")]
+    return out
+
+
+def daily_digest(cur, st, url, force=False):
+    """📋 one message a day, weekdays, first scan from 16:00 Israel time (before the US open)."""
+    now = datetime.now(TZ_IL)
+    key = now.date().isoformat()
+    if not force and (now.weekday() > 4 or now.hour < 16 or st.get("digest_sent") == key):
+        return None
+    res = cur["results"]
+    thr = cur.get("thresholds") or {}
+    L = [f"📋 <b>עדכון יומי · סורק NASDAQ</b> · {now.strftime('%d/%m')}"]
+    if cur.get("market"):
+        L.append(market_line(cur["market"]))
+    top = sorted(res, key=lambda r: -r["buy_score"])[:5]
+    lbl = {"BUY": "🟢", "WATCH": "🟡", "SELL": "🔴"}
+    L.append("🏆 <b>הציונים הכי גבוהים:</b>\n" + "\n".join(
+        f"{lbl.get(r['signal'], '⚪')} {r['ticker']}{_nm(r)} · {r['buy_score']}" + (" 🚧" if r.get("blocked") else "")
+        for r in top))
+    full_now = sorted({r["ticker"] for r in res if r.get("from_full")})
+    full_old = set(st.get("digest_full") or [])
+    fresh = [r for r in res if r.get("from_full") and r["ticker"] not in full_old and st.get("digest_full") is not None]
+    if fresh:
+        fresh.sort(key=lambda r: -r["buy_score"])
+        L.append("🔎 <b>מועמדות חדשות מסריקת כל הנאסד\"ק:</b> "
+                 + ", ".join(f"{r['ticker']} ({r['buy_score']})" for r in fresh[:8]))
+    st["digest_full"] = full_now
+    earn = sorted([r for r in res if r.get("earnings_days") is not None and 0 <= r["earnings_days"] <= 7
+                   and r["buy_score"] >= thr.get("watch", 65)], key=lambda r: r["earnings_days"])
+    if earn:
+        L.append("📅 <b>דוחות השבוע (מניות עם ציון גבוה):</b> "
+                 + ", ".join(f"{r['ticker']} בעוד {r['earnings_days']} ימים" for r in earn[:8]))
+    nb = sum(1 for r in res if r.get("blocked") and r["buy_score"] >= thr.get("buy", 75))
+    nbuy = sum(1 for r in res if r["signal"] == "BUY")
+    L.append(f"🟢 בקנייה: {nbuy} · 🚧 חסומות: {nb} · 🟡 במעקב: {sum(1 for r in res if r['signal'] == 'WATCH')}")
+    if url:
+        L.append(f'<a href="{url}">לדשבורד</a>')
+    st["digest_sent"] = key
+    return "\n\n".join(L)
+
+
 def sizing_line(r):
     """Shares to buy for the user's own account (Secret ACCOUNT_SIZE). Sent only to the Secret chat, never logged."""
     try:
@@ -257,6 +351,17 @@ def main(test=False):
     if prev is not None and bool(ds_new) != bool(ds_old):
         send(f"⚠️ <b>Yahoo לא זמין</b>: הנתונים הגיעו ממקור גיבוי ({ds_new}). המחירים הם מחירי סגירה יומיים, בלי פרה ואפטר."
              if ds_new else "✅ <b>Yahoo חזר לפעול</b>: הנתונים שוב מגיעים מהמקור הרגיל.", token, chat)
+    st = load_state()
+    try:
+        extra_msgs = blocked_alerts(cur, st, url) if cfg.get("blocked_alerts", True) else []
+        dg = daily_digest(cur, st, url, force=os.getenv("FORCE_DIGEST") == "1") if cfg.get("daily_digest", True) else None
+        if dg:
+            extra_msgs.append(dg)
+        for m in extra_msgs:
+            send(m, token, chat)
+        save_state(st)
+    except Exception as e:
+        print("blocked/digest failed:", e, file=sys.stderr)
     if prev is None:
         print("first run – not sending alerts, to avoid a flood")
         return
