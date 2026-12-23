@@ -13,6 +13,7 @@ import os
 import re
 import html
 import sys
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -87,7 +88,17 @@ def send(text, token, chat, _expand=True):
         return
     data = urllib.parse.urlencode({"chat_id": chat, "text": text, "parse_mode": "HTML",
                                    "disable_web_page_preview": "true"}).encode()
-    urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20).read()
+    for attempt in range(3):   # Telegram sometimes drops a connection – retry a couple of times
+        try:
+            urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20).read()
+            return
+        except urllib.error.HTTPError:
+            raise          # a real refusal (bad chat id, bot blocked) – no point retrying
+        except Exception:
+            if attempt == 2:
+                raise
+            import time
+            time.sleep(3 * (attempt + 1))
 
 
 def discover_chat_id(token):
