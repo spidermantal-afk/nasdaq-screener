@@ -342,6 +342,13 @@ def weekly(data, res, force=False):
     watch = sorted([r for r in res.get("results", []) if r["signal"] == "WATCH"], key=lambda r: -r["buy_score"])[:3]
     if watch:
         L.append("🟡 הכי קרובות לקנייה: " + ", ".join(f"{r['ticker']} ({r['buy_score']})" for r in watch))
+    try:
+        import market_calendar as mc
+        nxt = mc.special_days(t.date() + timedelta(days=(7 - t.weekday()) % 7 or 7), 7)  # next Mon–Fri
+        if nxt:
+            L.append("🗓️ <b>בשבוע הבא:</b>\n" + "\n".join(mc.line(x, t.date()) for x in nxt))
+    except Exception as e:
+        print("calendar failed:", e, file=sys.stderr)
     url = os.getenv("PAGES_URL", "")
     if url:
         L.append(f'🔗 <a href="{url}">לדשבורד</a>')

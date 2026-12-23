@@ -3,3 +3,4 @@ pandas>=2.0
 numpy
 flask>=3.0
 pyyaml
+pandas_market_calendars>=4.4

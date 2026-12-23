@@ -257,7 +257,21 @@ def daily_digest(cur, st, url, force=False):
         return None
     res = cur["results"]
     thr = cur.get("thresholds") or {}
+    try:
+        import market_calendar as mc
+        special = mc.special_days(now.date(), 5)
+    except Exception as e:
+        print("calendar failed:", e, file=sys.stderr)
+        special = []
+    closed_today = [x for x in special if x[0] == now.date() and x[1] == "closed"]
+    if closed_today:
+        st["digest_sent"] = key
+        nxt = [x for x in special if x[0] > now.date() and x[1] == "closed"]
+        return mc.line(closed_today[0], now.date()) + ". אין היום עדכון יומי." + (
+            "\n" + "\n".join(mc.line(x, now.date()) for x in nxt) if nxt else "")
     L = [f"📋 <b>עדכון יומי · סורק NASDAQ</b> · {now.strftime('%d/%m')}"]
+    if special:
+        L.append("\n".join(mc.line(x, now.date()) for x in special))
     if cur.get("market"):
         L.append(market_line(cur["market"]))
     top = sorted(res, key=lambda r: -r["buy_score"])[:5]
