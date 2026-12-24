@@ -73,6 +73,8 @@
   <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
   <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button><button class="tab" data-v="help" onclick="setView('help')">איך זה עובד</button></div>
   <span class="meta" id="meta">—</span>
+  <a id="scanNow" class="tab" target="_blank" rel="noopener" onclick="scanHint()" style="text-decoration:none;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:14px">🔄 סרוק עכשיו</a>
+  <span id="scanHint" class="meta" style="display:none;color:var(--watch)">בדף שנפתח: לחץ <b>Run workflow</b> ואז שוב <b>Run workflow</b> הירוק. אחרי כ־3 דקות רענן את הדשבורד.</span>
   
 </header>
 
@@ -453,6 +455,9 @@ function updMeta(){
     +(nsTxt?` · הסריקה הבאה בערך ב־${nsTxt}`:"")
     +(warn?` · <span style="color:var(--watch)">⚠️ הסריקה מתעכבת</span>`:"");
 }
+(function(){const o=location.hostname.split(".")[0], r=location.pathname.split("/").filter(Boolean)[0]||"nasdaq-screener";
+  const a=document.getElementById("scanNow"); if(a) a.href=`https://github.com/${o}/${r}/actions/workflows/scan.yml`;})();
+function scanHint(){const h=document.getElementById("scanHint"); h.style.display=""; setTimeout(()=>h.style.display="none",60000);}
 setInterval(updMeta,60000);
 load();
 </script>
