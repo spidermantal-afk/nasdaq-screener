@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 355
     strategy:
-      matrix: {universe: [ndx100, full]}
+      matrix: {universe: [full]}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

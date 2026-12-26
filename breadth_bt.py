@@ -62,6 +62,7 @@ def main():
 
     names = ["none", "qqq", "breadth40", "breadth50", "breadth60", "qqq_or_b50"]
     trades = {n: [] for n in names}
+    bad = []
     for k, t in enumerate(syms, 1):
         if t not in data or t == bsym:
             continue
@@ -75,6 +76,10 @@ def main():
             s = [x for x in sigs if ok(n, df.index[x[0]])]
             for tr in bt.simulate(df, s, thr, cost):
                 tr["ticker"] = t
+                if abs(tr["r"]) > 20:     # broken price data (bad split adjustment, tiny risk) – not a real trade
+                    if n == "none":
+                        bad.append(f'{t} {tr["entry_date"]} r={tr["r"]} entry={tr["entry"]} stop={tr["stop"]} exit={tr["exit"]}')
+                    continue
                 trades[n].append(tr)
         if k % 100 == 0:
             print(f"{k}/{len(syms)}", flush=True)
@@ -95,6 +100,8 @@ def main():
                              portfolio=bt.strategy_curve([x for x in tr if x["entry_date"][:4] == y], 1.0, 10))
                      for y in sorted({x["entry_date"][:4] for x in tr})})
     # how breadth looked recently (weekly)
+    out["dropped_bad_trades"] = bad[:50]
+    out["dropped_count"] = len(bad)
     out["breadth_recent"] = {str(d.date()): round(float(v), 1) for d, v in breadth.dropna().iloc[-60::5].items()}
     print("RESULT " + json.dumps(out, ensure_ascii=False))
     json.dump(out, open(BASE / "docs" / f"breadth_bt_{a.universe}_{a.period}.json", "w"), ensure_ascii=False, indent=1)
