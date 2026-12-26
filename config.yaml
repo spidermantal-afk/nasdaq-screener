@@ -97,11 +97,3 @@ regime:
 
 earnings:
   block_days: 5
-
-# 🛡️ AI risk analyst (risk_agent.py): reads news + SEC filings of each new BUY and adds a note to the alert.
-# Needs the ANTHROPIC_API_KEY Secret; without it nothing runs. Never blocks a signal.
-agent:
-  enabled: true
-  model: claude-sonnet-5-5
-  max_calls_per_run: 12     # at most this many stocks per scan
-  monthly_cap: 300          # hard limit on checks per month

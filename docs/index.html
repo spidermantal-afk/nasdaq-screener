@@ -213,8 +213,7 @@ function detail(r){
   const nw=(r.news||[]).length?`<div class="plan"><b>חדשות אחרונות:</b><br>${r.news.map(x=>`📰 ${x.link?`<a href="${esc(x.link)}" target="_blank" style="color:var(--acc)">${esc(x.title)}</a>`:esc(x.title)} <span style="color:var(--mut)">· ${esc(x.source||"")} ${esc(x.date||"")}</span>`).join("<br>")}</div>`:"";
   const bl=r.blocked?`<div class="plan" style="border-color:var(--watch)">⏸️ <b>איתות הקנייה נדחה:</b> ${esc(r.blocked)}</div>`:"";
   const lv=p?[{v:p.entry,c:"#4c8dff",n:"כניסה"},{v:p.stop,c:"#ef5050",n:"סטופ"},{v:p.targets[0],c:"#1fbf75",n:"יעד 2R"}]:[];
-  const rk=r.risk?`<div class="plan" style="${r.risk.flag==="red"?"border-color:var(--sell)":""}">${r.risk.flag==="red"?"⚠️ <b>דגל אדום (אנליסט AI):</b> ":"🛡️ <b>אנליסט AI:</b> "}${esc(r.risk.note)} <small style="color:var(--mut)">(${esc(r.risk.at||"")}, הערה בלבד)</small></div>`:"";
-  return `<tr class="det"><td colspan="11">${bl}${plan}${rk}${chartBox(r.ticker,lv)}${ed}${nw}
+  return `<tr class="det"><td colspan="11">${bl}${plan}${chartBox(r.ticker,lv)}${ed}${nw}
     <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
     <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
     <div style="color:var(--mut);font-size:12px">SMA50 ${r.sma50} · SMA200 ${r.sma200} · ATR ${r.atr} · ווליום ×${r.vol_ratio} · מחזור $${r.dollar_vol_m}M · נכון ל-${r.date}${r.live_ts?" · מחיר אחרון "+r.live_ts:""}${SES[r.session]?" · "+SES[r.session].join(" "):""}</div>
@@ -393,7 +392,6 @@ function renderHelp(){
     ${A("🟢","איתות קנייה","לפתוח את המניה בדשבורד, להסתכל על הגרף ולעבור על הצ'ק ליסט למטה. כניסה רק עם סטופ.")}
     ${A("🔴","איתות מכירה","רלוונטי רק אם המניה אצלך: המגמה נשברה.")}
     ${A("🐻 / 🐂","מסנן השוק הופעל / הוסר","🐂 היא ההתראה החשובה: מגיעה עם 10 המועמדות המובילות (ציון, חוזק מול QQQ, עד 3 לסקטור), כניסה, סטופ ויעד, והסבר איך להשתמש ברשימה.")}
-    ${A("🛡️ / ⚠️","אנליסט AI","בכל איתות קנייה: סוכן AI קורא חדשות ודיווחי SEC ומחפש דגלים אדומים (רכישה, הנפקה, תביעה, אירוע FDA). הערה בלבד, לא חוסמת.")}
     ${A("🚧","קנייה חסומה","מניה עם ציון קנייה שהמסנן עוצר (שוק חלש או דוח קרוב). מועמדת לרגע שהמסנן יוסר. לא לקנות עכשיו.")}
     ${A("📋","עדכון יומי","כל יום חול ב־16:00 בערך: מצב השוק, הציונים הגבוהים, מועמדות חדשות ודוחות השבוע.")}
     ${A("🏖️ ⏰","חג / מסחר מקוצר","בעדכון היומי ובסיכום השבועי: ימים שהבורסה סגורה או נסגרת מוקדם. ביום חג נשלחת רק הודעה קצרה.")}
