@@ -175,6 +175,7 @@ def trade_plan(df, x, pct_above_50, cfg):
     stop = max(structure, entry - sl["max_atr_mult"] * a)        # no wider than N×ATR
     stop = max(stop, entry * (1 - sl["max_loss_pct"] / 100))     # no wider than 8%
     stop = min(stop, entry - sl["min_atr_mult"] * a)             # no tighter than 1×ATR
+    stop = min(stop, entry * 0.99)    # never closer than 1% – broken data with ATR 0 once gave stop == entry
 
     risk = entry - stop
     return dict(entry_type=entry_type, entry=round(entry, 2), stop=round(stop, 2),
