@@ -1,7 +1,10 @@
-name: NASDAQ scan (hourly)
+name: NASDAQ scan
 on:
   schedule:
-    - cron: "7 * * * 1-5"
+    # every 15 min around US regular hours (13:00–20:59 UTC covers 16:30–23:00 Israel in winter and summer),
+    # hourly the rest of the time
+    - cron: "7,22,37,52 13-20 * * 1-5"
+    - cron: "7 0-12,21-23 * * 1-5"
     - cron: "7 0-1 * * 6"
   workflow_dispatch:
 permissions:

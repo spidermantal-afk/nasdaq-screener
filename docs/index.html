@@ -136,7 +136,7 @@
   </div>
 </div>
 <div id="helpView" style="display:none"><div class="help" id="helpBody"></div></div>
-<p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל שעה, כולל פרה־מרקט ואפטר־מרקט; התווית ליד המחיר מראה מאיזה סשן הוא). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
+<p class="disc">כלי סינון טכני בלבד, לא ייעוץ השקעות. הנתונים מ-Yahoo Finance (ממוצעים על נרות יומיים + מחיר עדכני כל 15 דקות בשעות המסחר וכל שעה בשאר הזמן, כולל פרה־מרקט ואפטר־מרקט; התווית ליד המחיר מראה מאיזה סשן הוא). את החוקים והמשקלים משנים בקובץ config.yaml.</p>
 
 <script>
 const LBL={BUY:"קנייה",WATCH:"מעקב",SELL:"מכירה",NONE:"—"};
@@ -369,7 +369,7 @@ function renderHelp(){
   document.getElementById("helpBody").innerHTML=`
   <h3>המערכת בארבעה שלבים</h3>
   <div class="flow">
-    <div><b>1. נתונים</b>כל שעה בימי מסחר: מחירים מ-Yahoo למניות ה-NASDAQ-100, ועוד עד 150 מועמדות שהסריקה הלילית של כל הנאסד"ק מצאה.</div>
+    <div><b>1. נתונים</b>כל 15 דקות בשעות המסחר הרגיל וכל שעה בשאר הזמן: מחירים מ-Yahoo למניות ה-NASDAQ-100, ועוד עד 150 מועמדות שהסריקה הלילית של כל הנאסד"ק מצאה.</div>
     <div><b>2. ציון 0–100</b>כל מניה נבדקת מול חוקים של ממוצעים, מומנטום וחוזק יחסי. כל חוק שמתקיים מוסיף נקודות.</div>
     <div><b>3. מסננים</b>גם ציון גבוה לא מספיק אם השוק חלש, אם יש דוח רבעוני קרוב או אם התיק מלא.</div>
     <div><b>4. תוצאה</b>התראה בטלגרם, שורה בדשבורד ועסקה מדומה במעקב החי, שבודק אם השיטה עובדת באמת.</div>
@@ -434,11 +434,12 @@ function renderHelp(){
   </tbody></table>`;
 }
 /* ---------- freshness: "updated X minutes ago · next scan ~HH:MM" ---------- */
-function nextScan(from){            // cron: "7 * * * 1-5" and "7 0-1 * * 6" (UTC)
+function nextScan(from){   // cron (UTC): every 15 min (:07/:22/:37/:52) 13–20 Mon–Fri, hourly :07 otherwise Mon–Fri, Sat 00:07/01:07
   const d=new Date(from); d.setUTCSeconds(0,0);
-  d.setUTCMinutes(7); if(d<=from) d.setUTCHours(d.getUTCHours()+1);
-  for(let i=0;i<80;i++){const w=d.getUTCDay(),h=d.getUTCHours();
-    if((w>=1&&w<=5)||(w===6&&h<=1)) return d; d.setUTCHours(h+1);}
+  const ok=x=>{const w=x.getUTCDay(),h=x.getUTCHours(),m=x.getUTCMinutes();
+    if(w>=1&&w<=5) return m===7||(h>=13&&h<=20&&[22,37,52].includes(m));
+    return w===6&&h<=1&&m===7;};
+  for(let i=0;i<60*80;i++){d.setUTCMinutes(d.getUTCMinutes()+1); if(ok(d)) return d;}
   return null;}
 function updMeta(){
   const el=document.getElementById("meta"); if(!el) return;
@@ -447,7 +448,7 @@ function updMeta(){
   let age="", warn=false;
   if(g){const m=Math.max(0,Math.round((now-g)/60000));
     age=m<1?"עכשיו":m<60?`לפני ${m} דק׳`:m<1440?`לפני ${Math.floor(m/60)} שע׳ ו־${m%60} דק׳`:`לפני ${Math.floor(m/1440)} ימים`;
-    const ns=nextScan(g); warn=ns&&now-ns>20*60000;}
+    const ns=nextScan(g); warn=ns&&now-ns>30*60000;}
   const ns=nextScan(now), tz={timeZone:"Asia/Jerusalem"};
   const same=ns&&ns.toLocaleDateString("he-IL",tz)===now.toLocaleDateString("he-IL",tz);
   const nsTxt=ns?(same?"":ns.toLocaleDateString("he-IL",{...tz,weekday:"long"})+" ")+ns.toLocaleTimeString("he-IL",{...tz,hour:"2-digit",minute:"2-digit"}):"";
