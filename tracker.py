@@ -259,6 +259,8 @@ def main():
         if pl["entry_type"] == "NOW":
             rec.update(status="OPEN", fill=pl["entry"], fill_date=r["date"])
         rec["sector"] = sec
+        if r.get("risk"):   # AI analyst verdict – recorded so its red flags can be measured later
+            rec["risk_flag"], rec["risk_note"] = r["risk"]["flag"], r["risk"]["note"]
         pos.append(rec)
         act.append(rec)
         new.append(rec["ticker"])

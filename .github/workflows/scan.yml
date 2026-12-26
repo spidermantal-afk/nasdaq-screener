@@ -31,6 +31,11 @@ jobs:
         with: {python-version: "3.12", cache: pip}
       - run: pip install -r requirements.txt
       - run: python scanner.py --out docs/results.json
+      - name: Risk analyst (AI)
+        continue-on-error: true
+        run: python risk_agent.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       - name: Health check
         run: python health.py check
         continue-on-error: true
@@ -53,7 +58,7 @@ jobs:
         run: |
           git config user.name "scanner-bot"
           git config user.email "scanner-bot@users.noreply.github.com"
-          for f in docs/tracking.json docs/sec_state.json docs/health.json docs/my_state.json docs/notify_state.json; do [ -f "$f" ] && git add "$f" || true; done
+          for f in docs/tracking.json docs/sec_state.json docs/health.json docs/my_state.json docs/notify_state.json docs/agent_cache.json; do [ -f "$f" ] && git add "$f" || true; done
           git commit -m "tracking $(date -u +%F-%H%M)" || exit 0
           git pull --rebase -X theirs || true
           git push

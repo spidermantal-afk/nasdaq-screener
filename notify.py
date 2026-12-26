@@ -186,6 +186,18 @@ def session_note(r):
     return line
 
 
+def risk_line(r, short=False):
+    """🛡️ note from the AI risk analyst (risk_agent.py), if it ran."""
+    v = r.get("risk")
+    if not v:
+        return ""
+    if short:
+        return " · ⚠️ דגל אדום" if v["flag"] == "red" else " · 🛡️"
+    if v["flag"] == "red":
+        return f"⚠️ <b>דגל אדום (אנליסט AI)</b>: {v['note']}\n<i>הערה בלבד, לא חוסמת את האיתות. כדאי לבדוק לפני כניסה</i>\n"
+    return f"🛡️ אנליסט AI: {v['note'] or 'לא נמצאו דגלים אדומים בחדשות ובדיווחים'}\n"
+
+
 def buy_msg(r, url):
     p = r["plan"]
     entry = (f"כניסה במחיר שוק: <b>{p['entry']}</b>" if p["entry_type"] == "NOW"
@@ -201,7 +213,7 @@ def buy_msg(r, url):
             f"סטופ לוס: <b>{p['stop']}</b> (−{p['risk_pct']}%)\n"
             f"יעדים: {' / '.join(map(str, p['targets']))}\n"
             + "".join(f"• {h}\n" for h in hits)
-            + extra + skipped_note(r["ticker"])
+            + extra + risk_line(r) + skipped_note(r["ticker"])
             + (f'<a href="{url}">לדשבורד</a>' if url else ""))
 
 
@@ -354,7 +366,7 @@ def flip_message(cur, url, personal=False):
     rows, total_val = [], 0.0
     for i, (r, sec) in enumerate(picks, 1):
         p = r["plan"]
-        row = (f"{i}. <b>{r['ticker']}</b>{_nm(r)} · ציון {r['buy_score']}"
+        row = (f"{i}. <b>{r['ticker']}</b>{_nm(r)} · ציון {r['buy_score']}{risk_line(r, short=True)}"
                + (f" · {r['rs_pct']:+}% מול QQQ" if r.get("rs_pct") is not None else "")
                + f"\n   {'כניסה עכשיו' if p.get('entry_type') == 'NOW' else 'לימיט'} {p['entry']} · סטופ {p['stop']} · יעד {p['targets'][0]}"
                + (f" · {sec}" if sec != "Unknown" else ""))
