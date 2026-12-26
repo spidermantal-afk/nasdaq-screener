@@ -1,104 +1,104 @@
 {
- "generated": "2026-12-21 06:28",
+ "generated": "2026-12-26 09:22",
  "period": "3y",
- "tickers": 102,
+ "tickers": 104,
  "universe": "ndx100",
  "current_threshold": 75,
  "summary": {
-  "trades": 800,
-  "win_rate": 47.0,
-  "avg_r": 0.3,
-  "total_r": 242.5,
-  "avg_pct": 1.39,
-  "avg_days": 8.8,
+  "trades": 785,
+  "win_rate": 45.9,
+  "avg_r": 0.27,
+  "total_r": 214.3,
+  "avg_pct": 1.29,
+  "avg_days": 8.7,
   "max_dd_r": 23.8,
-  "profit_factor": 1.65,
-  "avg_r_gross": 0.33
+  "profit_factor": 1.57,
+  "avg_r_gross": 0.3
  },
  "by_threshold": [
   {
    "threshold": 55,
-   "trades": 1105,
-   "win_rate": 46.6,
-   "avg_r": 0.22,
-   "total_r": 248.5,
-   "avg_pct": 0.95,
-   "avg_days": 8.5,
-   "max_dd_r": 46.6,
-   "profit_factor": 1.46,
-   "avg_r_gross": 0.25
+   "trades": 1086,
+   "win_rate": 45.6,
+   "avg_r": 0.2,
+   "total_r": 213.8,
+   "avg_pct": 0.84,
+   "avg_days": 8.4,
+   "max_dd_r": 47.6,
+   "profit_factor": 1.4,
+   "avg_r_gross": 0.22
   },
   {
    "threshold": 60,
-   "trades": 1105,
-   "win_rate": 46.6,
-   "avg_r": 0.22,
-   "total_r": 248.5,
-   "avg_pct": 0.95,
-   "avg_days": 8.5,
-   "max_dd_r": 46.6,
-   "profit_factor": 1.46,
-   "avg_r_gross": 0.25
+   "trades": 1086,
+   "win_rate": 45.6,
+   "avg_r": 0.2,
+   "total_r": 213.8,
+   "avg_pct": 0.84,
+   "avg_days": 8.4,
+   "max_dd_r": 47.6,
+   "profit_factor": 1.4,
+   "avg_r_gross": 0.22
   },
   {
    "threshold": 65,
-   "trades": 1105,
-   "win_rate": 46.6,
-   "avg_r": 0.22,
-   "total_r": 248.5,
-   "avg_pct": 0.95,
-   "avg_days": 8.5,
-   "max_dd_r": 46.6,
-   "profit_factor": 1.46,
-   "avg_r_gross": 0.25
+   "trades": 1086,
+   "win_rate": 45.6,
+   "avg_r": 0.2,
+   "total_r": 213.8,
+   "avg_pct": 0.84,
+   "avg_days": 8.4,
+   "max_dd_r": 47.6,
+   "profit_factor": 1.4,
+   "avg_r_gross": 0.22
   },
   {
    "threshold": 70,
-   "trades": 919,
-   "win_rate": 45.9,
-   "avg_r": 0.25,
-   "total_r": 227.2,
-   "avg_pct": 1.1,
-   "avg_days": 8.8,
-   "max_dd_r": 28.0,
-   "profit_factor": 1.51,
-   "avg_r_gross": 0.27
+   "trades": 900,
+   "win_rate": 45.0,
+   "avg_r": 0.22,
+   "total_r": 198.7,
+   "avg_pct": 1.02,
+   "avg_days": 8.7,
+   "max_dd_r": 29.0,
+   "profit_factor": 1.45,
+   "avg_r_gross": 0.25
   },
   {
    "threshold": 75,
-   "trades": 800,
-   "win_rate": 47.0,
-   "avg_r": 0.3,
-   "total_r": 242.5,
-   "avg_pct": 1.39,
-   "avg_days": 8.8,
+   "trades": 785,
+   "win_rate": 45.9,
+   "avg_r": 0.27,
+   "total_r": 214.3,
+   "avg_pct": 1.29,
+   "avg_days": 8.7,
    "max_dd_r": 23.8,
-   "profit_factor": 1.65,
-   "avg_r_gross": 0.33
+   "profit_factor": 1.57,
+   "avg_r_gross": 0.3
   },
   {
    "threshold": 80,
-   "trades": 676,
-   "win_rate": 46.9,
-   "avg_r": 0.3,
-   "total_r": 202.6,
-   "avg_pct": 1.37,
-   "avg_days": 8.1,
-   "max_dd_r": 25.4,
-   "profit_factor": 1.63,
-   "avg_r_gross": 0.33
+   "trades": 666,
+   "win_rate": 45.8,
+   "avg_r": 0.27,
+   "total_r": 182.4,
+   "avg_pct": 1.32,
+   "avg_days": 7.9,
+   "max_dd_r": 26.7,
+   "profit_factor": 1.57,
+   "avg_r_gross": 0.3
   },
   {
    "threshold": 85,
-   "trades": 599,
-   "win_rate": 42.9,
-   "avg_r": 0.22,
-   "total_r": 130.1,
-   "avg_pct": 0.89,
-   "avg_days": 8.4,
+   "trades": 590,
+   "win_rate": 41.7,
+   "avg_r": 0.19,
+   "total_r": 112.0,
+   "avg_pct": 0.84,
+   "avg_days": 8.3,
    "max_dd_r": 26.7,
-   "profit_factor": 1.43,
-   "avg_r_gross": 0.24
+   "profit_factor": 1.37,
+   "avg_r_gross": 0.21
   }
  ],
  "by_score": [
@@ -116,57 +116,57 @@
   },
   {
    "bucket": "65-69",
-   "trades": 290,
-   "win_rate": 46.9,
-   "avg_r": 0.09,
-   "total_r": 26.3,
-   "avg_pct": 0.25,
-   "avg_days": 8.7,
+   "trades": 285,
+   "win_rate": 46.3,
+   "avg_r": 0.07,
+   "total_r": 20.9,
+   "avg_pct": 0.16,
+   "avg_days": 8.6,
    "max_dd_r": 20.8,
-   "profit_factor": 1.18,
-   "avg_r_gross": 0.11
+   "profit_factor": 1.14,
+   "avg_r_gross": 0.1
   },
   {
    "bucket": "70-74",
-   "trades": 180,
-   "win_rate": 33.3,
-   "avg_r": -0.16,
-   "total_r": -28.0,
-   "avg_pct": -1.02,
-   "avg_days": 9.9,
-   "max_dd_r": 31.2,
-   "profit_factor": 0.76,
-   "avg_r_gross": -0.13
+   "trades": 175,
+   "win_rate": 33.1,
+   "avg_r": -0.17,
+   "total_r": -29.5,
+   "avg_pct": -1.08,
+   "avg_days": 9.8,
+   "max_dd_r": 33.1,
+   "profit_factor": 0.74,
+   "avg_r_gross": -0.14
   },
   {
    "bucket": "75-79",
-   "trades": 150,
-   "win_rate": 44.0,
-   "avg_r": 0.26,
-   "total_r": 38.5,
-   "avg_pct": 1.36,
-   "avg_days": 12.1,
+   "trades": 145,
+   "win_rate": 43.4,
+   "avg_r": 0.23,
+   "total_r": 34.1,
+   "avg_pct": 1.26,
+   "avg_days": 12.2,
    "max_dd_r": 10.0,
-   "profit_factor": 1.57,
-   "avg_r_gross": 0.28
+   "profit_factor": 1.52,
+   "avg_r_gross": 0.26
   },
   {
    "bucket": "80-100",
-   "trades": 485,
-   "win_rate": 52.2,
-   "avg_r": 0.44,
-   "total_r": 211.7,
-   "avg_pct": 1.96,
-   "avg_days": 6.7,
-   "max_dd_r": 17.4,
-   "profit_factor": 2.03,
-   "avg_r_gross": 0.46
+   "trades": 481,
+   "win_rate": 50.3,
+   "avg_r": 0.39,
+   "total_r": 188.3,
+   "avg_pct": 1.81,
+   "avg_days": 6.5,
+   "max_dd_r": 18.2,
+   "profit_factor": 1.89,
+   "avg_r_gross": 0.42
   }
  ],
  "exit_reasons": {
-  "סטופ": 322,
-  "יעד 2R": 280,
-  "מתחת SMA50": 193,
+  "סטופ": 324,
+  "יעד 2R": 267,
+  "מתחת SMA50": 189,
   "60 ימים": 4,
   "פתוחה": 1
  },
@@ -174,7 +174,7 @@
   {
    "ticker": "AVGO",
    "trades": 11,
-   "total_r": 15.82
+   "total_r": 15.8
   },
   {
    "ticker": "MU",
@@ -207,11 +207,6 @@
    "total_r": 11.49
   },
   {
-   "ticker": "FTNT",
-   "trades": 10,
-   "total_r": 10.4
-  },
-  {
    "ticker": "IDXX",
    "trades": 6,
    "total_r": 10.04
@@ -222,19 +217,24 @@
    "total_r": 10.01
   },
   {
-   "ticker": "GILD",
-   "trades": 13,
-   "total_r": 9.89
-  },
-  {
    "ticker": "CSX",
    "trades": 11,
    "total_r": 9.25
   },
   {
+   "ticker": "NET",
+   "trades": 13,
+   "total_r": 8.89
+  },
+  {
    "ticker": "CSCO",
    "trades": 14,
    "total_r": 8.78
+  },
+  {
+   "ticker": "FTNT",
+   "trades": 9,
+   "total_r": 8.25
   },
   {
    "ticker": "APP",
@@ -277,11 +277,6 @@
    "total_r": 6.6
   },
   {
-   "ticker": "MAR",
-   "trades": 12,
-   "total_r": 6.35
-  },
-  {
    "ticker": "DDOG",
    "trades": 15,
    "total_r": 6.31
@@ -307,9 +302,9 @@
    "total_r": 4.67
   },
   {
-   "ticker": "ADP",
-   "trades": 10,
-   "total_r": 4.49
+   "ticker": "MAR",
+   "trades": 11,
+   "total_r": 4.38
   },
   {
    "ticker": "MNST",
@@ -322,29 +317,14 @@
    "total_r": 4.06
   },
   {
-   "ticker": "PANW",
-   "trades": 12,
-   "total_r": 3.99
-  },
-  {
    "ticker": "EXC",
    "trades": 9,
    "total_r": 3.93
   },
   {
-   "ticker": "SHOP",
-   "trades": 14,
-   "total_r": 3.79
-  },
-  {
    "ticker": "PDD",
    "trades": 3,
    "total_r": 3.7
-  },
-  {
-   "ticker": "TXN",
-   "trades": 11,
-   "total_r": 3.67
   },
   {
    "ticker": "MSTR",
@@ -362,16 +342,6 @@
    "total_r": 3.05
   },
   {
-   "ticker": "COST",
-   "trades": 10,
-   "total_r": 3.01
-  },
-  {
-   "ticker": "ISRG",
-   "trades": 9,
-   "total_r": 2.78
-  },
-  {
    "ticker": "INTU",
    "trades": 4,
    "total_r": 2.73
@@ -382,9 +352,24 @@
    "total_r": 2.52
   },
   {
+   "ticker": "ADP",
+   "trades": 9,
+   "total_r": 2.52
+  },
+  {
+   "ticker": "TXN",
+   "trades": 11,
+   "total_r": 2.43
+  },
+  {
    "ticker": "KHC",
    "trades": 3,
    "total_r": 2.26
+  },
+  {
+   "ticker": "PANW",
+   "trades": 11,
+   "total_r": 2.01
   },
   {
    "ticker": "GOOG",
@@ -412,9 +397,9 @@
    "total_r": 1.87
   },
   {
-   "ticker": "META",
-   "trades": 11,
-   "total_r": 1.75
+   "ticker": "SHOP",
+   "trades": 13,
+   "total_r": 1.82
   },
   {
    "ticker": "AZN",
@@ -422,14 +407,29 @@
    "total_r": 1.65
   },
   {
-   "ticker": "TSLA",
-   "trades": 6,
-   "total_r": 1.55
+   "ticker": "CEG",
+   "trades": 11,
+   "total_r": 1.49
+  },
+  {
+   "ticker": "META",
+   "trades": 11,
+   "total_r": 1.42
   },
   {
    "ticker": "INTC",
    "trades": 7,
    "total_r": 1.37
+  },
+  {
+   "ticker": "COST",
+   "trades": 9,
+   "total_r": 1.08
+  },
+  {
+   "ticker": "ISRG",
+   "trades": 8,
+   "total_r": 0.8
   },
   {
    "ticker": "MDLZ",
@@ -445,11 +445,6 @@
    "ticker": "AMZN",
    "trades": 12,
    "total_r": 0.31
-  },
-  {
-   "ticker": "CTAS",
-   "trades": 7,
-   "total_r": -0.02
   },
   {
    "ticker": "FANG",
@@ -477,6 +472,11 @@
    "total_r": -0.12
   },
   {
+   "ticker": "MELI",
+   "trades": 6,
+   "total_r": -0.15
+  },
+  {
    "ticker": "QCOM",
    "trades": 8,
    "total_r": -0.31
@@ -487,9 +487,9 @@
    "total_r": -0.43
   },
   {
-   "ticker": "CEG",
-   "trades": 11,
-   "total_r": -0.43
+   "ticker": "TSLA",
+   "trades": 5,
+   "total_r": -0.44
   },
   {
    "ticker": "ADI",
@@ -512,11 +512,6 @@
    "total_r": -0.8
   },
   {
-   "ticker": "PYPL",
-   "trades": 6,
-   "total_r": -0.81
-  },
-  {
    "ticker": "MSFT",
    "trades": 7,
    "total_r": -0.82
@@ -525,21 +520,6 @@
    "ticker": "MCHP",
    "trades": 5,
    "total_r": -0.86
-  },
-  {
-   "ticker": "ARM",
-   "trades": 8,
-   "total_r": -0.91
-  },
-  {
-   "ticker": "HON",
-   "trades": 6,
-   "total_r": -1.02
-  },
-  {
-   "ticker": "XEL",
-   "trades": 11,
-   "total_r": -1.06
   },
   {
    "ticker": "NXPI",
@@ -564,12 +544,7 @@
   {
    "ticker": "VRSK",
    "trades": 4,
-   "total_r": -1.26
-  },
-  {
-   "ticker": "MELI",
-   "trades": 7,
-   "total_r": -1.42
+   "total_r": -1.55
   },
   {
    "ticker": "PEP",
@@ -582,14 +557,9 @@
    "total_r": -1.72
   },
   {
-   "ticker": "SBUX",
-   "trades": 5,
-   "total_r": -1.92
-  },
-  {
-   "ticker": "PAYX",
-   "trades": 8,
-   "total_r": -1.95
+   "ticker": "CTAS",
+   "trades": 6,
+   "total_r": -1.97
   },
   {
    "ticker": "CMCSA",
@@ -605,6 +575,11 @@
    "ticker": "ON",
    "trades": 2,
    "total_r": -2.14
+  },
+  {
+   "ticker": "SBUX",
+   "trades": 5,
+   "total_r": -2.19
   },
   {
    "ticker": "FAST",
@@ -627,9 +602,24 @@
    "total_r": -2.69
   },
   {
+   "ticker": "PYPL",
+   "trades": 5,
+   "total_r": -2.78
+  },
+  {
+   "ticker": "ARM",
+   "trades": 7,
+   "total_r": -2.89
+  },
+  {
    "ticker": "CHTR",
    "trades": 4,
    "total_r": -2.91
+  },
+  {
+   "ticker": "XEL",
+   "trades": 10,
+   "total_r": -3.04
   },
   {
    "ticker": "CPRT",
@@ -637,14 +627,24 @@
    "total_r": -3.11
   },
   {
+   "ticker": "HON",
+   "trades": 5,
+   "total_r": -3.49
+  },
+  {
    "ticker": "ABNB",
    "trades": 8,
-   "total_r": -3.84
+   "total_r": -3.82
   },
   {
    "ticker": "GEHC",
    "trades": 4,
    "total_r": -3.89
+  },
+  {
+   "ticker": "PAYX",
+   "trades": 7,
+   "total_r": -3.92
   },
   {
    "ticker": "ADSK",
@@ -667,23 +667,23 @@
    "rule": "price_above_both",
    "desc": "מחיר > SMA50 > SMA200",
    "points": 15,
-   "n_hit": 778,
-   "r_hit": 0.3,
-   "win_hit": 46.4,
-   "n_miss": 327,
-   "r_miss": 0.04,
-   "lift": 0.27,
+   "n_hit": 763,
+   "r_hit": 0.27,
+   "win_hit": 45.2,
+   "n_miss": 323,
+   "r_miss": 0.02,
+   "lift": 0.26,
    "verdict": "מנבא היטב"
   },
   {
    "rule": "sma200_rising",
    "desc": "SMA200 בשיפוע עולה (מול 20 ימים אחורה)",
    "points": 15,
-   "n_hit": 1031,
-   "r_hit": 0.24,
-   "win_hit": 47.7,
-   "n_miss": 74,
-   "r_miss": -0.01,
+   "n_hit": 1013,
+   "r_hit": 0.21,
+   "win_hit": 46.7,
+   "n_miss": 73,
+   "r_miss": -0.04,
    "lift": 0.26,
    "verdict": "מנבא היטב"
   },
@@ -691,35 +691,35 @@
    "rule": "relative_strength",
    "desc": "תשואת 3 חודשים חזקה מ-QQQ",
    "points": 15,
-   "n_hit": 903,
-   "r_hit": 0.25,
-   "win_hit": 48.5,
-   "n_miss": 202,
-   "r_miss": 0.09,
-   "lift": 0.16,
+   "n_hit": 893,
+   "r_hit": 0.22,
+   "win_hit": 47.3,
+   "n_miss": 193,
+   "r_miss": 0.07,
+   "lift": 0.15,
    "verdict": "מנבא היטב"
   },
   {
    "rule": "volume_confirm",
    "desc": "ווליום 5 ימים > פי 1.2 מהממוצע, עם עלייה במחיר",
    "points": 5,
-   "n_hit": 141,
-   "r_hit": 0.36,
-   "win_hit": 48.2,
-   "n_miss": 964,
-   "r_miss": 0.21,
-   "lift": 0.15,
-   "verdict": "מנבא היטב"
+   "n_hit": 136,
+   "r_hit": 0.29,
+   "win_hit": 45.6,
+   "n_miss": 950,
+   "r_miss": 0.18,
+   "lift": 0.1,
+   "verdict": "מנבא חלש"
   },
   {
    "rule": "macd_bullish",
    "desc": "MACD מעל קו הסיגנל",
    "points": 5,
-   "n_hit": 412,
-   "r_hit": 0.27,
-   "win_hit": 44.4,
-   "n_miss": 693,
-   "r_miss": 0.2,
+   "n_hit": 409,
+   "r_hit": 0.24,
+   "win_hit": 43.3,
+   "n_miss": 677,
+   "r_miss": 0.17,
    "lift": 0.07,
    "verdict": "מנבא חלש"
   },
@@ -727,21 +727,21 @@
    "rule": "sma50_rising",
    "desc": "SMA50 בשיפוע עולה (מול 10 ימים אחורה)",
    "points": 15,
-   "n_hit": 1021,
-   "r_hit": 0.23,
-   "win_hit": 47.3,
-   "n_miss": 84,
-   "r_miss": 0.19,
-   "lift": 0.04,
+   "n_hit": 1005,
+   "r_hit": 0.2,
+   "win_hit": 46.3,
+   "n_miss": 81,
+   "r_miss": 0.18,
+   "lift": 0.02,
    "verdict": "מנבא חלש"
   },
   {
    "rule": "golden_alignment",
    "desc": "SMA50 מעל SMA200 (מגמה עולה ארוכת טווח)",
    "points": 20,
-   "n_hit": 1105,
-   "r_hit": 0.22,
-   "win_hit": 46.6,
+   "n_hit": 1086,
+   "r_hit": 0.2,
+   "win_hit": 45.6,
    "n_miss": 0,
    "r_miss": null,
    "lift": null,
@@ -754,8 +754,8 @@
    "n_hit": 0,
    "r_hit": null,
    "win_hit": null,
-   "n_miss": 1105,
-   "r_miss": 0.22,
+   "n_miss": 1086,
+   "r_miss": 0.2,
    "lift": null,
    "verdict": "מעט נתונים"
   },
@@ -766,32 +766,32 @@
    "n_hit": 0,
    "r_hit": null,
    "win_hit": null,
-   "n_miss": 1105,
-   "r_miss": 0.22,
+   "n_miss": 1086,
+   "r_miss": 0.2,
    "lift": null,
    "verdict": "מעט נתונים"
-  },
-  {
-   "rule": "entry_zone",
-   "desc": "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו",
-   "points": 5,
-   "n_hit": 466,
-   "r_hit": 0.22,
-   "win_hit": 42.1,
-   "n_miss": 639,
-   "r_miss": 0.23,
-   "lift": -0.01,
-   "verdict": "ללא ערך"
   },
   {
    "rule": "fresh_golden_cross",
    "desc": "חציית זהב טרייה (SMA50 חצה את SMA200 ב-30 הימים האחרונים)",
    "points": 5,
-   "n_hit": 184,
-   "r_hit": 0.17,
-   "win_hit": 45.1,
-   "n_miss": 921,
-   "r_miss": 0.24,
+   "n_hit": 183,
+   "r_hit": 0.16,
+   "win_hit": 44.8,
+   "n_miss": 903,
+   "r_miss": 0.2,
+   "lift": -0.04,
+   "verdict": "ללא ערך"
+  },
+  {
+   "rule": "entry_zone",
+   "desc": "אזור כניסה: תיקון ל-SMA50 (0%-4% מעליו) או פריצה טרייה מעליו",
+   "points": 5,
+   "n_hit": 443,
+   "r_hit": 0.16,
+   "win_hit": 40.0,
+   "n_miss": 643,
+   "r_miss": 0.22,
    "lift": -0.06,
    "verdict": "ללא ערך"
   },
@@ -799,73 +799,73 @@
    "rule": "overextended",
    "desc": "מתוח מדי: מחיר גבוה ביותר מ-12% מעל SMA50",
    "points": 0,
-   "n_hit": 115,
+   "n_hit": 121,
    "r_hit": 0.46,
-   "win_hit": 60.0,
-   "n_miss": 990,
-   "r_miss": 0.2,
-   "lift": 0.27,
+   "win_hit": 59.5,
+   "n_miss": 965,
+   "r_miss": 0.16,
+   "lift": 0.3,
    "verdict": "פוגע"
   },
   {
    "rule": "rsi_overbought",
    "desc": "RSI מעל 75 (קנוי יתר)",
    "points": -10,
-   "n_hit": 18,
-   "r_hit": 0.57,
-   "win_hit": 61.1,
-   "n_miss": 1087,
-   "r_miss": 0.22,
-   "lift": 0.35,
+   "n_hit": 17,
+   "r_hit": 0.49,
+   "win_hit": 58.8,
+   "n_miss": 1069,
+   "r_miss": 0.19,
+   "lift": 0.3,
    "verdict": "פוגע"
   }
  ],
  "cost_pct": 0.1,
  "benchmark": {
   "qqq": {
-   "start": "2024-11-04",
-   "end": "2026-12-18",
-   "return_pct": 40.9,
+   "start": "2024-11-08",
+   "end": "2026-12-24",
+   "return_pct": 34.0,
    "max_dd_pct": 22.8
   },
   "strategy_1pct": {
-   "return_pct": 156.6,
-   "max_dd_pct": 21.3,
-   "taken": 443,
-   "skipped": 357,
+   "return_pct": 117.0,
+   "max_dd_pct": 18.0,
+   "taken": 433,
+   "skipped": 352,
    "max_pos": 10
   },
   "strategy_2pct": {
-   "return_pct": 445.0,
-   "max_dd_pct": 39.0,
-   "taken": 443,
-   "skipped": 357,
+   "return_pct": 295.9,
+   "max_dd_pct": 33.9,
+   "taken": 433,
+   "skipped": 352,
    "max_pos": 10
   }
  },
  "periods": {
   "cutoff": "2025-11-20",
   "before": {
-   "trades": 416,
-   "win_rate": 47.8,
-   "avg_r": 0.35,
-   "total_r": 147.1,
-   "avg_pct": 1.64,
-   "avg_days": 9.0,
+   "trades": 400,
+   "win_rate": 46.0,
+   "avg_r": 0.31,
+   "total_r": 122.8,
+   "avg_pct": 1.49,
+   "avg_days": 8.8,
    "max_dd_r": 23.8,
-   "profit_factor": 1.76,
-   "avg_r_gross": 0.38
+   "profit_factor": 1.63,
+   "avg_r_gross": 0.33
   },
   "last_year": {
-   "trades": 384,
-   "win_rate": 46.1,
-   "avg_r": 0.25,
-   "total_r": 95.5,
-   "avg_pct": 1.12,
-   "avg_days": 8.7,
+   "trades": 385,
+   "win_rate": 45.7,
+   "avg_r": 0.24,
+   "total_r": 91.5,
+   "avg_pct": 1.09,
+   "avg_days": 8.5,
    "max_dd_r": 16.6,
-   "profit_factor": 1.53,
-   "avg_r_gross": 0.27
+   "profit_factor": 1.5,
+   "avg_r_gross": 0.26
   }
  },
  "trades": [
@@ -1411,6 +1411,21 @@
   },
   {
    "r_gross": -1.0,
+   "entry_date": "2026-10-26",
+   "exit_date": "2026-10-29",
+   "score": 85,
+   "type": "NOW",
+   "entry": 327.94,
+   "stop": 299.67,
+   "exit": 299.67,
+   "r": -1.01,
+   "pct": -8.72,
+   "days": 3,
+   "reason": "סטופ",
+   "ticker": "NET"
+  },
+  {
+   "r_gross": -1.0,
    "entry_date": "2026-10-23",
    "exit_date": "2026-10-30",
    "score": 85,
@@ -1635,17 +1650,17 @@
    "ticker": "CRWD"
   },
   {
-   "r_gross": 0.66,
+   "r_gross": 0.68,
    "entry_date": "2026-10-16",
-   "exit_date": "2026-12-18",
+   "exit_date": "2026-12-24",
    "score": 90,
    "type": "NOW",
    "entry": 175.43,
    "stop": 161.88,
-   "exit": 184.37,
-   "r": 0.65,
-   "pct": 5.0,
-   "days": 44,
+   "exit": 184.62,
+   "r": 0.67,
+   "pct": 5.14,
+   "days": 48,
    "reason": "פתוחה",
    "ticker": "ABNB"
   },
@@ -1741,6 +1756,21 @@
   },
   {
    "r_gross": -1.0,
+   "entry_date": "2026-10-15",
+   "exit_date": "2026-10-16",
+   "score": 85,
+   "type": "LIMIT",
+   "entry": 310.55,
+   "stop": 295.64,
+   "exit": 295.64,
+   "r": -1.02,
+   "pct": -4.9,
+   "days": 1,
+   "reason": "סטופ",
+   "ticker": "NET"
+  },
+  {
+   "r_gross": -1.0,
    "entry_date": "2026-10-14",
    "exit_date": "2026-10-15",
    "score": 85,
@@ -1753,21 +1783,6 @@
    "days": 1,
    "reason": "סטופ",
    "ticker": "NVDA"
-  },
-  {
-   "r_gross": 2.0,
-   "entry_date": "2026-10-14",
-   "exit_date": "2026-10-29",
-   "score": 85,
-   "type": "NOW",
-   "entry": 147.43,
-   "stop": 140.13,
-   "exit": 162.05,
-   "r": 1.98,
-   "pct": 9.82,
-   "days": 11,
-   "reason": "יעד 2R",
-   "ticker": "GILD"
   },
   {
    "r_gross": -1.0,
@@ -1963,21 +1978,6 @@
    "days": 2,
    "reason": "יעד 2R",
    "ticker": "BIIB"
-  },
-  {
-   "r_gross": 2.0,
-   "entry_date": "2026-10-05",
-   "exit_date": "2026-10-12",
-   "score": 95,
-   "type": "LIMIT",
-   "entry": 142.22,
-   "stop": 137.63,
-   "exit": 151.4,
-   "r": 1.97,
-   "pct": 6.35,
-   "days": 5,
-   "reason": "יעד 2R",
-   "ticker": "GILD"
   },
   {
    "r_gross": -1.21,
@@ -2563,6 +2563,21 @@
    "days": 7,
    "reason": "יעד 2R",
    "ticker": "BUG"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-09-02",
+   "exit_date": "2026-09-09",
+   "score": 80,
+   "type": "LIMIT",
+   "entry": 271.0,
+   "stop": 254.65,
+   "exit": 303.7,
+   "r": 1.98,
+   "pct": 11.97,
+   "days": 4,
+   "reason": "יעד 2R",
+   "ticker": "NET"
   },
   {
    "r_gross": -1.0,
@@ -3345,21 +3360,6 @@
    "ticker": "GOOG"
   },
   {
-   "r_gross": 2.0,
-   "entry_date": "2026-07-16",
-   "exit_date": "2026-08-19",
-   "score": 75,
-   "type": "NOW",
-   "entry": 130.35,
-   "stop": 121.94,
-   "exit": 147.17,
-   "r": 1.98,
-   "pct": 12.8,
-   "days": 24,
-   "reason": "יעד 2R",
-   "ticker": "GILD"
-  },
-  {
    "r_gross": 0.66,
    "entry_date": "2026-07-16",
    "exit_date": "2026-07-24",
@@ -3665,9 +3665,9 @@
    "exit_date": "2026-07-06",
    "score": 80,
    "type": "LIMIT",
-   "entry": 70.81,
-   "stop": 65.66,
-   "exit": 68.74,
+   "entry": 70.6,
+   "stop": 65.46,
+   "exit": 68.53,
    "r": -0.42,
    "pct": -3.03,
    "days": 1,
@@ -3946,6 +3946,21 @@
   },
   {
    "r_gross": 2.0,
+   "entry_date": "2026-06-11",
+   "exit_date": "2026-06-29",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 217.24,
+   "stop": 202.96,
+   "exit": 245.8,
+   "r": 1.98,
+   "pct": 13.05,
+   "days": 11,
+   "reason": "יעד 2R",
+   "ticker": "NET"
+  },
+  {
+   "r_gross": 2.0,
    "entry_date": "2026-06-10",
    "exit_date": "2026-07-27",
    "score": 80,
@@ -4025,9 +4040,9 @@
    "exit_date": "2026-06-08",
    "score": 85,
    "type": "LIMIT",
-   "entry": 385.24,
-   "stop": 370.13,
-   "exit": 395.25,
+   "entry": 384.53,
+   "stop": 369.45,
+   "exit": 394.53,
    "r": 0.64,
    "pct": 2.5,
    "days": 1,
@@ -4078,6 +4093,21 @@
    "days": 41,
    "reason": "מתחת SMA50",
    "ticker": "ABNB"
+  },
+  {
+   "r_gross": 2.0,
+   "entry_date": "2026-05-21",
+   "exit_date": "2026-06-01",
+   "score": 75,
+   "type": "NOW",
+   "entry": 210.49,
+   "stop": 193.32,
+   "exit": 244.83,
+   "r": 1.99,
+   "pct": 16.21,
+   "days": 6,
+   "reason": "יעד 2R",
+   "ticker": "NET"
   },
   {
    "r_gross": 2.0,
@@ -4153,6 +4183,21 @@
    "days": 0,
    "reason": "סטופ",
    "ticker": "ROST"
+  },
+  {
+   "r_gross": -1.0,
+   "entry_date": "2026-05-08",
+   "exit_date": "2026-05-08",
+   "score": 90,
+   "type": "LIMIT",
+   "entry": 208.44,
+   "stop": 195.99,
+   "exit": 195.99,
+   "r": -1.02,
+   "pct": -6.07,
+   "days": 0,
+   "reason": "סטופ",
+   "ticker": "NET"
   },
   {
    "r_gross": 2.0,
@@ -4712,21 +4757,6 @@
   {
    "r_gross": -1.0,
    "entry_date": "2026-03-18",
-   "exit_date": "2026-03-27",
-   "score": 80,
-   "type": "LIMIT",
-   "entry": 136.92,
-   "stop": 132.28,
-   "exit": 132.28,
-   "r": -1.03,
-   "pct": -3.49,
-   "days": 7,
-   "reason": "סטופ",
-   "ticker": "GILD"
-  },
-  {
-   "r_gross": -1.0,
-   "entry_date": "2026-03-18",
    "exit_date": "2026-03-30",
    "score": 85,
    "type": "NOW",
@@ -4925,9 +4955,9 @@
    "exit_date": "2026-03-17",
    "score": 80,
    "type": "LIMIT",
-   "entry": 42.2,
-   "stop": 40.26,
-   "exit": 43.08,
+   "entry": 42.07,
+   "stop": 40.14,
+   "exit": 42.95,
    "r": 0.43,
    "pct": 1.98,
    "days": 3,
@@ -5338,36 +5368,6 @@
    "days": 11,
    "reason": "סטופ",
    "ticker": "GEHC"
-  },
-  {
-   "r_gross": -1.0,
-   "entry_date": "2026-02-12",
-   "exit_date": "2026-02-12",
-   "score": 80,
-   "type": "LIMIT",
-   "entry": 77.86,
-   "stop": 75.38,
-   "exit": 75.38,
-   "r": -1.03,
-   "pct": -3.29,
-   "days": 0,
-   "reason": "סטופ",
-   "ticker": "CSCO"
-  },
-  {
-   "r_gross": 2.0,
-   "entry_date": "2026-02-11",
-   "exit_date": "2026-02-27",
-   "score": 85,
-   "type": "NOW",
-   "entry": 40.13,
-   "stop": 38.43,
-   "exit": 43.54,
-   "r": 1.98,
-   "pct": 8.4,
-   "days": 11,
-   "reason": "יעד 2R",
-   "ticker": "MNST"
   }
  ]
 }
