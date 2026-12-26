@@ -1,0 +1,28 @@
+name: check ticker (temporary)
+on: workflow_dispatch
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: |
+          python - <<'PY'
+          import yaml, scanner
+          from engine import analyze
+          cfg = yaml.safe_load(open("config.yaml"))
+          d = scanner.download(["ONDS", "QQQ"], cfg)
+          df = d.get("ONDS")
+          print("bars", None if df is None else len(df))
+          if df is not None:
+              c = df["Close"]; v = df["Volume"]
+              print("last close", round(float(c.iloc[-1]), 2), "avg $vol 50d (M)", round(float((c * v).tail(50).mean()) / 1e6, 1))
+              print("SMA50", round(float(c.rolling(50).mean().iloc[-1]), 2), "SMA200", round(float(c.rolling(200).mean().iloc[-1]), 2))
+              r = analyze("ONDS", df, d["QQQ"], cfg)
+              if r:
+                  print("signal", r["signal"], "buy", r["buy_score"], "sell", r["sell_score"], "blocked", r.get("blocked"))
+                  for x in r["buy_rules"]:
+                      print("  ", "✓" if x.get("hit") else "✗", x["desc"], x.get("points"))
+          PY
