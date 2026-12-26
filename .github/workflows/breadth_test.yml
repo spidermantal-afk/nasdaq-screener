@@ -1,0 +1,14 @@
+name: breadth backtest 5y (temporary)
+on: workflow_dispatch
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      matrix: {universe: [ndx100, full]}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt
+      - run: python breadth_bt.py --universe ${{ matrix.universe }} --period 5y 2>/dev/null
