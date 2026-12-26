@@ -1,0 +1,12 @@
+name: ML experiment (temporary)
+on: workflow_dispatch
+jobs:
+  ml:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r requirements.txt scikit-learn
+      - run: python ml_bt.py --universe ndx100 --period 8y 2>/dev/null
