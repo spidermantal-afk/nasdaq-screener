@@ -217,6 +217,27 @@ def load_names():
     return out
 
 
+def write_flow(data, results, bench_sym, path, days=20):
+    """Small file for the "market flow" tab: each stock's % path over the last 20 trading days."""
+    out = []
+    for r in results + [{"ticker": bench_sym}]:
+        df = data.get(r["ticker"])
+        if df is None or "Close" not in df:
+            continue
+        c = df["Close"].dropna()
+        if len(c) < days + 1:
+            continue
+        c = c.iloc[-(days + 1):]
+        base = float(c.iloc[0])
+        if base <= 0:
+            continue
+        out.append(dict(t=r["ticker"], n=r.get("name"), s=r.get("buy_score"), sig=r.get("signal"),
+                        b=bool(r.get("blocked")), p=[round((float(v) / base - 1) * 100, 2) for v in c],
+                        d1=round((float(c.iloc[-1]) / float(c.iloc[-2]) - 1) * 100, 2), px=round(float(c.iloc[-1]), 2)))
+    json.dump({"days": days, "rows": out}, open(path, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"flow: {len(out)} stocks → {path}")
+
+
 def write_charts(data, tickers, folder, days=180):
     """Small per-stock price files for the dashboard chart: close, SMA50, SMA200 for the last ~9 months."""
     folder = Path(folder)
@@ -334,6 +355,10 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
                          out_path.parent / "charts")
         except Exception as e:
             print("charts failed:", e, file=sys.stderr)
+        try:
+            write_flow(data, results, bench_sym, out_path.parent / "flow.json")
+        except Exception as e:
+            print("flow failed:", e, file=sys.stderr)
     if full:
         min_score = cfg["thresholds"]["watch"] - 10   # also near the threshold – could cross it during the day
         base = set(load_universe(cfg, "ndx100"))

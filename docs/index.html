@@ -58,6 +58,11 @@
   .lg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:4px}
   .lg i{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-inline-end:4px;border-radius:2px}
   .help{padding:6px 24px 10px;max-width:980px}
+  .flwrap{padding:10px 24px 24px} @media(max-width:600px){.flwrap{padding:8px 8px 16px}}
+  .ftape{white-space:nowrap;overflow:hidden;direction:ltr;border-bottom:1px solid var(--line);padding:4px 0 8px;font-size:13px}
+  .ftape span{display:inline-block;animation:fmv 40s linear infinite;padding-left:100%}
+  @keyframes fmv{to{transform:translateX(-100%)}}
+  @media (prefers-reduced-motion:reduce){.ftape span{animation:none}}
   .help h3{font-size:16px;margin:24px 0 8px}
   .help table{width:100%;margin:0}
   .help td{white-space:normal;vertical-align:top;line-height:1.6}
@@ -71,7 +76,7 @@
 <body>
 <header>
   <h1>📈 סורק NASDAQ: ממוצעים 50/200</h1>
-  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button><button class="tab" data-v="help" onclick="setView('help')">איך זה עובד</button></div>
+  <div class="tabs"><button class="tab on" data-v="scan" onclick="setView('scan')">סריקה</button><button class="tab" data-v="flow" onclick="setView('flow')">זרם השוק</button><button class="tab" data-v="live" onclick="setView('live')">מעקב חי</button><button class="tab" data-v="bt" onclick="setView('bt')">בקטסט</button><button class="tab" data-v="help" onclick="setView('help')">איך זה עובד</button></div>
   <span class="meta" id="meta">—</span>
   <a id="scanNow" class="tab" target="_blank" rel="noopener" onclick="scanHint()" style="text-decoration:none;white-space:nowrap;padding:7px 14px;border:1px solid var(--line);border-radius:8px;color:var(--txt);font-size:14px">🔄 סרוק עכשיו</a>
   <span id="scanHint" class="meta" style="display:none;color:var(--watch)">בדף שנפתח: לחץ <b>Run workflow</b> ואז שוב <b>Run workflow</b> הירוק. אחרי כ־3 דקות רענן את הדשבורד.</span>
@@ -98,6 +103,18 @@
   <table><thead><tr><th>מניה</th><th>מחיר</th><th>מאז יום המסחר הראשון</th><th>ימי מסחר</th><th>SMA50 בעוד</th><th>ציון מלא בעוד</th></tr></thead><tbody id="youngTb"></tbody></table>
   <p class="note">השיטה צריכה 220 ימי מסחר (ממוצע 200 ימים ועוד בדיקת כיוון). עד אז המניה מוצגת כאן עם גרף מחיר בלבד, ומקבלת התראות SEC. ברגע שתהיה מספיק היסטוריה, היא תעבור לטבלה הראשית לבד.</p>
 </div>
+</div>
+<div id="flowView" style="display:none">
+  <div class="flwrap" style="max-width:1100px">
+    <div class="ftape"><span id="ftTxt"></span></div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:6px 0">
+      <div><div style="color:var(--mut);font-size:13px">כל קו = מניה, 20 ימי המסחר האחרונים · כרטיסים: 6 הציונים הגבוהים ו־6 הנמוכים</div>
+        <div><b id="fUp" style="color:var(--buy);font-size:26px">0</b> <span style="color:var(--mut)">▲ עלו</span> &nbsp; <b id="fDn" style="color:var(--sell);font-size:26px">0</b> <span style="color:var(--mut)">▼ ירדו</span></div></div>
+      <button class="tab" onclick="flowReplay()">↻ הפעל שוב</button>
+    </div>
+    <canvas id="flowCv" role="img" aria-label="זרם השוק: קווי 20 הימים האחרונים של כל המניות, שמתפצלים לכרטיסים של הציונים הגבוהים והנמוכים" style="width:100%;height:520px;display:block;cursor:pointer;background:#0b0f19;border-radius:10px"></canvas>
+    <div id="flowInfo" aria-live="polite" aria-atomic="true" style="color:var(--mut);font-size:13px;margin-top:8px">לחיצה על כרטיס: קו המניה מודגש. לחיצה שנייה: פותחת את המניה במסך הסריקה</div>
+  </div>
 </div>
 <div id="btView" style="display:none">
   <div class="bar" id="btUni"></div>
@@ -229,6 +246,8 @@ function setView(v){view=v;
   document.getElementById("btView").style.display=v==="bt"?"":"none";
   document.getElementById("liveView").style.display=v==="live"?"":"none";
   document.getElementById("helpView").style.display=v==="help"?"":"none";
+  document.getElementById("flowView").style.display=v==="flow"?"":"none";
+  if(v==="flow") loadFlow(); else flowStop();
   if(v==="help") renderHelp();
   if(v==="bt"&&!bt) loadBt();
   if(v==="live"&&!lv) loadLive();
@@ -393,6 +412,7 @@ function renderHelp(){
     ${A("🔴","איתות מכירה","רלוונטי רק אם המניה אצלך: המגמה נשברה.")}
     ${A("🐻 / 🐂","מסנן השוק הופעל / הוסר","🐂 היא ההתראה החשובה: מגיעה עם 10 המועמדות המובילות (ציון, חוזק מול QQQ, עד 3 לסקטור), כניסה, סטופ ויעד, והסבר איך להשתמש ברשימה.")}
     ${A("🚧","קנייה חסומה","מניה עם ציון קנייה שהמסנן עוצר (שוק חלש או דוח קרוב). מועמדת לרגע שהמסנן יוסר. לא לקנות עכשיו.")}
+    ${A("🌊","לשונית זרם השוק","כל קו הוא מניה ב־20 הימים האחרונים (ירוק עלתה, אדום ירדה, כחול QQQ). הקווים מתפצלים ל־6 הציונים הגבוהים ול־6 הנמוכים. לחיצה על כרטיס מדגישה את המניה, לחיצה שנייה פותחת אותה.")}
     ${A("📋","עדכון יומי","כל יום חול ב־16:00 בערך: מצב השוק, הציונים הגבוהים, מועמדות חדשות ודוחות השבוע.")}
     ${A("🏖️ ⏰","חג / מסחר מקוצר","בעדכון היומי ובסיכום השבועי: ימים שהבורסה סגורה או נסגרת מוקדם. ביום חג נשלחת רק הודעה קצרה.")}
     ${A("🌟","צלב זהב במניה","מידע לרשימת מעקב, לא איתות קנייה. ממוצע 50 חצה מעל ממוצע 200.")}
@@ -459,6 +479,82 @@ function updMeta(){
 (function(){const o=location.hostname.split(".")[0], r=location.pathname.split("/").filter(Boolean)[0]||"nasdaq-screener";
   const a=document.getElementById("scanNow"); if(a) a.href=`https://github.com/${o}/${r}/actions/workflows/scan.yml`;})();
 function scanHint(){const h=document.getElementById("scanHint"); h.style.display=""; setTimeout(()=>h.style.display="none",60000);}
+/* ---------- market flow tab ---------- */
+let FL=null, flSel=null, flT0=null, flRaf=null, flRows=null;
+const FRM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function loadFlow(){
+  if(!FL){try{const r=await fetch("flow.json?"+(data?.generated||""));if(!r.ok)throw 0;FL=await r.json();}
+    catch(e){document.getElementById("flowInfo").textContent="זרם השוק יופיע אחרי הסריקה הבאה.";return}}
+  flowPrep(); flowReplay();
+}
+function flowPrep(){
+  const rows=FL.rows, bench=(data?.market?.symbol)||"QQQ";
+  flRows={all:rows.filter(x=>x.t!==bench), q:rows.find(x=>x.t===bench)};
+  const sc=flRows.all.filter(x=>x.s!=null).sort((a,b)=>b.s-a.s||b.p[b.p.length-1]-a.p[a.p.length-1]);
+  flRows.top=sc.slice(0,6); flRows.bot=sc.slice(-6).reverse();
+  const mv=[...flRows.all].sort((a,b)=>Math.abs(b.d1)-Math.abs(a.d1)).slice(0,12);
+  const items=(flRows.q?[flRows.q]:[]).concat(mv);
+  document.getElementById("ftTxt").innerHTML=items.map(x=>`<b>${esc(x.t)}</b> ${x.px} <span style="color:${x.d1>=0?'var(--buy)':'var(--sell)'}">${x.d1>=0?'▲':'▼'}${Math.abs(x.d1)}%</span>`).join("&nbsp;&nbsp;·&nbsp;&nbsp;");
+}
+function flowStop(){if(flRaf){cancelAnimationFrame(flRaf);flRaf=null}}
+function flowReplay(){flowStop();flT0=null;flSel=null;
+  document.getElementById("flowInfo").textContent="לחיצה על כרטיס: קו המניה מודגש. לחיצה שנייה: פותחת את המניה במסך הסריקה";
+  if(FRM){flowFrame(1e9);return}
+  const loop=ts=>{if(flT0===null)flT0=ts;flowFrame(ts-flT0);flRaf=requestAnimationFrame(loop)};flRaf=requestAnimationFrame(loop);}
+function flowGeom(){const cv=document.getElementById("flowCv"),W=cv.clientWidth,H=cv.clientHeight;
+  const narrow=W<560, fx1=W*(narrow?.42:.5), cx0=W*(narrow?.55:.62), cw=W-cx0-6, ch=Math.min(34,(H/2-24)/6-4);
+  return {cv,W,H,fx0:6,fx1,cx0,cw,ch,gap:4};}
+function flowCardY(g,j,green){return green?12+j*(g.ch+g.gap):g.H-12-(6-j)*(g.ch+g.gap)}
+function flowFrame(el){
+  const g=flowGeom(), cv=g.cv, d=devicePixelRatio||1;
+  if(cv.width!==Math.round(g.W*d)){cv.width=g.W*d;cv.height=g.H*d}
+  const c=cv.getContext("2d"); c.setTransform(d,0,0,d,0,0); c.clearRect(0,0,g.W,g.H); c.direction="ltr";
+  const all=flRows.all, L=all[0]?.p.length||21;
+  const mx=Math.max(4,...all.map(x=>Math.max(...x.p.map(Math.abs))))*1.04;
+  const X=i=>g.fx0+(g.fx1-g.fx0)*i/(L-1), Y=v=>g.H/2-v/mx*(g.H/2-16);
+  const ease=x=>1-Math.pow(1-x,3), p1=Math.min(1,el/1900), p2=Math.max(0,Math.min(1,(el-1700)/1300)), n=p1*(L-1);
+  c.font="11px sans-serif";c.fillStyle="#8b96ad";c.fillText("לפני 20 ימים",g.fx0+2,g.H-4);c.fillText("היום",g.fx1-26,g.H-4);
+  c.fillText("+"+mx.toFixed(0)+"%",g.fx0+2,14);
+  const drawPath=(x,hi)=>{c.beginPath();const fi=Math.floor(n);
+    for(let i=0;i<=fi;i++){const xx=X(i),yy=Y(x.p[i]);i?c.lineTo(xx,yy):c.moveTo(xx,yy)}
+    if(fi<L-1){const f=n-fi;c.lineTo(X(fi)+(X(fi+1)-X(fi))*f,Y(x.p[fi]+(x.p[fi+1]-x.p[fi])*f))}c.stroke()};
+  all.forEach(x=>{const up=x.p[L-1]>0;c.globalAlpha=flSel?.1:.33;c.strokeStyle=up?"#1fbf75":"#ef5050";c.lineWidth=1;drawPath(x)});
+  if(flRows.q){c.globalAlpha=.95;c.strokeStyle="#8fb3ff";c.lineWidth=2;drawPath(flRows.q)}
+  if(flSel){c.globalAlpha=1;c.strokeStyle="#ffffff";c.lineWidth=2.4;drawPath(flSel)}
+  c.globalAlpha=.9;c.strokeStyle="#e6eaf2";c.lineWidth=1.1;c.beginPath();c.moveTo(g.fx0,g.H/2);c.lineTo(g.fx1+6,g.H/2);c.stroke();
+  c.globalAlpha=.2;c.beginPath();c.moveTo(g.fx1,8);c.lineTo(g.fx1,g.H-16);c.stroke();
+  if(flRows.q){c.globalAlpha=1;c.fillStyle="#8fb3ff";c.fillText(flRows.q.t,g.fx0+4,Y(flRows.q.p[Math.floor(n)])-5)}
+  const up=all.filter(x=>x.p[L-1]>0).length;
+  document.getElementById("fUp").textContent=Math.round(up*ease(p1));document.getElementById("fDn").textContent=Math.round((all.length-up)*ease(p1));
+  if(p2<=0)return;
+  const dash=(el/40)%12;
+  [[flRows.top,true],[flRows.bot,false]].forEach(([arr,gr])=>arr.forEach((x,j)=>{
+    const y0=Y(x.p[L-1]),x0=g.fx1,x1=g.cx0,cy=flowCardY(g,j,gr),y1=cy+g.ch/2,hi=flSel===x,col=gr?"#1fbf75":"#ef5050";
+    c.globalAlpha=flSel&&!hi?.18:.85;c.strokeStyle=hi?"#ffffff":col;c.lineWidth=hi?2.4:1.4;
+    c.setLineDash(FRM||p2<1?[]:[6,6]);c.lineDashOffset=-dash;
+    const u=ease(p2),mxp=(x0+x1)/2;c.beginPath();c.moveTo(x0,y0);
+    for(let i=1;i<=30*u;i++){const t=i/30,a=1-t;c.lineTo(a*a*a*x0+3*a*a*t*mxp+3*a*t*t*mxp+t*t*t*x1,a*a*a*y0+3*a*a*t*y0+3*a*t*t*y1+t*t*t*y1)}
+    c.stroke();c.setLineDash([]);
+    c.globalAlpha=1;c.fillStyle=col;c.beginPath();c.arc(x0,y0,2.6,0,7);c.fill();
+    const a=ease(Math.max(0,Math.min(1,(p2-.35)/.65)));if(a<=0)return;
+    const cx=x1+(1-a)*14;c.globalAlpha=a*(flSel&&!hi?.35:1);
+    c.fillStyle=gr?"rgba(31,191,117,.16)":"rgba(239,80,80,.16)";c.strokeStyle=hi?"#ffffff":col;c.lineWidth=hi?1.6:1;
+    c.beginPath();c.roundRect?c.roundRect(cx,cy,g.cw,g.ch,6):c.rect(cx,cy,g.cw,g.ch);c.fill();c.stroke();
+    c.fillStyle="#e6eaf2";c.font="500 12px sans-serif";c.textAlign="left";c.fillText(x.t+(x.b?" 🚧":""),cx+7,cy+13);
+    const r20=x.p[L-1];c.fillStyle=gr?"#5dcaa5":"#f09595";c.font="11px sans-serif";c.fillText("20d "+(r20>0?"+":"")+r20.toFixed(1)+"%",cx+7,cy+g.ch-7);
+    c.fillStyle="#e6eaf2";c.textAlign="right";c.font="500 14px sans-serif";c.fillText(x.s,cx+g.cw-7,cy+g.ch/2+5);c.textAlign="left";
+    c.fillStyle=col;c.beginPath();c.arc(x1,y1,3.2,0,7);c.fill()}));
+  c.globalAlpha=1;
+}
+document.getElementById("flowCv").addEventListener("click",e=>{
+  if(!flRows) return; const g=flowGeom(),b=g.cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let hit=null;
+  [[flRows.top,true],[flRows.bot,false]].forEach(([arr,gr])=>arr.forEach((s,j)=>{const cy=flowCardY(g,j,gr);if(x>=g.cx0&&y>=cy&&y<=cy+g.ch)hit=s}));
+  if(hit&&flSel===hit){setView("scan");filter="ALL";q=hit.t;document.getElementById("q").value=hit.t;open=hit.t;render();scrollTo({top:0,behavior:"smooth"});return}
+  flSel=hit||null;
+  document.getElementById("flowInfo").textContent=flSel?`${flSel.t}${flSel.n?" · "+flSel.n:""}: ${(flSel.p.at(-1)>0?"+":"")+flSel.p.at(-1).toFixed(1)}% ב־20 ימים · ציון ${flSel.s}${flSel.b?" · חסומה כרגע":""} · לחיצה נוספת פותחת את המניה`:"לחיצה על כרטיס: קו המניה מודגש. לחיצה שנייה: פותחת את המניה במסך הסריקה";
+  if(FRM) flowFrame(1e9);
+});
+addEventListener("resize",()=>{if(view==="flow"&&FRM&&flRows)flowFrame(1e9)});
 setInterval(updMeta,60000);
 load();
 </script>
