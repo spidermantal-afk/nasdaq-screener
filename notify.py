@@ -203,6 +203,9 @@ def session_note(r):
     return line
 
 
+DISCLAIMER = "<i>מידע בלבד, לא ייעוץ השקעות</i>"
+
+
 def buy_msg(r, url):
     p = r["plan"]
     entry = (f"כניסה במחיר שוק: <b>{p['entry']}</b>" if p["entry_type"] == "NOW"
@@ -219,7 +222,7 @@ def buy_msg(r, url):
             f"יעדים: {' / '.join(map(str, p['targets']))}\n"
             + "".join(f"• {h}\n" for h in hits)
             + extra + skipped_note(r["ticker"])
-            + (f'<a href="{url}">לדשבורד</a>' if url else ""))
+            + (f'<a href="{url}">לדשבורד</a>\n' if url else "") + DISCLAIMER)
 
 
 STATE = BASE / "docs" / "notify_state.json"
@@ -410,6 +413,7 @@ def flip_message(cur, url, personal=False):
     if rest > 0:
         L.append(f"עוד {rest} מניות בקנייה" + (f" (על {skipped} מהן דילגנו בגלל מגבלת הסקטור)" if skipped else "")
                  + " מופיעות בדשבורד" + (f': <a href="{url}">לדשבורד</a>' if url else ""))
+    L.append(DISCLAIMER)
     return "\n\n".join(L)
 
 
@@ -539,7 +543,7 @@ def main(test=False):
         names = [m.split("<b>")[1].split("</b>")[0] for m in buys]
         buys = [f"🟢 <b>{len(names)} מניות עברו לקנייה</b>\n{', '.join(names)}\n"
                 f"הרבה מעברים בבת אחת, כנראה בגלל שינוי בהגדרות או תזוזה חדה בשוק.\n"
-                + (f'<a href="{url}">לפרטים בדשבורד</a>' if url else "")]
+                + (f'<a href="{url}">לפרטים בדשבורד</a>\n' if url else "") + DISCLAIMER]
     personal = [x.strip() for x in str(chat).split(",") if x.strip()]
     for m in others:
         send(m, token, chat)
