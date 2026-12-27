@@ -87,6 +87,7 @@ notify:
   tracking_alerts: false   # live paper-trade updates (fill / near stop / stop / target) – false = dashboard + weekly summary only
   holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
   extra_chat_ids: [210211521, 1240887986, 351243018, 397693908]   # more Telegram recipients
+  group_chat_id: -5367197812   # Telegram group NASDAQ_DAILY_TRADE – general alerts go here only (personal ones stay private)
 
 portfolio:
   max_open: 10

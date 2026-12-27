@@ -23,7 +23,7 @@ def send(text):
     if token and not chat:
         chat = notify.discover_chat_id(token)
     if token and chat:
-        notify.send(text, token, chat)
+        notify.send(text, token, chat, _expand=False)   # system health – only to you
     print(text)
 
 

@@ -72,14 +72,31 @@ def label(text):
     return first + "\n" + info + (nl + rest if rest else "")
 
 
+def group_id():
+    """notify.group_chat_id in config.yaml – when set, general alerts go to the group only."""
+    try:
+        cfg = yaml.safe_load(open(BASE / "config.yaml", encoding="utf-8")).get("notify", {})
+        g = str(cfg.get("group_chat_id") or "").strip()
+        return g or None
+    except Exception:
+        return None
+
+
+def broadcast_ids(chat):
+    """Who gets a general alert: the group if there is one, otherwise you + extra_chat_ids."""
+    g = group_id()
+    if g:
+        return [g]
+    ids = [c.strip() for c in str(chat).split(",") if c.strip()]
+    return ids + [x for x in extra_chat_ids() if x not in ids]
+
+
 def send(text, token, chat, _expand=True):
     if token == "ntfy":
         return send_ntfy(text, chat, os.getenv("PAGES_URL", ""))
     text = label(text)
-    ids = [c.strip() for c in str(chat).split(",") if c.strip()]
-    if _expand:
-        ids += [x for x in extra_chat_ids() if x not in ids]
-    if len(ids) > 1:                      # several recipients, comma-separated
+    ids = broadcast_ids(chat) if _expand else [c.strip() for c in str(chat).split(",") if c.strip()]
+    if len(ids) > 1 or (ids and ids[0] != str(chat).strip()):                      # several recipients, comma-separated
         for c in ids:
             try:
                 send(text, token, c, _expand=False)
@@ -343,6 +360,18 @@ def top_picks(cur, n=10, per_sector=3):
     return picks, len(buys), skipped
 
 
+def flip_sizes(cur):
+    """Private follow-up to the group's top-10 message: share counts for your account."""
+    picks, _, _ = top_picks(cur)
+    rows = []
+    for r, _sec in picks:
+        sz = sizing_line(r)
+        if sz and "כמות" in sz:
+            rows.append(f"• {r['ticker']}: " + sz.split("<b>כמות: ")[1].split("</b>")[0])
+    return ("💰 <b>כמויות לפי התיק שלך (רק אליך)</b>\n" + "\n".join(rows)
+            + "\n<i>כל כמות מחושבת לעסקה בנפרד. כל הרשימה יחד יכולה לעבור את גודל התיק</i>") if rows else ""
+
+
 def flip_message(cur, url, personal=False):
     picks, total, skipped = top_picks(cur)
     m = cur.get("market") or {}
@@ -447,11 +476,18 @@ def main(test=False):
             flipped_up = True
             try:
                 personal_ids = [x.strip() for x in str(chat).split(",") if x.strip()]
-                for c in personal_ids:
-                    send(flip_message(cur, url, personal=True), token, c, _expand=False)
-                for c in extra_chat_ids():
-                    if c not in personal_ids:
-                        send(flip_message(cur, url), token, c, _expand=False)
+                if group_id():
+                    send(flip_message(cur, url), token, chat)                  # → the group
+                    sz = flip_sizes(cur)
+                    if sz:
+                        for c in personal_ids:                                  # your share counts, only to you
+                            send(sz, token, c, _expand=False)
+                else:
+                    for c in personal_ids:
+                        send(flip_message(cur, url, personal=True), token, c, _expand=False)
+                    for c in extra_chat_ids():
+                        if c not in personal_ids:
+                            send(flip_message(cur, url), token, c, _expand=False)
             except Exception as e:
                 print("flip message failed:", e, file=sys.stderr)
                 send("🐂 <b>מסנן השוק הוסר!</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי קנייה חוזרים לפעול.\n"
@@ -459,7 +495,7 @@ def main(test=False):
     ds_new, ds_old = (cur.get("data_source") or {}).get("backup"), ((prev or {}).get("data_source") or {}).get("backup")
     if prev is not None and bool(ds_new) != bool(ds_old):
         send(f"⚠️ <b>Yahoo לא זמין</b>: הנתונים הגיעו ממקור גיבוי ({ds_new}). המחירים הם מחירי סגירה יומיים, בלי פרה ואפטר."
-             if ds_new else "✅ <b>Yahoo חזר לפעול</b>: הנתונים שוב מגיעים מהמקור הרגיל.", token, chat)
+             if ds_new else "✅ <b>Yahoo חזר לפעול</b>: הנתונים שוב מגיעים מהמקור הרגיל.", token, chat, _expand=False)
     st = load_state()
     try:
         extra_msgs = blocked_alerts(cur, st, url, cfg.get("blocked_min_score", 85)) if cfg.get("blocked_alerts", True) else []
@@ -513,6 +549,11 @@ def main(test=False):
         line = sizing_line(sized[tk]) if tk in sized else ""
         if not line:
             send(m, token, chat)
+            continue
+        if group_id():
+            send(m, token, chat)                                                 # → the group
+            for c in personal:                                                   # share count, only to you
+                send(f"💰 <b>{tk}</b>: {line.strip()}", token, c, _expand=False)
             continue
         # with position size → only to you; the same alert without it → to everyone else
         for c in personal:
