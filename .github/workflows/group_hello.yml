@@ -1,0 +1,23 @@
+name: group test message (temporary)
+on: workflow_dispatch
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyyaml
+      - run: |
+          python - <<'PY'
+          import os, notify
+          notify.send("👋 <b>הקבוצה מחוברת לסורק NASDAQ</b>\n"
+                      "מעכשיו כל ההתראות מגיעות לכאן: איתותי קנייה, 🚧 קניות חסומות, צלבים, דיווחי SEC, "
+                      "העדכון היומי (בערך ב־16:00) והסיכום השבועי.\n"
+                      "<i>מידע בלבד, לא ייעוץ השקעות. כל אחד מחליט לבד וקובע סטופ אצל הברוקר.</i>",
+                      os.environ["TELEGRAM_TOKEN"], os.environ["TELEGRAM_CHAT_ID"])
+          print("sent")
+          PY
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
