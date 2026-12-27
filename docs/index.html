@@ -88,7 +88,7 @@
 <div id="mktChart" style="margin:8px 24px 0;display:none"></div>
 <div class="kpis" id="kpis"></div>
 <div class="bar"><span id="filters" style="display:flex;gap:8px;flex-wrap:wrap"></span>
-  <input class="search" id="q" placeholder="🔍 חיפוש מניה (למשל NVDA)" oninput="q=this.value.trim().toUpperCase();render()" autocomplete="off"></div>
+  <span style="position:relative;margin-inline-start:auto;display:inline-flex;align-items:center"><input class="search" id="q" placeholder="🔍 חיפוש מניה (למשל NVDA)" oninput="q=this.value.trim().toUpperCase();render()" autocomplete="off" style="margin:0;padding-inline-end:30px"><button id="qx" type="button" aria-label="נקה חיפוש" onclick="clearSearch()" style="display:none;position:absolute;inset-inline-end:6px;background:none;border:0;color:var(--mut);font-size:16px;cursor:pointer;padding:2px 6px">✕</button></span></div>
 
 <table>
   <thead><tr>
@@ -173,6 +173,7 @@ async function load(){
 }
 
 function render(){
+  const qx=document.getElementById("qx"); if(qx) qx.style.display=q?"":"none";
   const res=data.results||[];
   const cnt=s=>res.filter(r=>r.signal===s).length;
   const t=data.thresholds||{};
@@ -240,7 +241,11 @@ function detail(r){
 
 
 let bt=null, view="scan";
-function setView(v){view=v;
+function clearSearch(){q="";open=null;const i=document.getElementById("q");if(i)i.value="";
+  filter=(data?.results||[]).some(r=>r.signal==="BUY")?"BUY":"WATCH";render();}
+function setView(v){
+  if(v==="scan"&&view==="scan"&&(q||open)) clearSearch();   // second tap on "סריקה" → back to the full list
+  view=v;
   document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.v===v));
   document.getElementById("scanView").style.display=v==="scan"?"":"none";
   document.getElementById("btView").style.display=v==="bt"?"":"none";
