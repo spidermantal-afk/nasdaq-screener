@@ -474,7 +474,9 @@ function updMeta(){
   const nsTxt=ns?(same?"":ns.toLocaleDateString("he-IL",{...tz,weekday:"long"})+" ")+ns.toLocaleTimeString("he-IL",{...tz,hour:"2-digit",minute:"2-digit"}):"";
   el.innerHTML=`עודכן ${esc(data.generated)}${age?` <b style="color:${warn?"var(--watch)":"inherit"}">(${age})</b>`:""} · ${data.analyzed} מניות נותחו`
     +(nsTxt?` · הסריקה הבאה בערך ב־${nsTxt}`:"")
-    +(warn?` · <span style="color:var(--watch)">⚠️ הסריקה מתעכבת</span>`:"");
+    +(warn?` · <span style="color:var(--watch)">⚠️ הסריקה מתעכבת</span>`:"")
+    +(Date.now()-justUpdated<15000?` · <b style="color:var(--buy)">🔄 עודכן עכשיו</b>`:"");
+  if(Date.now()-justUpdated<15000) setTimeout(updMeta,15500);
 }
 (function(){const o=location.hostname.split(".")[0], r=location.pathname.split("/").filter(Boolean)[0]||"nasdaq-screener";
   const a=document.getElementById("scanNow"); if(a) a.href=`https://github.com/${o}/${r}/actions/workflows/scan.yml`;})();
@@ -558,6 +560,21 @@ document.getElementById("flowCv").addEventListener("click",e=>{
   if(FRM) flowFrame(1e9);
 });
 addEventListener("resize",()=>{if(view==="flow"&&FRM&&flRows)flowFrame(1e9)});
+/* ---------- auto refresh: check for a new scan every 5 minutes while the page is open ---------- */
+var justUpdated=0;
+async function autoRefresh(){
+  if(document.hidden||!data) return;
+  try{
+    const r=await fetch("results.json?"+Date.now()); if(!r.ok) return; const nd=await r.json();
+    if(!nd.generated||nd.generated===data.generated) return;
+    data=nd; for(const k in CH) delete CH[k];
+    render(); justUpdated=Date.now(); updMeta();
+    if(lv) loadLive();
+    if(FL){try{const f=await fetch("flow.json?"+Date.now()); if(f.ok){FL=await f.json(); flowPrep(); if(view==="flow"&&!flRaf) flowFrame(1e9);}}catch(e){}}
+  }catch(e){}
+}
+setInterval(autoRefresh,5*60000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden) autoRefresh()});
 setInterval(updMeta,60000);
 load();
 </script>
