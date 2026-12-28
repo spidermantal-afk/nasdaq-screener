@@ -15,8 +15,8 @@
     181.94
    ],
    "status": "PENDING",
-   "last_price": 178.6,
-   "updated": "2026-12-28 15:30"
+   "last_price": 179.0,
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "VRSK-2026-12-16-1",
@@ -35,7 +35,7 @@
    "fill": 202.84,
    "fill_date": "2026-12-16",
    "last_price": 215.45,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": true,
    "open_r": 1.25,
    "open_pct": 6.22,
@@ -58,7 +58,7 @@
    ],
    "status": "PENDING",
    "last_price": 266.13,
-   "updated": "2026-12-28 15:30"
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "CSCO-2026-12-17-3",
@@ -74,8 +74,8 @@
     121.79
    ],
    "status": "PENDING",
-   "last_price": 133.0,
-   "updated": "2026-12-28 15:30"
+   "last_price": 133.5,
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "ABNB-2026-12-16-4",
@@ -93,11 +93,11 @@
    "status": "OPEN",
    "fill": 182.65,
    "fill_date": "2026-12-16",
-   "last_price": 184.75,
-   "updated": "2026-12-28 15:30",
+   "last_price": 184.12,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": 0.23,
-   "open_pct": 1.15,
+   "open_r": 0.16,
+   "open_pct": 0.8,
    "warned": []
   },
   {
@@ -117,7 +117,7 @@
    "fill": 466.6,
    "fill_date": "2026-12-17",
    "last_price": 479.39,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": false,
    "open_r": 0.73,
    "open_pct": 2.74,
@@ -140,7 +140,7 @@
    "fill": 304.86,
    "fill_date": "2026-12-17",
    "last_price": 320.19,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": true,
    "open_r": 1.14,
    "open_pct": 5.03,
@@ -165,7 +165,7 @@
    "fill": 224.57,
    "fill_date": "2026-12-17",
    "last_price": 228.32,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": false,
    "open_r": 0.3,
    "open_pct": 1.67,
@@ -188,7 +188,7 @@
    "fill": 116.72,
    "fill_date": "2026-12-17",
    "last_price": 116.32,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": false,
    "open_r": -0.11,
    "open_pct": -0.34,
@@ -210,8 +210,8 @@
     724.36
    ],
    "status": "PENDING",
-   "last_price": 734.99,
-   "updated": "2026-12-28 15:30"
+   "last_price": 720.3,
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "PANW-2026-12-17-10",
@@ -227,8 +227,8 @@
     460.2
    ],
    "status": "PENDING",
-   "last_price": 498.92,
-   "updated": "2026-12-28 15:30"
+   "last_price": 499.61,
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "BIIB-2026-12-16-11",
@@ -245,7 +245,7 @@
    ],
    "status": "PENDING",
    "last_price": 304.43,
-   "updated": "2026-12-28 15:30"
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "REGN-2026-12-16-12",
@@ -262,7 +262,7 @@
    ],
    "status": "PENDING",
    "last_price": 1060.02,
-   "updated": "2026-12-28 15:30"
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "ZS-2026-12-17-13",
@@ -278,8 +278,8 @@
     287.42
    ],
    "status": "PENDING",
-   "last_price": 284.0,
-   "updated": "2026-12-28 15:30"
+   "last_price": 288.0,
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "CDW-2026-12-16-14",
@@ -296,7 +296,7 @@
    ],
    "status": "PENDING",
    "last_price": 188.06,
-   "updated": "2026-12-28 15:30"
+   "updated": "2026-12-28 16:14"
   },
   {
    "id": "AMZN-2026-12-17-15",
@@ -314,11 +314,11 @@
    "status": "OPEN",
    "fill": 256.38,
    "fill_date": "2026-12-17",
-   "last_price": 272.11,
-   "updated": "2026-12-28 15:30",
+   "last_price": 273.13,
+   "updated": "2026-12-28 16:14",
    "armed": true,
-   "open_r": 1.05,
-   "open_pct": 6.14,
+   "open_r": 1.12,
+   "open_pct": 6.53,
    "warned": [
     "plus1r"
    ]
@@ -339,11 +339,11 @@
    "status": "OPEN",
    "fill": 452.44,
    "fill_date": "2026-12-17",
-   "last_price": 455.14,
-   "updated": "2026-12-28 15:30",
+   "last_price": 454.01,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": 0.13,
-   "open_pct": 0.6,
+   "open_r": 0.07,
+   "open_pct": 0.35,
    "warned": []
   },
   {
@@ -363,7 +363,7 @@
    "fill": 532.43,
    "fill_date": "2026-12-17",
    "last_price": 526.0,
-   "updated": "2026-12-28 15:30",
+   "updated": "2026-12-28 16:14",
    "armed": false,
    "open_r": -0.23,
    "open_pct": -1.21,
@@ -385,11 +385,11 @@
    "status": "OPEN",
    "fill": 1027.25,
    "fill_date": "2026-12-17",
-   "last_price": 1056.11,
-   "updated": "2026-12-28 15:30",
+   "last_price": 1055.62,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": 0.72,
-   "open_pct": 2.81,
+   "open_r": 0.71,
+   "open_pct": 2.76,
    "warned": []
   },
   {
@@ -438,11 +438,11 @@
    "status": "OPEN",
    "fill": 104.78,
    "fill_date": "2026-12-18",
-   "last_price": 107.23,
-   "updated": "2026-12-28 15:30",
+   "last_price": 107.1,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": 0.41,
-   "open_pct": 2.34,
+   "open_r": 0.39,
+   "open_pct": 2.21,
    "warned": []
   },
   {
@@ -461,11 +461,11 @@
    "status": "OPEN",
    "fill": 45.05,
    "fill_date": "2026-12-18",
-   "last_price": 45.29,
-   "updated": "2026-12-28 15:30",
+   "last_price": 44.84,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": 0.08,
-   "open_pct": 0.53,
+   "open_r": -0.07,
+   "open_pct": -0.47,
    "warned": []
   },
   {
@@ -484,11 +484,11 @@
    "status": "OPEN",
    "fill": 53.03,
    "fill_date": "2026-12-18",
-   "last_price": 52.6,
-   "updated": "2026-12-28 15:30",
+   "last_price": 52.59,
+   "updated": "2026-12-28 16:14",
    "armed": false,
-   "open_r": -0.14,
-   "open_pct": -0.81,
+   "open_r": -0.15,
+   "open_pct": -0.83,
    "warned": []
   },
   {
@@ -505,11 +505,11 @@
     58.25
    ],
    "status": "PENDING",
-   "last_price": 61.13,
-   "updated": "2026-12-28 15:30"
+   "last_price": 61.6,
+   "updated": "2026-12-28 16:14"
   }
  ],
- "updated": "2026-12-28 15:30",
+ "updated": "2026-12-28 16:14",
  "summary": {
   "signals": 24,
   "pending": 10,
@@ -520,7 +520,7 @@
   "avg_r": -1.0,
   "total_r": -1.0,
   "profit_factor": 0.0,
-  "open_r": 5.56
+  "open_r": 5.31
  },
  "sectors": {
   "SHOP": "Technology",
