@@ -316,6 +316,7 @@ async function loadBt(){
 
 let lv=null;
 const ST={PENDING:["ממתין ללימיט","WATCH"],OPEN:["פתוחה","BUY"],WIN:["יעד ✓","BUY"],LOSS:["סטופ","SELL"],EXIT:["יציאה","NONE"],EXPIRED:["בוטל","NONE"]};
+const lvExt=x=>x.status==="PENDING"&&x.last_price!=null&&x.last_price>x.entry*(1+EXT_PCT/100);
 async function loadLive(){
   try{const r=await fetch("tracking.json?"+Date.now()); if(!r.ok) throw 0; lv=await r.json();}
   catch(e){document.getElementById("lvKpis").innerHTML='<div class="kpi"><span>המעקב החי יתחיל בסריקה הבאה, ברגע שתהיה מניה באיתות קנייה.</span></div>';return;}
@@ -332,8 +333,8 @@ async function loadLive(){
   const P=lv.positions||[], tag=x=>`<span class="sig ${ST[x.status]?.[1]||"NONE"}">${ST[x.status]?.[0]||x.status}</span>`;
   const op=P.filter(x=>x.status==="OPEN"||x.status==="PENDING").sort((a,b)=>b.signal_time.localeCompare(a.signal_time));
   document.getElementById("lvOpen").innerHTML=op.map(x=>`<tr class="row" onclick="lvToggle(this,'${esc(x.ticker)}',${x.fill??x.entry},${x.stop},${x.targets[0]},10)"><td><b>${esc(x.ticker)}</b> <small style="color:var(--mut)">📈</small></td><td>${tag(x)}</td>
-    <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}${x.status==="PENDING"?" <small style='color:var(--watch)'>(לימיט)</small>":""}</td>
-    <td style="color:var(--sell)">${x.stop}</td><td>${x.targets[0]}</td><td>${x.last_price??"—"}</td>
+    <td>${esc(x.signal_time)}</td><td>${x.score}</td><td>${x.fill??x.entry}${lvExt(x)?" <small style='color:var(--mut)' title='המחיר רחוק מהלימיט'>(⏳ מתוחה)</small>":x.status==="PENDING"?" <small style='color:var(--watch)'>(לימיט)</small>":""}</td>
+    <td style="color:var(--sell);${lvExt(x)?"opacity:.35":""}">${x.stop}</td><td style="${lvExt(x)?"opacity:.35":""}">${x.targets[0]} <small dir="ltr" style="color:var(--buy);unicode-bidi:isolate">(+${((x.targets[0]/(x.fill??x.entry)-1)*100).toFixed(1)}%)</small></td><td>${x.last_price??"—"}</td>
     <td>${x.open_pct!=null?sg(x.open_pct,"%"):"—"}</td><td>${x.open_r!=null?sg(x.open_r):"—"}</td></tr>`).join("")||`<tr><td colspan="10" style="color:var(--mut)">אין עסקאות פתוחות</td></tr>`;
   const cl=P.filter(x=>!["OPEN","PENDING"].includes(x.status)).sort((a,b)=>(b.exit_date||"").localeCompare(a.exit_date||""));
   document.getElementById("lvClosed").innerHTML=cl.map(x=>`<tr class="row" onclick="lvToggle(this,'${esc(x.ticker)}',${x.fill??x.entry},${x.stop},${x.targets[0]},10)"><td><b>${esc(x.ticker)}</b> <small style="color:var(--mut)">📈</small></td><td>${tag(x)}</td>
