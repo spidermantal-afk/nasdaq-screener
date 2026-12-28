@@ -605,9 +605,8 @@ function sfFrame(el){
     c.beginPath();c.moveTo(low[0][0],low[0][1]);curve(low,false);curve(up,true);c.closePath();
     c.globalAlpha=dim?.16:(hi?.95:.78);c.fillStyle=s.col;c.fill();c.globalAlpha=dim?.1:.55;c.strokeStyle="#0b0f19";c.lineWidth=1;c.stroke();c.globalAlpha=1;
     sfPolys.push({s,y0:y0.slice(),top:top.slice()});
-    if(reveal>=1){if(s.bi===undefined){let bw=-1;s.bi=Math.round(N/2);for(let i=4;i<N-6;i++){if(s.c[i]>bw){bw=s.c[i];s.bi=i}}}
-      const bi=s.bi,bw=y0[bi]-top[bi];
-      if(bw>16){c.fillStyle=dim?"rgba(230,234,242,.25)":"#0b0f19";c.font="500 12px sans-serif";c.textAlign="center";c.fillText(s.he,X(bi),(y0[bi]+top[bi])/2+4)}}
+    if(reveal>=1){const bi=N-3,bw=y0[bi]-top[bi];
+      if(bw>14){c.fillStyle=dim?"rgba(230,234,242,.25)":"#0b0f19";c.font="600 12px sans-serif";c.textAlign="right";c.fillText(s.he,X(bi)-6,(y0[bi]+top[bi])/2+4)}}
     y0=top;});
   c.fillStyle="#8b96ad";c.font="11px sans-serif";c.textAlign="left";c.fillText("לפני 60 ימים",8,H-6);c.textAlign="right";c.fillText("היום",W-8,H-6);
 }
