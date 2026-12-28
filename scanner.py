@@ -217,7 +217,7 @@ def load_names():
     return out
 
 
-def write_sector_flow(data, results, folder, days=60, max_lookups=40):
+def write_sector_flow(data, results, folder, days=60, max_lookups=100):
     """Sector stream for the "market flow" tab: per sector, how many stocks were in a strong trend
     (close > SMA50 > SMA200) on each of the last 60 trading days. Sectors are cached in docs/sectors.json."""
     folder = Path(folder)
