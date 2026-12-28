@@ -238,6 +238,56 @@ STATE = BASE / "docs" / "notify_state.json"
 TZ_IL = ZoneInfo("Asia/Jerusalem")
 
 
+def fill_alerts(cur, st, url, max_per_day=3, days=14, near_pct=1.0):
+    """🎯 The only trade alert: a BUY with a limit entry (pullback to SMA50) whose price has now reached
+    the limit. Backtest (NASDAQ-100, 8y): same quality as the whole system (~47% win, +0.32R) with ~4 alerts
+    a week, vs. ~8 alerts a week when alerting at signal time. At most max_per_day per day, best score first.
+    A limit stays armed for `days` calendar days after the last BUY-limit signal (backtest: 10 trading days)."""
+    now = datetime.now(TZ_IL)
+    today = now.strftime("%Y-%m-%d")
+    pend = st.setdefault("limits", {})
+    sent = st.setdefault("fill_sent", {})
+    if sent.get("day") != today:
+        sent.clear()
+        sent.update(day=today, tickers=[])
+    weak = (cur.get("market") or {}).get("weak")
+    res = {r["ticker"]: r for r in cur["results"]}
+    for t, r in res.items():                       # arm / refresh limits from current BUY-limit signals
+        p = r.get("plan") or {}
+        if r["signal"] == "BUY" and p.get("entry_type") == "LIMIT" and not weak:
+            pend[t] = dict(entry=p["entry"], stop=p["stop"], targets=p["targets"], risk_pct=p["risk_pct"],
+                           score=r["buy_score"], since=today)
+    for t in [t for t, x in pend.items() if (now.date() - datetime.strptime(x["since"], "%Y-%m-%d").date()).days > days]:
+        del pend[t]
+    if weak:
+        return []
+    hits = []
+    for t, x in pend.items():
+        r = res.get(t)
+        if not r or t in sent["tickers"] or r.get("session") not in (None, "regular"):
+            continue
+        if r.get("earnings_days") is not None and 0 <= r["earnings_days"] <= 5:
+            continue
+        if x["stop"] < r["price"] <= x["entry"] * (1 + near_pct / 100):
+            hits.append((r, x))
+    room = max(0, max_per_day - len(sent["tickers"]))
+    hits = sorted(hits, key=lambda h: (-h[1]["score"], h[0]["atr"] / h[0]["price"]))[:room]
+    out = []
+    for r, x in hits:
+        sent["tickers"].append(r["ticker"])
+        pend.pop(r["ticker"], None)
+        tgt = x["targets"][0]
+        out.append((r["ticker"],
+            f"🎯 <b>{r['ticker']}</b>{_nm(r)} · הגיעה לנקודת הכניסה\n"
+            f"מחיר עכשיו: <b>{r['price']}</b> · כניסה (לימיט): <b>{x['entry']}</b>\n"
+            f"סטופ לוס: <b>{x['stop']}</b> (−{x['risk_pct']}%)\n"
+            f"יעד 2R: <b>{tgt}</b> (+{(tgt / x['entry'] - 1) * 100:.1f}%)\n"
+            + vol_line(r) + f"ציון: {x['score']} · השוק: QQQ מעל SMA200 ✓\n"
+            + (f'<a href="{url}">לגרף בדשבורד</a>\n' if url else "") + DISCLAIMER,
+            dict(r, plan=dict(r.get("plan") or {}, entry=x["entry"], stop=x["stop"]))))
+    return out
+
+
 def load_state():
     try:
         return json.load(open(STATE, encoding="utf-8"))
@@ -485,6 +535,9 @@ def main(test=False):
         if m_new["weak"]:
             send("🐻 <b>מסנן השוק הופעל</b>\nQQQ ירד מתחת לממוצע 200 הימים. לא נכנסים לעסקאות חדשות עד שהמגמה תתהפך.\n"
                  + market_line(m_new), token, chat)
+        elif not cfg.get("flip_top10", True):
+            send("🐂 <b>מסנן השוק הוסר</b>\nQQQ עלה מעל ממוצע 200 הימים. התראות 🎯 חוזרות לפעול.\n"
+                 + market_line(m_new), token, chat)
         else:
             flipped_up = True
             try:
@@ -517,6 +570,14 @@ def main(test=False):
             extra_msgs.append(dg)
         for m in extra_msgs:
             send(m, token, chat)
+        if cfg.get("fill_alerts", False):
+            personal_ids = [x.strip() for x in str(chat).split(",") if x.strip()]
+            for tk, m, rr in fill_alerts(cur, st, url, int(cfg.get("fill_max_per_day", 3))):
+                send(m, token, chat)
+                line = sizing_line(rr)
+                if line and "כמות" in line:
+                    for c in personal_ids:                         # share count, only to you
+                        send(f"💰 <b>{tk}</b>: {line.strip()}", token, c, _expand=False)
         save_state(st)
     except Exception as e:
         print("blocked/digest failed:", e, file=sys.stderr)

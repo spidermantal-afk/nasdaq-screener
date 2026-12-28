@@ -79,11 +79,14 @@ backtest:
 #  Phone alerts (Telegram) – the token and chat id are kept in GitHub Secrets
 # ---------------------------------------------------------------------
 notify:
-  new_buy: true        # alert on a stock that just turned BUY
+  new_buy: false       # alert at signal time – off: replaced by 🎯 fill alerts (backtest: same quality, half the alerts)
+  fill_alerts: true    # 🎯 the trade alert: a BUY-limit stock whose price has reached the entry now
+  fill_max_per_day: 3  # at most this many 🎯 alerts a day
+  flip_top10: false    # market filter lifted: false = one short line, true = the top-10 list
   new_watch: false     # alert on a stock that just turned WATCH
-  blocked_alerts: true     # 🚧 a stock that scores BUY but is held back by the market filter / earnings
+  blocked_alerts: false    # 🚧 a stock that scores BUY but is held back by the market filter / earnings
   blocked_min_score: 85    # 🚧 only for scores from here up
-  daily_digest: true       # 📋 one summary a day at ~16:00 Israel time, weekdays
+  daily_digest: false      # 📋 one summary a day at ~16:00 Israel time, weekdays
   tracking_alerts: false   # live paper-trade updates (fill / near stop / stop / target) – false = dashboard + weekly summary only
   holdings: []         # the stocks you hold, e.g. [NVDA, MSFT] – alert on a sell signal / break below SMA50
   extra_chat_ids: [210211521, 1240887986, 351243018, 397693908]   # more Telegram recipients
