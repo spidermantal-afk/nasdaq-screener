@@ -114,6 +114,10 @@
     </div>
     <canvas id="flowCv" role="img" aria-label="זרם השוק: קווי 20 הימים האחרונים של כל המניות, שמתפצלים לכרטיסים של הציונים הגבוהים והנמוכים" style="width:100%;height:max(520px,min(72vh,760px));display:block;cursor:pointer;background:#0b0f19;border-radius:10px"></canvas>
     <div id="flowInfo" aria-live="polite" aria-atomic="true" style="color:var(--mut);font-size:13px;margin-top:8px">לחיצה על כרטיס: קו המניה מודגש. לחיצה שנייה: פותחת את המניה במסך הסריקה</div>
+    <h3 style="font-size:16px;margin:28px 0 4px">זרם הסקטורים</h3>
+    <div style="color:var(--mut);font-size:13px;margin-bottom:6px">עובי כל שכבה = כמה מניות בסקטור היו במגמה חזקה (מחיר מעל SMA50 מעל SMA200), בכל אחד מ־60 ימי המסחר האחרונים</div>
+    <canvas id="secCv" role="img" aria-label="זרם הסקטורים: גרף זרימה של מספר המניות החזקות בכל סקטור לאורך 60 ימים" style="width:100%;height:max(380px,min(50vh,520px));display:block;cursor:pointer;background:#0b0f19;border-radius:10px"></canvas>
+    <div id="secInfo" aria-live="polite" aria-atomic="true" style="color:var(--mut);font-size:13px;margin-top:8px;min-height:20px">לחיצה על שכבה מדגישה את הסקטור</div>
   </div>
 </div>
 <div id="btView" style="display:none">
@@ -252,7 +256,7 @@ function setView(v){
   document.getElementById("liveView").style.display=v==="live"?"":"none";
   document.getElementById("helpView").style.display=v==="help"?"":"none";
   document.getElementById("flowView").style.display=v==="flow"?"":"none";
-  if(v==="flow") loadFlow(); else flowStop();
+  if(v==="flow"){loadFlow();loadSectors();} else {flowStop();sfStop();}
   if(v==="help") renderHelp();
   if(v==="bt"&&!bt) loadBt();
   if(v==="live"&&!lv) loadLive();
@@ -566,6 +570,53 @@ document.getElementById("flowCv").addEventListener("click",e=>{
   if(FRM) flowFrame(1e9);
 });
 addEventListener("resize",()=>{if(view==="flow"&&FRM&&flRows)flowFrame(1e9)});
+/* ---------- sector stream (streamgraph) ---------- */
+const SEC_HE={"Technology":["טכנולוגיה","#6f8fd8"],"Healthcare":["בריאות","#5fb3a2"],"Industrials":["תעשייה","#9a8fd0"],
+ "Consumer Cyclical":["צריכה מחזורית","#c9a36b"],"Consumer Defensive":["צריכה בסיסית","#b8b07a"],"Communication Services":["תקשורת","#c47f9a"],
+ "Financial Services":["פיננסים","#7fa8c4"],"Energy":["אנרגיה","#c9826b"],"Utilities":["תשתיות","#8fa37a"],"Real Estate":["נדל\"ן","#a68f7a"],"Basic Materials":["חומרי גלם","#9aa0a8"]};
+let SF=null,sfSel=null,sfT0=null,sfRaf=null,sfPolys=[];
+async function loadSectors(force){
+  if(!SF||force){try{const r=await fetch("sectors_flow.json?"+Date.now());if(!r.ok)throw 0;SF=await r.json();
+      SF.L=SF.sectors.map(x=>({...x,he:(SEC_HE[x.n]||[x.n,"#8b96ad"])[0],col:(SEC_HE[x.n]||[x.n,"#8b96ad"])[1],cur:x.c.slice()}));}
+    catch(e){document.getElementById("secInfo").textContent="זרם הסקטורים יופיע אחרי הסריקה הבאה.";return}}
+  if(SF.missing) document.getElementById("secInfo").textContent=`עדיין נאספים סקטורים: ${SF.missing} מניות עוד בלי סקטור (מתמלא במהלך הסריקות הקרובות)`;
+  if(!force) sfStart();
+}
+function sfStop(){if(sfRaf){cancelAnimationFrame(sfRaf);sfRaf=null}}
+function sfStart(){sfStop();sfT0=null;if(FRM){sfFrame(1e9);return}
+  const loop=ts=>{if(sfT0===null)sfT0=ts;sfFrame(ts-sfT0);sfRaf=requestAnimationFrame(loop)};sfRaf=requestAnimationFrame(loop)}
+function sfFrame(el){
+  if(!SF||!SF.L.length) return;
+  const cv=document.getElementById("secCv"),W=cv.clientWidth,H=cv.clientHeight,d=devicePixelRatio||1;
+  if(cv.width!==Math.round(W*d)){cv.width=W*d;cv.height=H*d}
+  const c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);c.direction="ltr";
+  const L=SF.L,N=SF.dates.length,t=el/1000,PB=22;if(N<2)return;
+  const reveal=FRM?1:Math.min(1,t/2.2),nShow=Math.max(2,Math.round(N*reveal));
+  L.forEach((s,k)=>{for(let i=0;i<N;i++){const tg=s.c[i]*(FRM?1:1+.03*Math.sin(t*.8+k*.9+i*.12));s.cur[i]+=(tg-s.cur[i])*(FRM?1:.08)}});
+  const tot=[];for(let i=0;i<N;i++)tot.push(L.reduce((a,s)=>a+s.cur[i],0));
+  const mx=Math.max(1,...tot)*1.08,X=i=>8+(W-16)*i/(N-1),sc=v=>v/mx*(H-PB-10);
+  let y0=tot.map(v=>(H-PB)/2+sc(v)/2);sfPolys=[];
+  c.strokeStyle="rgba(139,150,173,.12)";c.lineWidth=1;for(let g=1;g<6;g++){const gx=X(Math.round(g*(N-1)/6));c.beginPath();c.moveTo(gx,6);c.lineTo(gx,H-PB);c.stroke()}
+  const curve=(pts,rev)=>{if(rev)pts=pts.slice().reverse();c.lineTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length-1;i++){c.quadraticCurveTo(pts[i][0],pts[i][1],(pts[i][0]+pts[i+1][0])/2,(pts[i][1]+pts[i+1][1])/2)}c.lineTo(pts[pts.length-1][0],pts[pts.length-1][1])};
+  L.forEach(s=>{
+    const top=y0.map((y,i)=>y-sc(s.cur[i])),low=[],up=[];
+    for(let i=0;i<nShow;i++){low.push([X(i),y0[i]]);up.push([X(i),top[i]])}
+    const dim=sfSel&&sfSel!==s,hi=sfSel===s;
+    c.beginPath();c.moveTo(low[0][0],low[0][1]);curve(low,false);curve(up,true);c.closePath();
+    c.globalAlpha=dim?.16:(hi?.95:.78);c.fillStyle=s.col;c.fill();c.globalAlpha=dim?.1:.55;c.strokeStyle="#0b0f19";c.lineWidth=1;c.stroke();c.globalAlpha=1;
+    sfPolys.push({s,y0:y0.slice(),top:top.slice()});
+    if(reveal>=1){let bi=0,bw=0;for(let i=4;i<N-6;i++){const w=y0[i]-top[i];if(w>bw){bw=w;bi=i}}
+      if(bw>16){c.fillStyle=dim?"rgba(230,234,242,.25)":"#0b0f19";c.font="500 12px sans-serif";c.textAlign="center";c.fillText(s.he,X(bi),(y0[bi]+top[bi])/2+4)}}
+    y0=top;});
+  c.fillStyle="#8b96ad";c.font="11px sans-serif";c.textAlign="left";c.fillText("לפני 60 ימים",8,H-6);c.textAlign="right";c.fillText("היום",W-8,H-6);
+}
+document.getElementById("secCv").addEventListener("click",e=>{
+  if(!SF) return;const cv=e.currentTarget,b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top,N=SF.dates.length,W=cv.clientWidth;
+  const i=Math.max(0,Math.min(N-1,Math.round((x-8)/(W-16)*(N-1))));let hit=null;sfPolys.forEach(p=>{if(y<=p.y0[i]&&y>=p.top[i])hit=p.s});
+  sfSel=hit&&sfSel!==hit?hit:null;
+  document.getElementById("secInfo").textContent=sfSel?`${sfSel.he}: ${sfSel.c[N-1]} מתוך ${sfSel.stocks} מניות במגמה חזקה היום (לפני 60 ימים: ${sfSel.c[0]}) · הציונים הגבוהים: ${sfSel.top.join(", ")}`:"לחיצה על שכבה מדגישה את הסקטור";
+  if(FRM) sfFrame(1e9);});
+
 /* ---------- auto refresh: check for a new scan every 5 minutes while the page is open ---------- */
 var justUpdated=0;
 async function autoRefresh(){
@@ -577,6 +628,7 @@ async function autoRefresh(){
     render(); justUpdated=Date.now(); updMeta();
     if(lv) loadLive();
     if(FL){try{const f=await fetch("flow.json?"+Date.now()); if(f.ok){FL=await f.json(); flowPrep(); if(view==="flow"&&!flRaf) flowFrame(1e9);}}catch(e){}}
+    if(SF){await loadSectors(true); if(view==="flow"&&!sfRaf) sfFrame(1e9);}
   }catch(e){}
 }
 setInterval(autoRefresh,5*60000);

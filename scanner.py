@@ -217,6 +217,57 @@ def load_names():
     return out
 
 
+def write_sector_flow(data, results, folder, days=60, max_lookups=40):
+    """Sector stream for the "market flow" tab: per sector, how many stocks were in a strong trend
+    (close > SMA50 > SMA200) on each of the last 60 trading days. Sectors are cached in docs/sectors.json."""
+    folder = Path(folder)
+    cpath = folder / "sectors.json"
+    try:
+        cache = json.load(open(cpath, encoding="utf-8"))
+    except Exception:
+        cache = {}
+    try:   # reuse what the live tracker already looked up
+        cache.update({k: v for k, v in json.load(open(folder / "tracking.json", encoding="utf-8")).get("sectors", {}).items()
+                      if k not in cache})
+    except Exception:
+        pass
+    looked = 0
+    for r in results:
+        t = r["ticker"]
+        if t in cache or looked >= max_lookups:
+            continue
+        try:
+            import yfinance as yf
+            cache[t] = yf.Ticker(t).info.get("sector") or "Unknown"
+        except Exception:
+            cache[t] = "Unknown"
+        looked += 1
+    json.dump(cache, open(cpath, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+    counts, top, dates = {}, {}, None
+    for r in results:
+        df = data.get(r["ticker"])
+        sec = cache.get(r["ticker"])
+        if df is None or not sec or sec == "Unknown":
+            continue
+        c = df["Close"].dropna()
+        if len(c) < 200 + days:
+            continue
+        s50, s200 = c.rolling(50).mean(), c.rolling(200).mean()
+        strong = ((c > s50) & (s50 > s200)).iloc[-days:].astype(int).tolist()
+        if dates is None:
+            dates = [str(d.date()) for d in c.index[-days:]]
+        if len(strong) != days:
+            continue
+        acc = counts.setdefault(sec, [0] * days)
+        counts[sec] = [a + b for a, b in zip(acc, strong)]
+        top.setdefault(sec, []).append((r.get("buy_score") or 0, r["ticker"]))
+    out = {"dates": dates or [], "missing": sum(1 for r in results if r["ticker"] not in cache),
+           "sectors": [{"n": k, "c": v, "stocks": len(top[k]), "top": [t for _, t in sorted(top[k], reverse=True)[:3]]}
+                       for k, v in sorted(counts.items(), key=lambda kv: -sum(kv[1]))]}
+    json.dump(out, open(folder / "sectors_flow.json", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"sector flow: {len(out['sectors'])} sectors, {looked} new lookups, {out['missing']} without sector yet")
+
+
 def write_flow(data, results, bench_sym, path, days=20):
     """Small file for the "market flow" tab: each stock's % path over the last 20 trading days."""
     out = []
@@ -359,6 +410,10 @@ def run(universe=None, tickers=None, out_path=BASE / "results.json"):
             write_flow(data, results, bench_sym, out_path.parent / "flow.json")
         except Exception as e:
             print("flow failed:", e, file=sys.stderr)
+        try:
+            write_sector_flow(data, results, out_path.parent)
+        except Exception as e:
+            print("sector flow failed:", e, file=sys.stderr)
     if full:
         min_score = cfg["thresholds"]["watch"] - 10   # also near the threshold – could cross it during the day
         base = set(load_universe(cfg, "ndx100"))
