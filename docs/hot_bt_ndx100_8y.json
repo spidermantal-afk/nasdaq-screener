@@ -5,182 +5,182 @@
  "cap_per_day": 3,
  "current": {
   "stats": {
-   "trades": 2756,
-   "win_rate": 48.9,
+   "trades": 2772,
+   "win_rate": 48.8,
    "avg_r": 0.32,
-   "total_r": 892.1,
-   "avg_pct": 1.59,
+   "total_r": 895.2,
+   "avg_pct": 1.58,
    "avg_days": 10.8,
-   "max_dd_r": 73.6,
+   "max_dd_r": 74.6,
    "profit_factor": 1.69,
    "avg_r_gross": 0.35
   },
-  "per_week": 7.69,
+  "per_week": 7.74,
   "portfolio_1pct": {
-   "return_pct": 1475.5,
-   "max_dd_pct": 29.7,
-   "taken": 1221,
-   "skipped": 1535,
+   "return_pct": 1429.3,
+   "max_dd_pct": 29.4,
+   "taken": 1210,
+   "skipped": 1562,
    "max_pos": 10
   },
   "first_half": {
    "years": "2019-2022",
-   "trades": 1148,
-   "win_rate": 50.1,
-   "avg_r": 0.32,
-   "total_r": 371.3,
-   "avg_pct": 1.65,
-   "avg_days": 10.8,
-   "max_dd_r": 73.6,
-   "profit_factor": 1.69,
-   "avg_r_gross": 0.35
+   "trades": 1158,
+   "win_rate": 50.2,
+   "avg_r": 0.33,
+   "total_r": 385.3,
+   "avg_pct": 1.68,
+   "avg_days": 10.7,
+   "max_dd_r": 74.6,
+   "profit_factor": 1.71,
+   "avg_r_gross": 0.36
   },
   "second_half": {
    "years": "2023-2026",
-   "trades": 1608,
-   "win_rate": 48.1,
+   "trades": 1614,
+   "win_rate": 47.8,
    "avg_r": 0.32,
-   "total_r": 520.8,
-   "avg_pct": 1.55,
+   "total_r": 509.8,
+   "avg_pct": 1.51,
    "avg_days": 10.8,
-   "max_dd_r": 43.7,
-   "profit_factor": 1.7,
-   "avg_r_gross": 0.35
+   "max_dd_r": 45.6,
+   "profit_factor": 1.68,
+   "avg_r_gross": 0.34
   },
   "by_year": {
    "2019": {
     "trades": 54,
     "win_rate": 59.3,
-    "avg_r": 0.59,
-    "total_r": 32.0,
-    "avg_pct": 1.96,
+    "avg_r": 0.62,
+    "total_r": 33.7,
+    "avg_pct": 2.08,
     "avg_days": 19.4,
     "max_dd_r": 4.1,
-    "profit_factor": 2.94,
-    "avg_r_gross": 0.62
+    "profit_factor": 3.04,
+    "avg_r_gross": 0.65
    },
    "2020": {
-    "trades": 456,
+    "trades": 460,
     "win_rate": 51.5,
     "avg_r": 0.34,
-    "total_r": 154.2,
-    "avg_pct": 1.93,
+    "total_r": 157.3,
+    "avg_pct": 1.96,
     "avg_days": 9.5,
-    "max_dd_r": 72.8,
-    "profit_factor": 1.68,
-    "avg_r_gross": 0.36
+    "max_dd_r": 73.9,
+    "profit_factor": 1.69,
+    "avg_r_gross": 0.37
    },
    "2021": {
-    "trades": 565,
-    "win_rate": 51.9,
-    "avg_r": 0.38,
-    "total_r": 214.7,
-    "avg_pct": 1.9,
+    "trades": 570,
+    "win_rate": 52.1,
+    "avg_r": 0.39,
+    "total_r": 225.0,
+    "avg_pct": 1.93,
     "avg_days": 11.7,
-    "max_dd_r": 32.0,
-    "profit_factor": 1.88,
-    "avg_r_gross": 0.41
+    "max_dd_r": 31.6,
+    "profit_factor": 1.92,
+    "avg_r_gross": 0.42
    },
    "2022": {
-    "trades": 73,
-    "win_rate": 20.5,
+    "trades": 74,
+    "win_rate": 20.3,
     "avg_r": -0.41,
-    "total_r": -29.6,
-    "avg_pct": -2.27,
-    "avg_days": 4.7,
-    "max_dd_r": 34.8,
-    "profit_factor": 0.47,
-    "avg_r_gross": -0.38
+    "total_r": -30.7,
+    "avg_pct": -2.3,
+    "avg_days": 4.6,
+    "max_dd_r": 35.8,
+    "profit_factor": 0.46,
+    "avg_r_gross": -0.39
    },
    "2023": {
-    "trades": 424,
-    "win_rate": 47.2,
-    "avg_r": 0.28,
-    "total_r": 117.7,
-    "avg_pct": 1.47,
+    "trades": 426,
+    "win_rate": 46.5,
+    "avg_r": 0.26,
+    "total_r": 112.6,
+    "avg_pct": 1.42,
     "avg_days": 12.9,
-    "max_dd_r": 43.7,
-    "profit_factor": 1.59,
-    "avg_r_gross": 0.3
+    "max_dd_r": 45.6,
+    "profit_factor": 1.56,
+    "avg_r_gross": 0.29
    },
    "2024": {
-    "trades": 470,
+    "trades": 472,
     "win_rate": 50.4,
     "avg_r": 0.39,
-    "total_r": 183.2,
-    "avg_pct": 1.74,
-    "avg_days": 11.5,
-    "max_dd_r": 34.7,
+    "total_r": 183.8,
+    "avg_pct": 1.75,
+    "avg_days": 11.6,
+    "max_dd_r": 34.8,
     "profit_factor": 1.86,
     "avg_r_gross": 0.42
    },
    "2025": {
-    "trades": 374,
-    "win_rate": 47.9,
+    "trades": 375,
+    "win_rate": 47.7,
     "avg_r": 0.37,
-    "total_r": 139.0,
-    "avg_pct": 1.79,
+    "total_r": 138.0,
+    "avg_pct": 1.78,
     "avg_days": 9.7,
     "max_dd_r": 24.9,
-    "profit_factor": 1.82,
-    "avg_r_gross": 0.4
+    "profit_factor": 1.81,
+    "avg_r_gross": 0.39
    },
    "2026": {
-    "trades": 340,
-    "win_rate": 46.5,
-    "avg_r": 0.24,
-    "total_r": 80.8,
-    "avg_pct": 1.11,
+    "trades": 341,
+    "win_rate": 46.0,
+    "avg_r": 0.22,
+    "total_r": 75.5,
+    "avg_pct": 1.01,
     "avg_days": 8.3,
-    "max_dd_r": 16.6,
-    "profit_factor": 1.49,
-    "avg_r_gross": 0.26
+    "max_dd_r": 18.3,
+    "profit_factor": 1.45,
+    "avg_r_gross": 0.25
    }
   }
  },
  "hot": {
   "stats": {
-   "trades": 739,
-   "win_rate": 41.8,
+   "trades": 741,
+   "win_rate": 42.0,
    "avg_r": 0.18,
-   "total_r": 135.9,
-   "avg_pct": 0.94,
-   "avg_days": 14.1,
-   "max_dd_r": 38.0,
+   "total_r": 136.6,
+   "avg_pct": 0.96,
+   "avg_days": 14.2,
+   "max_dd_r": 37.9,
    "profit_factor": 1.35,
    "avg_r_gross": 0.21
   },
-  "per_week": 2.06,
+  "per_week": 2.07,
   "portfolio_1pct": {
-   "return_pct": 199.5,
+   "return_pct": 191.2,
    "max_dd_pct": 18.3,
-   "taken": 593,
-   "skipped": 146,
+   "taken": 592,
+   "skipped": 149,
    "max_pos": 10
   },
   "first_half": {
    "years": "2019-2022",
-   "trades": 290,
-   "win_rate": 43.1,
-   "avg_r": 0.23,
-   "total_r": 67.6,
-   "avg_pct": 1.15,
-   "avg_days": 14.6,
+   "trades": 292,
+   "win_rate": 43.8,
+   "avg_r": 0.25,
+   "total_r": 71.6,
+   "avg_pct": 1.25,
+   "avg_days": 14.8,
    "max_dd_r": 20.4,
-   "profit_factor": 1.46,
-   "avg_r_gross": 0.26
+   "profit_factor": 1.5,
+   "avg_r_gross": 0.27
   },
   "second_half": {
    "years": "2023-2026",
    "trades": 449,
-   "win_rate": 41.0,
-   "avg_r": 0.15,
-   "total_r": 68.3,
-   "avg_pct": 0.81,
+   "win_rate": 40.8,
+   "avg_r": 0.14,
+   "total_r": 65.0,
+   "avg_pct": 0.77,
    "avg_days": 13.8,
-   "max_dd_r": 38.0,
-   "profit_factor": 1.28,
-   "avg_r_gross": 0.18
+   "max_dd_r": 37.9,
+   "profit_factor": 1.27,
+   "avg_r_gross": 0.17
   },
   "by_year": {
    "2019": {
@@ -196,24 +196,24 @@
    },
    "2020": {
     "trades": 91,
-    "win_rate": 41.8,
-    "avg_r": 0.16,
-    "total_r": 14.6,
-    "avg_pct": 0.66,
-    "avg_days": 11.3,
+    "win_rate": 42.9,
+    "avg_r": 0.18,
+    "total_r": 16.5,
+    "avg_pct": 0.81,
+    "avg_days": 11.7,
     "max_dd_r": 20.7,
-    "profit_factor": 1.31,
-    "avg_r_gross": 0.18
+    "profit_factor": 1.36,
+    "avg_r_gross": 0.2
    },
    "2021": {
-    "trades": 167,
-    "win_rate": 45.5,
-    "avg_r": 0.31,
-    "total_r": 52.4,
-    "avg_pct": 1.6,
+    "trades": 169,
+    "win_rate": 46.2,
+    "avg_r": 0.32,
+    "total_r": 54.5,
+    "avg_pct": 1.68,
     "avg_days": 16.4,
     "max_dd_r": 20.4,
-    "profit_factor": 1.65,
+    "profit_factor": 1.67,
     "avg_r_gross": 0.34
    },
    "2022": {
@@ -228,23 +228,23 @@
     "avg_r_gross": -0.55
    },
    "2023": {
-    "trades": 119,
-    "win_rate": 36.1,
-    "avg_r": 0.01,
-    "total_r": 1.0,
-    "avg_pct": 0.31,
+    "trades": 117,
+    "win_rate": 35.0,
+    "avg_r": -0.01,
+    "total_r": -1.4,
+    "avg_pct": 0.21,
     "avg_days": 14.5,
-    "max_dd_r": 38.0,
-    "profit_factor": 1.01,
-    "avg_r_gross": 0.03
+    "max_dd_r": 37.9,
+    "profit_factor": 0.98,
+    "avg_r_gross": 0.01
    },
    "2024": {
-    "trades": 140,
-    "win_rate": 45.7,
+    "trades": 141,
+    "win_rate": 46.1,
     "avg_r": 0.28,
-    "total_r": 39.9,
+    "total_r": 40.0,
     "avg_pct": 1.39,
-    "avg_days": 15.2,
+    "avg_days": 15.4,
     "max_dd_r": 7.9,
     "profit_factor": 1.58,
     "avg_r_gross": 0.31
@@ -261,60 +261,60 @@
     "avg_r_gross": 0.24
    },
    "2026": {
-    "trades": 97,
-    "win_rate": 37.1,
-    "avg_r": 0.07,
-    "total_r": 7.0,
-    "avg_pct": 0.25,
-    "avg_days": 11.8,
-    "max_dd_r": 16.6,
-    "profit_factor": 1.12,
-    "avg_r_gross": 0.1
+    "trades": 98,
+    "win_rate": 36.7,
+    "avg_r": 0.06,
+    "total_r": 6.0,
+    "avg_pct": 0.22,
+    "avg_days": 11.7,
+    "max_dd_r": 17.7,
+    "profit_factor": 1.1,
+    "avg_r_gross": 0.08
    }
   }
  },
  "hot_no_cap": {
   "stats": {
-   "trades": 765,
-   "win_rate": 41.7,
+   "trades": 767,
+   "win_rate": 41.9,
    "avg_r": 0.19,
-   "total_r": 141.7,
-   "avg_pct": 0.94,
-   "avg_days": 14.0,
+   "total_r": 142.4,
+   "avg_pct": 0.96,
+   "avg_days": 14.1,
    "max_dd_r": 39.2,
-   "profit_factor": 1.35,
+   "profit_factor": 1.36,
    "avg_r_gross": 0.21
   },
   "per_week": 2.14,
   "portfolio_1pct": {
-   "return_pct": 176.8,
+   "return_pct": 175.3,
    "max_dd_pct": 17.6,
-   "taken": 601,
-   "skipped": 164,
+   "taken": 599,
+   "skipped": 168,
    "max_pos": 10
   },
   "first_half": {
    "years": "2019-2022",
-   "trades": 300,
-   "win_rate": 43.3,
-   "avg_r": 0.24,
-   "total_r": 72.4,
-   "avg_pct": 1.21,
-   "avg_days": 14.5,
+   "trades": 302,
+   "win_rate": 44.0,
+   "avg_r": 0.25,
+   "total_r": 76.3,
+   "avg_pct": 1.3,
+   "avg_days": 14.7,
    "max_dd_r": 20.5,
-   "profit_factor": 1.48,
-   "avg_r_gross": 0.26
+   "profit_factor": 1.51,
+   "avg_r_gross": 0.28
   },
   "second_half": {
    "years": "2023-2026",
    "trades": 465,
-   "win_rate": 40.6,
-   "avg_r": 0.15,
-   "total_r": 69.4,
-   "avg_pct": 0.77,
-   "avg_days": 13.7,
+   "win_rate": 40.4,
+   "avg_r": 0.14,
+   "total_r": 66.1,
+   "avg_pct": 0.74,
+   "avg_days": 13.8,
    "max_dd_r": 39.2,
-   "profit_factor": 1.28,
+   "profit_factor": 1.26,
    "avg_r_gross": 0.17
   },
   "by_year": {
@@ -331,25 +331,25 @@
    },
    "2020": {
     "trades": 94,
-    "win_rate": 41.5,
-    "avg_r": 0.14,
-    "total_r": 13.5,
-    "avg_pct": 0.57,
-    "avg_days": 11.2,
+    "win_rate": 42.6,
+    "avg_r": 0.16,
+    "total_r": 15.4,
+    "avg_pct": 0.72,
+    "avg_days": 11.6,
     "max_dd_r": 23.7,
-    "profit_factor": 1.27,
-    "avg_r_gross": 0.17
+    "profit_factor": 1.31,
+    "avg_r_gross": 0.19
    },
    "2021": {
-    "trades": 174,
-    "win_rate": 46.0,
-    "avg_r": 0.33,
-    "total_r": 58.2,
-    "avg_pct": 1.74,
+    "trades": 176,
+    "win_rate": 46.6,
+    "avg_r": 0.34,
+    "total_r": 60.3,
+    "avg_pct": 1.81,
     "avg_days": 16.2,
     "max_dd_r": 20.5,
-    "profit_factor": 1.7,
-    "avg_r_gross": 0.36
+    "profit_factor": 1.73,
+    "avg_r_gross": 0.37
    },
    "2022": {
     "trades": 15,
@@ -363,25 +363,25 @@
     "avg_r_gross": -0.55
    },
    "2023": {
-    "trades": 124,
-    "win_rate": 34.7,
-    "avg_r": -0.02,
-    "total_r": -2.7,
-    "avg_pct": 0.17,
-    "avg_days": 14.1,
+    "trades": 122,
+    "win_rate": 33.6,
+    "avg_r": -0.04,
+    "total_r": -5.1,
+    "avg_pct": 0.07,
+    "avg_days": 14.2,
     "max_dd_r": 39.2,
-    "profit_factor": 0.96,
-    "avg_r_gross": 0.0
+    "profit_factor": 0.93,
+    "avg_r_gross": -0.02
    },
    "2024": {
-    "trades": 147,
-    "win_rate": 45.6,
-    "avg_r": 0.28,
-    "total_r": 40.5,
+    "trades": 148,
+    "win_rate": 45.9,
+    "avg_r": 0.27,
+    "total_r": 40.7,
     "avg_pct": 1.31,
-    "avg_days": 15.3,
+    "avg_days": 15.5,
     "max_dd_r": 8.8,
-    "profit_factor": 1.56,
+    "profit_factor": 1.57,
     "avg_r_gross": 0.3
    },
    "2025": {
@@ -396,60 +396,600 @@
     "avg_r_gross": 0.29
    },
    "2026": {
-    "trades": 98,
-    "win_rate": 36.7,
-    "avg_r": 0.06,
-    "total_r": 6.0,
-    "avg_pct": 0.21,
-    "avg_days": 11.8,
-    "max_dd_r": 16.6,
-    "profit_factor": 1.1,
-    "avg_r_gross": 0.08
+    "trades": 99,
+    "win_rate": 36.4,
+    "avg_r": 0.05,
+    "total_r": 5.0,
+    "avg_pct": 0.17,
+    "avg_days": 11.7,
+    "max_dd_r": 17.7,
+    "profit_factor": 1.08,
+    "avg_r_gross": 0.07
    }
   }
  },
  "drop_one_gate": {
   "score": {
-   "trades": 1831,
-   "per_week": 5.11,
-   "win_rate": 43.3,
+   "trades": 1835,
+   "per_week": 5.12,
+   "win_rate": 43.2,
    "avg_r": 0.16
   },
   "now": {
    "trades": 900,
    "per_week": 2.51,
-   "win_rate": 42.6,
+   "win_rate": 42.7,
    "avg_r": 0.21
   },
   "rsi": {
-   "trades": 739,
-   "per_week": 2.06,
-   "win_rate": 41.8,
+   "trades": 741,
+   "per_week": 2.07,
+   "win_rate": 42.0,
    "avg_r": 0.18
   },
   "risk": {
-   "trades": 823,
+   "trades": 825,
    "per_week": 2.3,
-   "win_rate": 42.2,
+   "win_rate": 42.3,
    "avg_r": 0.19
   },
   "liquid": {
-   "trades": 745,
-   "per_week": 2.08,
-   "win_rate": 41.7,
+   "trades": 747,
+   "per_week": 2.09,
+   "win_rate": 41.9,
    "avg_r": 0.18
   },
   "rs": {
-   "trades": 739,
-   "per_week": 2.06,
-   "win_rate": 41.8,
+   "trades": 741,
+   "per_week": 2.07,
+   "win_rate": 42.0,
    "avg_r": 0.18
   },
   "calm": {
-   "trades": 751,
+   "trades": 753,
    "per_week": 2.1,
-   "win_rate": 41.7,
+   "win_rate": 41.8,
    "avg_r": 0.18
+  }
+ },
+ "fill_alert": {
+  "stats": {
+   "trades": 1450,
+   "win_rate": 47.3,
+   "avg_r": 0.32,
+   "total_r": 463.0,
+   "avg_pct": 1.2,
+   "avg_days": 5.1,
+   "max_dd_r": 28.7,
+   "profit_factor": 1.66,
+   "avg_r_gross": 0.35
+  },
+  "per_week": 4.05,
+  "portfolio_1pct": {
+   "return_pct": 5000.4,
+   "max_dd_pct": 24.8,
+   "taken": 1398,
+   "skipped": 52,
+   "max_pos": 10
+  },
+  "first_half": {
+   "years": "2019-2022",
+   "trades": 541,
+   "win_rate": 47.1,
+   "avg_r": 0.34,
+   "total_r": 182.7,
+   "avg_pct": 1.29,
+   "avg_days": 4.9,
+   "max_dd_r": 24.4,
+   "profit_factor": 1.7,
+   "avg_r_gross": 0.37
+  },
+  "second_half": {
+   "years": "2023-2026",
+   "trades": 909,
+   "win_rate": 47.4,
+   "avg_r": 0.31,
+   "total_r": 280.3,
+   "avg_pct": 1.15,
+   "avg_days": 5.2,
+   "max_dd_r": 15.6,
+   "profit_factor": 1.63,
+   "avg_r_gross": 0.34
+  },
+  "by_year": {
+   "2019": {
+    "trades": 13,
+    "win_rate": 61.5,
+    "avg_r": 0.91,
+    "total_r": 11.8,
+    "avg_pct": 2.47,
+    "avg_days": 11.2,
+    "max_dd_r": 2.3,
+    "profit_factor": 3.69,
+    "avg_r_gross": 0.95
+   },
+   "2020": {
+    "trades": 215,
+    "win_rate": 54.4,
+    "avg_r": 0.56,
+    "total_r": 119.7,
+    "avg_pct": 2.15,
+    "avg_days": 4.7,
+    "max_dd_r": 19.7,
+    "profit_factor": 2.31,
+    "avg_r_gross": 0.59
+   },
+   "2021": {
+    "trades": 269,
+    "win_rate": 45.0,
+    "avg_r": 0.27,
+    "total_r": 72.2,
+    "avg_pct": 1.09,
+    "avg_days": 5.1,
+    "max_dd_r": 17.5,
+    "profit_factor": 1.56,
+    "avg_r_gross": 0.31
+   },
+   "2022": {
+    "trades": 44,
+    "win_rate": 20.5,
+    "avg_r": -0.48,
+    "total_r": -21.1,
+    "avg_pct": -1.97,
+    "avg_days": 3.2,
+    "max_dd_r": 22.4,
+    "profit_factor": 0.4,
+    "avg_r_gross": -0.45
+   },
+   "2023": {
+    "trades": 224,
+    "win_rate": 46.0,
+    "avg_r": 0.23,
+    "total_r": 52.2,
+    "avg_pct": 0.83,
+    "avg_days": 5.6,
+    "max_dd_r": 15.3,
+    "profit_factor": 1.48,
+    "avg_r_gross": 0.26
+   },
+   "2024": {
+    "trades": 245,
+    "win_rate": 50.6,
+    "avg_r": 0.38,
+    "total_r": 92.5,
+    "avg_pct": 1.42,
+    "avg_days": 5.8,
+    "max_dd_r": 15.6,
+    "profit_factor": 1.82,
+    "avg_r_gross": 0.41
+   },
+   "2025": {
+    "trades": 215,
+    "win_rate": 47.0,
+    "avg_r": 0.36,
+    "total_r": 77.6,
+    "avg_pct": 1.36,
+    "avg_days": 4.9,
+    "max_dd_r": 13.2,
+    "profit_factor": 1.72,
+    "avg_r_gross": 0.39
+   },
+   "2026": {
+    "trades": 225,
+    "win_rate": 45.8,
+    "avg_r": 0.26,
+    "total_r": 58.0,
+    "avg_pct": 0.97,
+    "avg_days": 4.3,
+    "max_dd_r": 9.9,
+    "profit_factor": 1.52,
+    "avg_r_gross": 0.29
+   }
+  }
+ },
+ "fill_alert_90": {
+  "stats": {
+   "trades": 457,
+   "win_rate": 42.5,
+   "avg_r": 0.26,
+   "total_r": 116.9,
+   "avg_pct": 0.92,
+   "avg_days": 4.7,
+   "max_dd_r": 28.0,
+   "profit_factor": 1.48,
+   "avg_r_gross": 0.28
+  },
+  "per_week": 1.28,
+  "portfolio_1pct": {
+   "return_pct": 195.7,
+   "max_dd_pct": 25.2,
+   "taken": 457,
+   "skipped": 0,
+   "max_pos": 10
+  },
+  "first_half": {
+   "years": "2019-2022",
+   "trades": 181,
+   "win_rate": 38.7,
+   "avg_r": 0.19,
+   "total_r": 34.0,
+   "avg_pct": 0.76,
+   "avg_days": 4.5,
+   "max_dd_r": 16.7,
+   "profit_factor": 1.34,
+   "avg_r_gross": 0.22
+  },
+  "second_half": {
+   "years": "2023-2026",
+   "trades": 276,
+   "win_rate": 44.9,
+   "avg_r": 0.3,
+   "total_r": 82.9,
+   "avg_pct": 1.02,
+   "avg_days": 4.9,
+   "max_dd_r": 17.1,
+   "profit_factor": 1.58,
+   "avg_r_gross": 0.33
+  },
+  "by_year": {
+   "2019": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.03,
+    "total_r": -1.0,
+    "avg_pct": -3.08,
+    "avg_days": 18.0,
+    "max_dd_r": 1.0,
+    "profit_factor": 0.0,
+    "avg_r_gross": -1.0
+   },
+   "2020": {
+    "trades": 81,
+    "win_rate": 45.7,
+    "avg_r": 0.37,
+    "total_r": 29.7,
+    "avg_pct": 1.68,
+    "avg_days": 3.9,
+    "max_dd_r": 9.9,
+    "profit_factor": 1.7,
+    "avg_r_gross": 0.4
+   },
+   "2021": {
+    "trades": 83,
+    "win_rate": 34.9,
+    "avg_r": 0.1,
+    "total_r": 8.2,
+    "avg_pct": 0.23,
+    "avg_days": 5.0,
+    "max_dd_r": 8.0,
+    "profit_factor": 1.18,
+    "avg_r_gross": 0.13
+   },
+   "2022": {
+    "trades": 16,
+    "win_rate": 25.0,
+    "avg_r": -0.18,
+    "total_r": -3.0,
+    "avg_pct": -0.9,
+    "avg_days": 3.6,
+    "max_dd_r": 8.8,
+    "profit_factor": 0.74,
+    "avg_r_gross": -0.16
+   },
+   "2023": {
+    "trades": 62,
+    "win_rate": 35.5,
+    "avg_r": -0.06,
+    "total_r": -3.9,
+    "avg_pct": -0.33,
+    "avg_days": 5.3,
+    "max_dd_r": 17.1,
+    "profit_factor": 0.9,
+    "avg_r_gross": -0.03
+   },
+   "2024": {
+    "trades": 74,
+    "win_rate": 58.1,
+    "avg_r": 0.62,
+    "total_r": 46.2,
+    "avg_pct": 2.32,
+    "avg_days": 5.5,
+    "max_dd_r": 3.7,
+    "profit_factor": 2.59,
+    "avg_r_gross": 0.65
+   },
+   "2025": {
+    "trades": 70,
+    "win_rate": 41.4,
+    "avg_r": 0.35,
+    "total_r": 24.2,
+    "avg_pct": 0.91,
+    "avg_days": 4.8,
+    "max_dd_r": 6.3,
+    "profit_factor": 1.62,
+    "avg_r_gross": 0.37
+   },
+   "2026": {
+    "trades": 70,
+    "win_rate": 42.9,
+    "avg_r": 0.23,
+    "total_r": 16.3,
+    "avg_pct": 0.96,
+    "avg_days": 4.2,
+    "max_dd_r": 6.6,
+    "profit_factor": 1.44,
+    "avg_r_gross": 0.26
+   }
+  }
+ },
+ "fill_alert_strict": {
+  "stats": {
+   "trades": 391,
+   "win_rate": 41.9,
+   "avg_r": 0.24,
+   "total_r": 92.0,
+   "avg_pct": 0.83,
+   "avg_days": 4.8,
+   "max_dd_r": 23.5,
+   "profit_factor": 1.43,
+   "avg_r_gross": 0.26
+  },
+  "per_week": 1.09,
+  "portfolio_1pct": {
+   "return_pct": 133.5,
+   "max_dd_pct": 21.8,
+   "taken": 391,
+   "skipped": 0,
+   "max_pos": 10
+  },
+  "first_half": {
+   "years": "2019-2022",
+   "trades": 156,
+   "win_rate": 39.1,
+   "avg_r": 0.19,
+   "total_r": 29.5,
+   "avg_pct": 0.79,
+   "avg_days": 4.6,
+   "max_dd_r": 13.0,
+   "profit_factor": 1.34,
+   "avg_r_gross": 0.22
+  },
+  "second_half": {
+   "years": "2023-2026",
+   "trades": 235,
+   "win_rate": 43.8,
+   "avg_r": 0.27,
+   "total_r": 62.4,
+   "avg_pct": 0.86,
+   "avg_days": 5.0,
+   "max_dd_r": 17.5,
+   "profit_factor": 1.5,
+   "avg_r_gross": 0.3
+  },
+  "by_year": {
+   "2019": {
+    "trades": 1,
+    "win_rate": 0.0,
+    "avg_r": -1.03,
+    "total_r": -1.0,
+    "avg_pct": -3.03,
+    "avg_days": 18.0,
+    "max_dd_r": 1.0,
+    "profit_factor": 0.0,
+    "avg_r_gross": -1.0
+   },
+   "2020": {
+    "trades": 68,
+    "win_rate": 45.6,
+    "avg_r": 0.36,
+    "total_r": 24.3,
+    "avg_pct": 1.56,
+    "avg_days": 3.7,
+    "max_dd_r": 12.0,
+    "profit_factor": 1.67,
+    "avg_r_gross": 0.39
+   },
+   "2021": {
+    "trades": 72,
+    "win_rate": 36.1,
+    "avg_r": 0.11,
+    "total_r": 8.2,
+    "avg_pct": 0.45,
+    "avg_days": 5.4,
+    "max_dd_r": 8.8,
+    "profit_factor": 1.2,
+    "avg_r_gross": 0.14
+   },
+   "2022": {
+    "trades": 15,
+    "win_rate": 26.7,
+    "avg_r": -0.13,
+    "total_r": -1.9,
+    "avg_pct": -0.74,
+    "avg_days": 3.5,
+    "max_dd_r": 7.7,
+    "profit_factor": 0.81,
+    "avg_r_gross": -0.1
+   },
+   "2023": {
+    "trades": 53,
+    "win_rate": 34.0,
+    "avg_r": -0.12,
+    "total_r": -6.2,
+    "avg_pct": -0.62,
+    "avg_days": 5.3,
+    "max_dd_r": 17.5,
+    "profit_factor": 0.82,
+    "avg_r_gross": -0.09
+   },
+   "2024": {
+    "trades": 65,
+    "win_rate": 53.8,
+    "avg_r": 0.55,
+    "total_r": 35.8,
+    "avg_pct": 1.83,
+    "avg_days": 5.7,
+    "max_dd_r": 3.9,
+    "profit_factor": 2.31,
+    "avg_r_gross": 0.58
+   },
+   "2025": {
+    "trades": 60,
+    "win_rate": 43.3,
+    "avg_r": 0.31,
+    "total_r": 18.6,
+    "avg_pct": 1.15,
+    "avg_days": 4.8,
+    "max_dd_r": 5.9,
+    "profit_factor": 1.57,
+    "avg_r_gross": 0.34
+   },
+   "2026": {
+    "trades": 57,
+    "win_rate": 42.1,
+    "avg_r": 0.25,
+    "total_r": 14.2,
+    "avg_pct": 0.84,
+    "avg_days": 4.4,
+    "max_dd_r": 5.3,
+    "profit_factor": 1.47,
+    "avg_r_gross": 0.28
+   }
+  }
+ },
+ "limit_all_no_cap": {
+  "stats": {
+   "trades": 1849,
+   "win_rate": 48.6,
+   "avg_r": 0.34,
+   "total_r": 632.7,
+   "avg_pct": 1.33,
+   "avg_days": 4.8,
+   "max_dd_r": 30.2,
+   "profit_factor": 1.71,
+   "avg_r_gross": 0.37
+  },
+  "per_week": 5.16,
+  "portfolio_1pct": {
+   "return_pct": 8233.3,
+   "max_dd_pct": 27.1,
+   "taken": 1549,
+   "skipped": 300,
+   "max_pos": 10
+  },
+  "first_half": {
+   "years": "2019-2022",
+   "trades": 774,
+   "win_rate": 48.6,
+   "avg_r": 0.36,
+   "total_r": 276.6,
+   "avg_pct": 1.46,
+   "avg_days": 4.6,
+   "max_dd_r": 30.2,
+   "profit_factor": 1.75,
+   "avg_r_gross": 0.39
+  },
+  "second_half": {
+   "years": "2023-2026",
+   "trades": 1075,
+   "win_rate": 48.7,
+   "avg_r": 0.33,
+   "total_r": 356.1,
+   "avg_pct": 1.24,
+   "avg_days": 5.0,
+   "max_dd_r": 27.2,
+   "profit_factor": 1.69,
+   "avg_r_gross": 0.36
+  },
+  "by_year": {
+   "2019": {
+    "trades": 20,
+    "win_rate": 65.0,
+    "avg_r": 0.96,
+    "total_r": 19.2,
+    "avg_pct": 2.94,
+    "avg_days": 9.6,
+    "max_dd_r": 2.3,
+    "profit_factor": 4.07,
+    "avg_r_gross": 1.0
+   },
+   "2020": {
+    "trades": 318,
+    "win_rate": 52.2,
+    "avg_r": 0.46,
+    "total_r": 145.1,
+    "avg_pct": 1.98,
+    "avg_days": 4.2,
+    "max_dd_r": 30.2,
+    "profit_factor": 1.97,
+    "avg_r_gross": 0.49
+   },
+   "2021": {
+    "trades": 373,
+    "win_rate": 48.8,
+    "avg_r": 0.36,
+    "total_r": 133.3,
+    "avg_pct": 1.38,
+    "avg_days": 4.9,
+    "max_dd_r": 21.4,
+    "profit_factor": 1.79,
+    "avg_r_gross": 0.4
+   },
+   "2022": {
+    "trades": 63,
+    "win_rate": 23.8,
+    "avg_r": -0.33,
+    "total_r": -21.0,
+    "avg_pct": -1.22,
+    "avg_days": 3.0,
+    "max_dd_r": 22.6,
+    "profit_factor": 0.56,
+    "avg_r_gross": -0.3
+   },
+   "2023": {
+    "trades": 263,
+    "win_rate": 45.6,
+    "avg_r": 0.19,
+    "total_r": 50.7,
+    "avg_pct": 0.7,
+    "avg_days": 5.5,
+    "max_dd_r": 27.2,
+    "profit_factor": 1.38,
+    "avg_r_gross": 0.22
+   },
+   "2024": {
+    "trades": 309,
+    "win_rate": 52.1,
+    "avg_r": 0.44,
+    "total_r": 136.9,
+    "avg_pct": 1.61,
+    "avg_days": 5.5,
+    "max_dd_r": 19.0,
+    "profit_factor": 2.01,
+    "avg_r_gross": 0.47
+   },
+   "2025": {
+    "trades": 252,
+    "win_rate": 50.4,
+    "avg_r": 0.44,
+    "total_r": 111.1,
+    "avg_pct": 1.7,
+    "avg_days": 4.6,
+    "max_dd_r": 14.3,
+    "profit_factor": 1.94,
+    "avg_r_gross": 0.47
+   },
+   "2026": {
+    "trades": 251,
+    "win_rate": 45.8,
+    "avg_r": 0.23,
+    "total_r": 57.4,
+    "avg_pct": 0.89,
+    "avg_days": 4.2,
+    "max_dd_r": 12.7,
+    "profit_factor": 1.45,
+    "avg_r_gross": 0.26
+   }
   }
  }
 }
