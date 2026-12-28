@@ -55,7 +55,7 @@ def collect(t, df, bench, cfg):
     return out
 
 
-def run_variant(per_stock, passes, thr, cost, cap):
+def run_variant(per_stock, passes, thr, cost, cap, key="signal_date"):
     trades = []
     for t, (df, cands) in per_stock.items():
         sigs = [(i, r["buy_score"], r["plan"], hits) for i, r, hits in cands if passes(r, hits)]
@@ -73,7 +73,7 @@ def run_variant(per_stock, passes, thr, cost, cap):
     if cap:
         by_day = defaultdict(list)
         for x in trades:
-            by_day[x["signal_date"]].append(x)
+            by_day[x[key]].append(x)
         trades = [x for day in by_day.values() for x in sorted(day, key=lambda x: (-x["score"], x["atrp"]))[:cap]]
     return trades
 
@@ -120,6 +120,14 @@ def main():
            "hot": summary(run_variant(per_stock, hot, thr, cost, CAP), weeks),
            "hot_no_cap": summary(run_variant(per_stock, hot, thr, cost, 0), weeks),
            "drop_one_gate": {}}
+    # alert at the moment the limit fills (price reaches the entry), cap 3 per fill day
+    lim = lambda r, m: r["plan"]["entry_type"] == "LIMIT"
+    out["fill_alert"] = summary(run_variant(per_stock, lambda r, m: lim(r, m) and r["buy_score"] >= thr, thr, cost, CAP, "entry_date"), weeks)
+    out["fill_alert_90"] = summary(run_variant(per_stock, lambda r, m: lim(r, m) and r["buy_score"] >= 90, thr, cost, CAP, "entry_date"), weeks)
+    strict = {k: g for k, g in GATES.items() if k != "now"}
+    out["fill_alert_strict"] = summary(run_variant(
+        per_stock, lambda r, m: lim(r, m) and all(g(r, m) for g in strict.values()), thr, cost, CAP, "entry_date"), weeks)
+    out["limit_all_no_cap"] = summary(run_variant(per_stock, lambda r, m: lim(r, m) and r["buy_score"] >= thr, thr, cost, 0), weeks)
     for name in GATES:
         others = {k: g for k, g in GATES.items() if k != name}
         tr = run_variant(per_stock, lambda r, m, o=others: all(g(r, m) for g in o.values()), thr, cost, CAP)
