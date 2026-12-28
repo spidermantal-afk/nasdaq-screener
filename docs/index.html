@@ -564,7 +564,7 @@ function flowFrame(el){
     c.fillStyle=gr?"rgba(31,191,117,.16)":"rgba(239,80,80,.16)";c.strokeStyle=hi?"#ffffff":col;c.lineWidth=hi?1.6:1;
     c.beginPath();c.roundRect?c.roundRect(cx,cy,g.cw,g.ch,6):c.rect(cx,cy,g.cw,g.ch);c.fill();c.stroke();
     c.fillStyle="#e6eaf2";c.font="500 12px sans-serif";c.textAlign="left";c.fillText(x.t+(x.b?" 🚧":""),cx+7,cy+13);
-    const r20=x.p[L-1];c.fillStyle=gr?"#5dcaa5":"#f09595";c.font="11px sans-serif";c.fillText("20d "+(r20>0?"+":"")+r20.toFixed(1)+"%",cx+7,cy+g.ch-7);
+    const r20=x.p[L-1];c.fillStyle=r20>=0?"#5dcaa5":"#f09595";c.font="11px sans-serif";c.fillText("20d "+(r20>0?"+":"")+r20.toFixed(1)+"%",cx+7,cy+g.ch-7);
     c.fillStyle="#e6eaf2";c.textAlign="right";c.font="500 14px sans-serif";c.fillText(x.s,cx+g.cw-7,cy+g.ch/2+5);c.textAlign="left";
     c.fillStyle=col;c.beginPath();c.arc(x1,y1,3.2,0,7);c.fill()}));
   c.globalAlpha=1;
