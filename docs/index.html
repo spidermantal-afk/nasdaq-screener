@@ -208,8 +208,8 @@ function render(){
     let h=`<tr class="row" onclick="toggleRow('${r.ticker}')">
       <td><b>${esc(r.ticker)}</b> <a href="https://finance.yahoo.com/quote/${encodeURIComponent(r.ticker)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none" title="מידע על המניה">ℹ️</a>${r.name?`<br><small style="color:var(--mut);white-space:normal">${esc(r.name)}</small>`:""}${r.from_full?' <small style="color:var(--mut)" title="נמצאה בסריקה היומית של כל הנאסד&quot;ק">●</small>':""}</td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
       <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
-      <td>${r.price}${sesIcon(r.session)}</td><td>${entry}</td><td style="color:var(--sell)">${p.stop??"—"}</td>
-      <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?`${p.targets[0]} <small style="color:var(--buy)">(+${((p.targets[0]/p.entry-1)*100).toFixed(1)}%)</small>`:"—"}</td>
+      <td>${r.price}${sesIcon(r.session)}</td><td>${entry}</td>${isExt(r)?`<td style="color:var(--mut)">—</td><td style="color:var(--mut)">—</td><td class="hide-m" style="color:var(--mut)">—</td>`:`<td style="color:var(--sell)">${p.stop??"—"}</td>
+      <td>${p.risk_pct!=null?p.risk_pct+"%":"—"}</td><td class="hide-m">${p.targets?`${p.targets[0]} <small dir="ltr" style="color:var(--buy);unicode-bidi:isolate">(+${((p.targets[0]/p.entry-1)*100).toFixed(1)}%)</small>`:"—"}</td>`}
       <td class="hide-m">${r.pct_above_sma50}%</td><td class="hide-m">${r.rsi}</td></tr>`;
     if(open===r.ticker) h+=detail(r);
     return h;}).join("") || (q && (data.young||[]).some(y=>y.ticker.startsWith(q)) ? `<tr><td colspan="11" style="color:var(--mut)">המניה נמצאת למטה, ברשימת המניות החדשות</td></tr>` : q
