@@ -204,7 +204,7 @@ function render(){
   if(q && rows.length===1) open=rows[0].ticker;                  // a single match – open its details
   document.getElementById("tb").innerHTML=rows.map(r=>{
     const p=r.plan||{};
-    const entry=p.entry?`${p.entry}${p.entry_type==="LIMIT"?" <small style='color:var(--watch)'>(לימיט)</small>":""}`:"—";
+    const entry=p.entry?`${p.entry}${isExt(r)?" <small style='color:var(--mut)' title='המחיר רחוק מנקודת הכניסה'>(⏳ מתוחה)</small>":p.entry_type==="LIMIT"?" <small style='color:var(--watch)'>(לימיט)</small>":""}`:"—";
     let h=`<tr class="row" onclick="toggleRow('${r.ticker}')">
       <td><b>${esc(r.ticker)}</b> <a href="https://finance.yahoo.com/quote/${encodeURIComponent(r.ticker)}" target="_blank" onclick="event.stopPropagation()" style="text-decoration:none" title="מידע על המניה">ℹ️</a>${r.name?`<br><small style="color:var(--mut);white-space:normal">${esc(r.name)}</small>`:""}${r.from_full?' <small style="color:var(--mut)" title="נמצאה בסריקה היומית של כל הנאסד&quot;ק">●</small>':""}</td><td><span class="sig ${r.signal}">${LBL[r.signal]}</span></td>
       <td>${r.buy_score}${bar(r.buy_score,"var(--buy)")}</td><td>${r.sell_score}${bar(r.sell_score,"var(--sell)")}</td>
@@ -224,17 +224,23 @@ function render(){
   hydrate();
 }
 
+const EXT_PCT=15;   // price this far above a limit entry = "stretched", the plan is not actionable yet
+function isExt(r){const p=r.plan;return !!(p&&p.entry_type==="LIMIT"&&p.entry&&r.price>p.entry*(1+EXT_PCT/100))}
 function toggleRow(t){open=open===t?null:t;render()}
 function detail(r){
   const li=x=>`<li class="${x.hit?"hit":""}"><em>${x.hit?(x.points>0?"+":"")+x.points:"·"}</em>${x.hit?"✔":"✘"} ${esc(x.desc)}</li>`;
   const p=r.plan;
-  const plan=p?`<div class="plan"><b>תוכנית מסחר:</b> ${p.entry_type==="NOW"?"כניסה במחיר השוק":"המתן לתיקון: פקודת לימיט"} ב-<b>${p.entry}</b> ·
+  const ext=isExt(r), gap=ext?Math.round((r.price/p.entry-1)*100):0;
+  const plan=ext?`<div class="plan" style="color:var(--mut)">⏳ <b style="color:var(--txt,#e6eaf2)">מתוחה, ממתינה לתיקון:</b> המחיר (${r.price}) גבוה ב־${gap}% מנקודת הכניסה (${p.entry}, ליד SMA50). כניסה עכשיו פירושה סטופ רחוק מאוד וסיכון גבוה, לכן אין תוכנית פעילה.<br>
+     נקודת הכניסה מחושבת מחדש בכל סריקה ועולה יחד עם SMA50. אם המחיר יתקן אליה, התוכנית תחזור. אם לא, פשוט לא תהיה עסקה.</div>`
+   :p?`<div class="plan"><b>תוכנית מסחר:</b> ${p.entry_type==="NOW"?"כניסה במחיר השוק":"המתן לתיקון: פקודת לימיט"} ב-<b>${p.entry}</b> ·
      סטופ לוס <b style="color:var(--sell)">${p.stop}</b> (−${p.risk_pct}%) · יעדים: ${p.targets.join(" / ")}<br>
      <span style="color:var(--mut)">${esc(p.trailing)}</span></div>`:"";
   const ed=r.earnings?`<div class="plan" style="${r.earnings_days<=7?'border-color:var(--watch)':''}">${r.earnings_days<=7?"⚠️":"📅"} <b>דוח רבעוני:</b> ${esc(r.earnings)} (בעוד ${r.earnings_days} ימים)${r.earnings_days<=7?" · סיכון לפער מחיר מעבר לסטופ":""}</div>`:"";
   const nw=(r.news||[]).length?`<div class="plan"><b>חדשות אחרונות:</b><br>${r.news.map(x=>`📰 ${x.link?`<a href="${esc(x.link)}" target="_blank" style="color:var(--acc)">${esc(x.title)}</a>`:esc(x.title)} <span style="color:var(--mut)">· ${esc(x.source||"")} ${esc(x.date||"")}</span>`).join("<br>")}</div>`:"";
   const bl=r.blocked?`<div class="plan" style="border-color:var(--watch)">⏸️ <b>איתות הקנייה נדחה:</b> ${esc(r.blocked)}</div>`:"";
-  const lv=p?[{v:p.entry,c:"#4c8dff",n:"כניסה"},{v:p.stop,c:"#ef5050",n:"סטופ"},{v:p.targets[0],c:"#1fbf75",n:"יעד 2R"}]:[];
+  const o=ext?.3:1;
+  const lv=p?[{v:p.entry,c:"#4c8dff",n:"כניסה",o},{v:p.stop,c:"#ef5050",n:"סטופ",o},{v:p.targets[0],c:"#1fbf75",n:"יעד 2R",o}]:[];
   return `<tr class="det"><td colspan="11">${bl}${plan}${chartBox(r.ticker,lv)}${ed}${nw}
     <div class="rules"><div><b>חוקי קנייה (${r.buy_score})</b><ul>${r.buy_rules.map(li).join("")}</ul></div>
     <div><b>חוקי מכירה (${r.sell_score})</b><ul>${r.sell_rules.map(li).join("")}</ul></div></div>
@@ -364,7 +370,7 @@ function drawChart(j,lv){
   for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4, y=Y(v); g+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#26304a"/><text x="${W-R+6}" y="${y+4}" fill="#8b96ad" font-size="12">${v.toFixed(v<20?2:0)}</text>`}
   let pm="";
   j.d.forEach((d,i)=>{if(i&&d.slice(5,7)!==j.d[i-1].slice(5,7)){const x=X(i); g+=`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="#1c2438"/><text x="${x+3}" y="${H-8}" fill="#8b96ad" font-size="12">${d.slice(5,7)}/${d.slice(2,4)}</text>`}});
-  let lvs=lv.map(x=>{const y=Y(x.v); return `<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${x.c}" stroke-dasharray="6 4" stroke-width="1.3"/><rect x="${W-R+2}" y="${y-9}" width="${R-4}" height="18" rx="4" fill="${x.c}"/><text x="${W-R+6}" y="${y+4}" fill="#fff" font-size="12">${x.v}</text>`}).join("");
+  let lvs=lv.map(x=>{const y=Y(x.v); return `<g opacity="${x.o??1}"><line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="${x.c}" stroke-dasharray="6 4" stroke-width="1.3"/><rect x="${W-R+2}" y="${y-9}" width="${R-4}" height="18" rx="4" fill="${x.c}"/><text x="${W-R+6}" y="${y+4}" fill="#fff" font-size="12">${x.v}</text></g>`}).join("");
   let cross="";
   for(let i=1;i<N;i++){const a=j.s50[i-1],b=j.s200[i-1],c=j.s50[i],d=j.s200[i]; if([a,b,c,d].includes(null)) continue;
     if(a<=b&&c>d) cross+=`<circle cx="${X(i)}" cy="${Y(c)}" r="7" fill="#e6b422" stroke="#0f1420" stroke-width="2"><title>צלב זהב ${j.d[i]}</title></circle>`;
@@ -377,7 +383,7 @@ function drawChart(j,lv){
     <g class="hv" style="display:none"><line y1="${T}" y2="${H-B}" stroke="#8b96ad" stroke-dasharray="3 3"/><rect y="${T}" width="200" height="66" rx="6" fill="#0f1420" stroke="#26304a"/><text font-size="12" fill="#e6eaf2"></text></g></svg>`;
   CH["_"+id]={j,X,W,L,R,N};
   const fv=a=>a[N-1]!=null?a[N-1]:"—";
-  return svg+`<div class="lg"><span><i style="background:#e6eaf2"></i>מחיר</span><span><i style="background:#4c8dff"></i>SMA50 (${fv(j.s50)})</span><span><i style="background:#f08c3a"></i>SMA200 (${fv(j.s200)})</span>${lv.map(x=>`<span><i style="background:${x.c}"></i>${x.n}</span>`).join("")}<span>🟡 צלב זהב · 🔴 צלב מוות</span></div>
+  return svg+`<div class="lg"><span><i style="background:#e6eaf2"></i>מחיר</span><span><i style="background:#4c8dff"></i>SMA50 (${fv(j.s50)})</span><span><i style="background:#f08c3a"></i>SMA200 (${fv(j.s200)})</span>${lv.map(x=>`<span style="opacity:${x.o??1}"><i style="background:${x.c}"></i>${x.n}</span>`).join("")}<span>🟡 צלב זהב · 🔴 צלב מוות</span></div>
   <div class="lg" style="margin-top:2px">מגמה בריאה: המחיר (לבן) מעל הכחול, הכחול מעל הכתום, ושניהם עולים.</div>`;
 }
 function chHover(ev,id){const s=document.getElementById(id); if(!s) return; const k=CH["_"+id], g=s.querySelector(".hv");
