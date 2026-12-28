@@ -206,6 +206,15 @@ def session_note(r):
 DISCLAIMER = "<i>מידע בלבד, לא ייעוץ השקעות</i>"
 
 
+def vol_line(r):
+    """Daily volatility flag from ATR as % of price."""
+    if not r.get("atr") or not r.get("price"):
+        return ""
+    a = r["atr"] / r["price"] * 100
+    tag = "🟢 רגועה" if a < 2.5 else ("🟡 רגילה" if a <= 5 else "🔴 משוגעת")
+    return f"תנודתיות: {tag} (ATR {a:.1f}% ביום)\n"
+
+
 def buy_msg(r, url):
     p = r["plan"]
     entry = (f"כניסה במחיר שוק: <b>{p['entry']}</b>" if p["entry_type"] == "NOW"
@@ -220,7 +229,7 @@ def buy_msg(r, url):
             f"מחיר: {r['price']}{session_note(r)}\n{entry}\n"
             f"סטופ לוס: <b>{p['stop']}</b> (−{p['risk_pct']}%)\n"
             f"יעדים: {' / '.join(map(str, p['targets']))}\n"
-            + "".join(f"• {h}\n" for h in hits)
+            + vol_line(r) + "".join(f"• {h}\n" for h in hits)
             + extra + skipped_note(r["ticker"])
             + (f'<a href="{url}">לדשבורד</a>\n' if url else "") + DISCLAIMER)
 
