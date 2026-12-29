@@ -1,0 +1,23 @@
+name: tmp peek
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          B=https://spidermantal-afk.github.io/nasdaq-screener
+          curl -s $B/results.json -o r.json; curl -s $B/charts/QQQ.json -o q.json
+          cat > a.py <<'PY'
+          import json
+          d=json.load(open("r.json")); q=json.load(open("q.json"))
+          print("GEN",d.get("generated"),"THR",d.get("thresholds"),"MKT",json.dumps(d.get("market"),ensure_ascii=False))
+          for i in range(-6,0): print("QQQ",q["d"][i],q["c"][i],q["s200"][i])
+          R=d["results"]; thr=(d.get("thresholds") or {}).get("buy",75)
+          from collections import Counter; print("SIG",Counter(r["signal"] for r in R), "BLOCKED",Counter((r.get("blocked") or "")[:25] for r in R if r.get("blocked")))
+          C=sorted([r for r in R if r.get("blocked") and r["buy_score"]>=thr and r.get("plan")],key=lambda r:-r["buy_score"])
+          print("CAND",len(C))
+          for r in C:
+            p=r["plan"]; gap=(r["price"]/p["entry"]-1)*100
+            print("ROW",r["ticker"],r["buy_score"],p["entry_type"],r["price"],p["entry"],round(gap,1),p["stop"],p["targets"][0],round(r["atr"]/r["price"]*100,1),r.get("earnings_days"),r.get("blocked")[:30])
+          PY
+          python3 a.py
