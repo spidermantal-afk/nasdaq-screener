@@ -401,13 +401,14 @@ def _sector(t, cache):
     return cache[t]
 
 
-def top_picks(cur, n=10, per_sector=3):
+def top_picks(cur, n=10, per_sector=3, now_only=False):
     """Best BUYs when the market filter lifts: by score, then 3-month strength vs QQQ; max 3 per sector."""
     try:
         cache = json.load(open(BASE / "docs" / "tracking.json", encoding="utf-8")).get("sectors", {})
     except Exception:
         cache = {}
-    buys = sorted([r for r in cur["results"] if r["signal"] == "BUY" and r.get("plan")],
+    buys = sorted([r for r in cur["results"] if r["signal"] == "BUY" and r.get("plan")
+                   and (not now_only or r["plan"].get("entry_type") == "NOW")],
                   key=lambda r: (-r["buy_score"], -(r.get("rs_pct") or -999)))
     picks, per, skipped = [], {}, 0
     for r in buys:
@@ -420,6 +421,25 @@ def top_picks(cur, n=10, per_sector=3):
         per[sec] = per.get(sec, 0) + 1
         picks.append((r, sec))
     return picks, len(buys), skipped
+
+
+def flip_now_message(cur, url, n=5):
+    """Market filter lifted: one message with the top-n BUYs whose entry is now (limit stocks come later as 🎯)."""
+    picks, total, _ = top_picks(cur, n=n, now_only=True)
+    L = ["🐂 <b>מסנן השוק הוסר</b>\nQQQ עלה מעל ממוצע 200 הימים. איתותי הקנייה חוזרים לפעול.\n" + market_line(cur.get("market"))]
+    rows = []
+    for i, (r, sec) in enumerate(picks, 1):
+        p = r["plan"]
+        t = p["targets"][0]
+        rows.append(f"{i}. <b>{r['ticker']}</b>{_nm(r)} · ציון {r['buy_score']}\n"
+                    f"   כניסה עכשיו {p['entry']} · סטופ {p['stop']} (−{p['risk_pct']}%) · יעד {t} (+{(t / p['entry'] - 1) * 100:.1f}%)\n"
+                    f"   " + vol_line(r).strip())
+    L.append(f"<b>{len(rows)} המובילות שכבר בנקודת הכניסה:</b>\n" + "\n".join(rows) if rows
+             else "אין כרגע מניה בקנייה שכבר בנקודת הכניסה.")
+    L.append("שאר המניות מחכות לתיקון: כשאחת מהן תגיע לכניסה, תגיע התראת 🎯.\n"
+             "סטופ אצל הברוקר מיד עם הכניסה." + (f'\n<a href="{url}">לדשבורד</a>' if url else ""))
+    L.append(DISCLAIMER)
+    return "\n\n".join(L), [r for r, _ in picks]
 
 
 def flip_sizes(cur):
@@ -536,8 +556,14 @@ def main(test=False):
             send("🐻 <b>מסנן השוק הופעל</b>\nQQQ ירד מתחת לממוצע 200 הימים. לא נכנסים לעסקאות חדשות עד שהמגמה תתהפך.\n"
                  + market_line(m_new), token, chat)
         elif not cfg.get("flip_top10", True):
-            send("🐂 <b>מסנן השוק הוסר</b>\nQQQ עלה מעל ממוצע 200 הימים. התראות 🎯 חוזרות לפעול.\n"
-                 + market_line(m_new), token, chat)
+            flipped_up = True
+            msg, picks = flip_now_message(cur, url, int(cfg.get("flip_now_n", 5)))
+            send(msg, token, chat)
+            for r in picks:                                                    # share counts, only to you
+                line = sizing_line(r)
+                if line and "כמות" in line:
+                    for c in [x.strip() for x in str(chat).split(",") if x.strip()]:
+                        send(f"💰 <b>{r['ticker']}</b>: {line.strip()}", token, c, _expand=False)
         else:
             flipped_up = True
             try:

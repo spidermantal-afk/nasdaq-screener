@@ -82,7 +82,8 @@ notify:
   new_buy: false       # alert at signal time – off: replaced by 🎯 fill alerts (backtest: same quality, half the alerts)
   fill_alerts: true    # 🎯 the trade alert: a BUY-limit stock whose price has reached the entry now
   fill_max_per_day: 3  # at most this many 🎯 alerts a day
-  flip_top10: false    # market filter lifted: false = one short line, true = the top-10 list
+  flip_top10: false    # market filter lifted: false = the top-N entry-now stocks (below), true = the old top-10 list
+  flip_now_n: 5        # how many entry-now stocks in that message
   new_watch: false     # alert on a stock that just turned WATCH
   blocked_alerts: false    # 🚧 a stock that scores BUY but is held back by the market filter / earnings
   blocked_min_score: 85    # 🚧 only for scores from here up
