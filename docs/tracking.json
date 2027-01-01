@@ -16,7 +16,7 @@
    ],
    "status": "PENDING",
    "last_price": 171.76,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   },
   {
    "id": "VRSK-2026-12-16-1",
@@ -35,7 +35,7 @@
    "fill": 202.84,
    "fill_date": "2026-12-16",
    "last_price": 213.49,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": true,
    "open_r": 1.05,
    "open_pct": 5.25,
@@ -58,7 +58,7 @@
    ],
    "status": "PENDING",
    "last_price": 261.26,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   },
   {
    "id": "CSCO-2026-12-17-3",
@@ -75,7 +75,7 @@
    ],
    "status": "PENDING",
    "last_price": 134.56,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   },
   {
    "id": "ABNB-2026-12-16-4",
@@ -94,7 +94,7 @@
    "fill": 182.65,
    "fill_date": "2026-12-16",
    "last_price": 177.5,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.56,
    "open_pct": -2.82,
@@ -117,7 +117,7 @@
    "fill": 466.6,
    "fill_date": "2026-12-17",
    "last_price": 469.11,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": 0.14,
    "open_pct": 0.54,
@@ -140,7 +140,7 @@
    "fill": 304.86,
    "fill_date": "2026-12-17",
    "last_price": 317.76,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": true,
    "open_r": 0.96,
    "open_pct": 4.23,
@@ -165,7 +165,7 @@
    "fill": 224.57,
    "fill_date": "2026-12-17",
    "last_price": 225.65,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": 0.09,
    "open_pct": 0.48,
@@ -188,7 +188,7 @@
    "fill": 116.72,
    "fill_date": "2026-12-17",
    "last_price": 114.22,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.66,
    "open_pct": -2.14,
@@ -230,7 +230,7 @@
    ],
    "status": "PENDING",
    "last_price": 513.81,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   },
   {
    "id": "BIIB-2026-12-16-11",
@@ -285,7 +285,7 @@
    ],
    "status": "PENDING",
    "last_price": 297.35,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   },
   {
    "id": "CDW-2026-12-16-14",
@@ -323,7 +323,7 @@
    "fill": 256.38,
    "fill_date": "2026-12-17",
    "last_price": 269.72,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": true,
    "open_r": 0.89,
    "open_pct": 5.2,
@@ -348,7 +348,7 @@
    "fill": 452.44,
    "fill_date": "2026-12-17",
    "last_price": 452.36,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.0,
    "open_pct": -0.02,
@@ -371,7 +371,7 @@
    "fill": 532.43,
    "fill_date": "2026-12-17",
    "last_price": 512.51,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.71,
    "open_pct": -3.74,
@@ -396,7 +396,7 @@
    "fill": 1027.25,
    "fill_date": "2026-12-17",
    "last_price": 1051.37,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": 0.6,
    "open_pct": 2.35,
@@ -449,7 +449,7 @@
    "fill": 104.78,
    "fill_date": "2026-12-18",
    "last_price": 105.3,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": 0.09,
    "open_pct": 0.5,
@@ -472,7 +472,7 @@
    "fill": 45.05,
    "fill_date": "2026-12-18",
    "last_price": 43.85,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.41,
    "open_pct": -2.66,
@@ -495,7 +495,7 @@
    "fill": 53.03,
    "fill_date": "2026-12-18",
    "last_price": 50.5,
-   "updated": "2027-01-01 04:08",
+   "updated": "2027-01-01 04:56",
    "armed": false,
    "open_r": -0.85,
    "open_pct": -4.77,
@@ -518,10 +518,10 @@
    ],
    "status": "PENDING",
    "last_price": 65.29,
-   "updated": "2027-01-01 04:08"
+   "updated": "2027-01-01 04:56"
   }
  ],
- "updated": "2027-01-01 04:08",
+ "updated": "2027-01-01 04:56",
  "summary": {
   "signals": 24,
   "pending": 6,
